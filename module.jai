@@ -8,7 +8,8 @@ amount of work to get things going well.
 
 */
 
-#module_parameters(USE_VULKAN_1_1 := true);  // #import this with USE_VULKAN_1_1 == false if your driver doesn't have those routines.
+// This is commented out because I couldn't see it being used anywhere, if it is needed, I'll add it back
+// #module_parameters(USE_VULKAN_1_1 := true);  // #import this with USE_VULKAN_1_1 == false if your driver doesn't have those routines.
 
 VK_NULL_HANDLE                    :: null;
 
@@ -29,22 +30,35 @@ VK_MAX_MEMORY_HEAPS:              u32: 16;
 VK_MAX_EXTENSION_NAME_SIZE:       u32: 256;
 VK_MAX_DESCRIPTION_SIZE:          u32: 256;
 
-// These defines are deprecated by vulkan 1.2:
+// Provided by VK_VERSION_1_0
+// DEPRECATED: This define is deprecated. VK_MAKE_API_VERSION should be used instead.
+// https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VK_MAKE_VERSION.html
 VK_MAKE_VERSION :: (major: u32, minor: u32, patch: u32) -> u32 {
     return (major << 22) | (minor << 12) | patch;
 }
-VK_VERSION_MAJOR :: (version: u32) -> u32 { return version >> 22; }
-VK_VERSION_MINOR :: (version: u32) -> u32 { return (version >> 12) & 0x3ff; }
-VK_VERSION_PATCH :: (version: u32) -> u32 { return version & 0xfff; }
 
-VK_API_VERSION_1_0 :: #run VK_MAKE_VERSION(1, 0, 0);
-VK_API_VERSION_1_1 :: #run VK_MAKE_VERSION(1, 1, 0);
-VK_API_VERSION_1_2 :: #run VK_MAKE_VERSION(1, 2, 0);
-
-// These are the new versions:
+// Provided by VK_VERSION_1_0
+// https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VK_MAKE_API_VERSION.html
 VK_MAKE_API_VERSION :: (variant:u32, major: u32, minor: u32, patch: u32) -> u32 {
     return (variant << 29) | (major << 22) | (minor << 12) | patch;
 }
+
+// Provided by VK_VERSION_1_0
+// DEPRECATED: This define is deprecated. VK_API_VERSION_MAJOR should be used instead.
+VK_VERSION_MAJOR :: (version: u32) -> u32 { return version >> 22; }
+
+// Provided by VK_VERSION_1_0
+// DEPRECATED: This define is deprecated. VK_API_VERSION_MINOR should be used instead.
+VK_VERSION_MINOR :: (version: u32) -> u32 { return (version >> 12) & 0x3ff; }
+
+// Provided by VK_VERSION_1_0
+// DEPRECATED: This define is deprecated. VK_API_VERSION_PATCH should be used instead.
+VK_VERSION_PATCH :: (version: u32) -> u32 { return version & 0xfff; }
+
+VK_API_VERSION_1_0 :: #run VK_MAKE_API_VERSION(1, 0, 0, 0);
+VK_API_VERSION_1_1 :: #run VK_MAKE_API_VERSION(1, 1, 0, 0);
+VK_API_VERSION_1_2 :: #run VK_MAKE_API_VERSION(1, 2, 0, 0);
+
 
 VK_API_VERSION_VARIANT :: (version: u32) -> u32 { return (version >> 29); }
 VK_API_VERSION_MAJOR   :: (version: u32) -> u32 { return (version >> 22) & 0x3ff; }
