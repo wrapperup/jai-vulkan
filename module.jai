@@ -55,10 +55,10 @@ VK_VERSION_MINOR :: (version: u32) -> u32 { return (version >> 12) & 0x3ff; }
 // DEPRECATED: This define is deprecated. VK_API_VERSION_PATCH should be used instead.
 VK_VERSION_PATCH :: (version: u32) -> u32 { return version & 0xfff; }
 
-VK_API_VERSION_1_0 :: #run VK_MAKE_API_VERSION(1, 0, 0, 0);
-VK_API_VERSION_1_1 :: #run VK_MAKE_API_VERSION(1, 1, 0, 0);
-VK_API_VERSION_1_2 :: #run VK_MAKE_API_VERSION(1, 2, 0, 0);
-VK_API_VERSION_1_3 :: #run VK_MAKE_API_VERSION(1, 3, 0, 0);
+VK_API_VERSION_1_0 :: #run VK_MAKE_API_VERSION(0, 1, 0, 0);
+VK_API_VERSION_1_1 :: #run VK_MAKE_API_VERSION(0, 1, 1, 0);
+VK_API_VERSION_1_2 :: #run VK_MAKE_API_VERSION(0, 1, 2, 0);
+VK_API_VERSION_1_3 :: #run VK_MAKE_API_VERSION(0, 1, 3, 0);
 
 
 VK_API_VERSION_VARIANT :: (version: u32) -> u32 { return (version >> 29); }
