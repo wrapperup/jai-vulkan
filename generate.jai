@@ -64,7 +64,7 @@ generate_bindings :: () -> bool {
         using options;
 
         #if OS == .WINDOWS {
-            array_add(*libnames, "vulkan-1");
+            array_add(*system_library_names, "vulkan-1");
             array_add(*extra_clang_arguments, "-x", "c", "-DWIN32_LEAN_AND_MEAN");
             output_filename  = "generated_windows.jai";
         } else #if OS == .LINUX {
