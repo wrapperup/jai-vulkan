@@ -10,7 +10,7 @@ VK_VERSION_1_0 :: 1;
 
 VK_USE_64_BIT_PTR_DEFINES :: 1;
 
-VK_HEADER_VERSION :: 285;
+VK_HEADER_VERSION :: 283;
 
 VK_LOD_CLAMP_NONE :: 1000.0;
 
@@ -1425,10 +1425,6 @@ VK_EXT_mutable_descriptor_type :: 1;
 VK_EXT_MUTABLE_DESCRIPTOR_TYPE_SPEC_VERSION :: 1;
 VK_EXT_MUTABLE_DESCRIPTOR_TYPE_EXTENSION_NAME :: "VK_EXT_mutable_descriptor_type";
 
-VK_EXT_legacy_vertex_attributes :: 1;
-VK_EXT_LEGACY_VERTEX_ATTRIBUTES_SPEC_VERSION :: 1;
-VK_EXT_LEGACY_VERTEX_ATTRIBUTES_EXTENSION_NAME :: "VK_EXT_legacy_vertex_attributes";
-
 VK_EXT_layer_settings :: 1;
 VK_EXT_LAYER_SETTINGS_SPEC_VERSION :: 2;
 VK_EXT_LAYER_SETTINGS_EXTENSION_NAME :: "VK_EXT_layer_settings";
@@ -1496,10 +1492,6 @@ VK_NV_SHADER_ATOMIC_FLOAT16_VECTOR_EXTENSION_NAME :: "VK_NV_shader_atomic_float1
 VK_NV_ray_tracing_validation :: 1;
 VK_NV_RAY_TRACING_VALIDATION_SPEC_VERSION :: 1;
 VK_NV_RAY_TRACING_VALIDATION_EXTENSION_NAME :: "VK_NV_ray_tracing_validation";
-
-VK_MESA_image_alignment_control :: 1;
-VK_MESA_IMAGE_ALIGNMENT_CONTROL_SPEC_VERSION :: 1;
-VK_MESA_IMAGE_ALIGNMENT_CONTROL_EXTENSION_NAME :: "VK_MESA_image_alignment_control";
 
 VK_KHR_acceleration_structure :: 1;
 VK_KHR_ACCELERATION_STRUCTURE_SPEC_VERSION :: 13;
@@ -2513,8 +2505,6 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV         :: 1000492001;
     PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT                :: 1000351000;
     MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT                             :: 1000351002;
-    PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT               :: 1000495000;
-    PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT             :: 1000495001;
     LAYER_SETTINGS_CREATE_INFO_EXT                                      :: 1000496000;
     PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM                   :: 1000497000;
     PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM                 :: 1000497001;
@@ -2581,9 +2571,6 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV                       :: 1000555000;
     PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV            :: 1000563000;
     PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV                  :: 1000568000;
-    PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA               :: 1000575000;
-    PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA             :: 1000575001;
-    IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA                            :: 1000575002;
     PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES                           :: 1000120000;
     PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES                      :: 1000063000;
     DEBUG_REPORT_CREATE_INFO_EXT                                        :: 1000011000;
@@ -3590,8 +3577,6 @@ VkStructureType :: enum u32 {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV         :: PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT                :: PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT;
     VK_STRUCTURE_TYPE_MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT                             :: MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT               :: PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT;
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT             :: PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT;
     VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT                                      :: LAYER_SETTINGS_CREATE_INFO_EXT;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM                   :: PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM                 :: PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM;
@@ -3658,9 +3643,6 @@ VkStructureType :: enum u32 {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV                       :: PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV            :: PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV                  :: PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV;
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA               :: PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA;
-    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA             :: PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA;
-    VK_STRUCTURE_TYPE_IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA                            :: IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES                           :: PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES                      :: PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES;
     VK_STRUCTURE_TYPE_DEBUG_REPORT_CREATE_INFO_EXT                                        :: DEBUG_REPORT_CREATE_INFO_EXT;
@@ -9923,6 +9905,32 @@ PFN_vkGetBufferDeviceAddress :: #type (device: VkDevice, pInfo: *VkBufferDeviceA
 PFN_vkGetBufferOpaqueCaptureAddress :: #type (device: VkDevice, pInfo: *VkBufferDeviceAddressInfo) -> u64 #c_call;
 PFN_vkGetDeviceMemoryOpaqueCaptureAddress :: #type (device: VkDevice, pInfo: *VkDeviceMemoryOpaqueCaptureAddressInfo) -> u64 #c_call;
 
+vkCmdDrawIndirectCount :: (commandBuffer: VkCommandBuffer, buffer: VkBuffer, offset: VkDeviceSize, countBuffer: VkBuffer, countBufferOffset: VkDeviceSize, maxDrawCount: u32, stride: u32) -> void #foreign libvulkan;
+
+vkCmdDrawIndexedIndirectCount :: (commandBuffer: VkCommandBuffer, buffer: VkBuffer, offset: VkDeviceSize, countBuffer: VkBuffer, countBufferOffset: VkDeviceSize, maxDrawCount: u32, stride: u32) -> void #foreign libvulkan;
+
+vkCreateRenderPass2 :: (device: VkDevice, pCreateInfo: *VkRenderPassCreateInfo2, pAllocator: *VkAllocationCallbacks, pRenderPass: *VkRenderPass) -> VkResult #foreign libvulkan;
+
+vkCmdBeginRenderPass2 :: (commandBuffer: VkCommandBuffer, pRenderPassBegin: *VkRenderPassBeginInfo, pSubpassBeginInfo: *VkSubpassBeginInfo) -> void #foreign libvulkan;
+
+vkCmdNextSubpass2 :: (commandBuffer: VkCommandBuffer, pSubpassBeginInfo: *VkSubpassBeginInfo, pSubpassEndInfo: *VkSubpassEndInfo) -> void #foreign libvulkan;
+
+vkCmdEndRenderPass2 :: (commandBuffer: VkCommandBuffer, pSubpassEndInfo: *VkSubpassEndInfo) -> void #foreign libvulkan;
+
+vkResetQueryPool :: (device: VkDevice, queryPool: VkQueryPool, firstQuery: u32, queryCount: u32) -> void #foreign libvulkan;
+
+vkGetSemaphoreCounterValue :: (device: VkDevice, semaphore: VkSemaphore, pValue: *u64) -> VkResult #foreign libvulkan;
+
+vkWaitSemaphores :: (device: VkDevice, pWaitInfo: *VkSemaphoreWaitInfo, timeout: u64) -> VkResult #foreign libvulkan;
+
+vkSignalSemaphore :: (device: VkDevice, pSignalInfo: *VkSemaphoreSignalInfo) -> VkResult #foreign libvulkan;
+
+vkGetBufferDeviceAddress :: (device: VkDevice, pInfo: *VkBufferDeviceAddressInfo) -> VkDeviceAddress #foreign libvulkan;
+
+vkGetBufferOpaqueCaptureAddress :: (device: VkDevice, pInfo: *VkBufferDeviceAddressInfo) -> u64 #foreign libvulkan;
+
+vkGetDeviceMemoryOpaqueCaptureAddress :: (device: VkDevice, pInfo: *VkDeviceMemoryOpaqueCaptureAddressInfo) -> u64 #foreign libvulkan;
+
 VkFlags64 :: u64;
 VkPrivateDataSlot_T :: struct {}
 VkPrivateDataSlot :: *VkPrivateDataSlot_T;
@@ -10809,6 +10817,80 @@ PFN_vkCmdSetPrimitiveRestartEnable :: #type (commandBuffer: VkCommandBuffer, pri
 PFN_vkGetDeviceBufferMemoryRequirements :: #type (device: VkDevice, pInfo: *VkDeviceBufferMemoryRequirements, pMemoryRequirements: *VkMemoryRequirements2) -> void #c_call;
 PFN_vkGetDeviceImageMemoryRequirements :: #type (device: VkDevice, pInfo: *VkDeviceImageMemoryRequirements, pMemoryRequirements: *VkMemoryRequirements2) -> void #c_call;
 PFN_vkGetDeviceImageSparseMemoryRequirements :: #type (device: VkDevice, pInfo: *VkDeviceImageMemoryRequirements, pSparseMemoryRequirementCount: *u32, pSparseMemoryRequirements: *VkSparseImageMemoryRequirements2) -> void #c_call;
+
+vkGetPhysicalDeviceToolProperties :: (physicalDevice: VkPhysicalDevice, pToolCount: *u32, pToolProperties: *VkPhysicalDeviceToolProperties) -> VkResult #foreign libvulkan;
+
+vkCreatePrivateDataSlot :: (device: VkDevice, pCreateInfo: *VkPrivateDataSlotCreateInfo, pAllocator: *VkAllocationCallbacks, pPrivateDataSlot: *VkPrivateDataSlot) -> VkResult #foreign libvulkan;
+
+vkDestroyPrivateDataSlot :: (device: VkDevice, privateDataSlot: VkPrivateDataSlot, pAllocator: *VkAllocationCallbacks) -> void #foreign libvulkan;
+
+vkSetPrivateData :: (device: VkDevice, objectType: VkObjectType, objectHandle: u64, privateDataSlot: VkPrivateDataSlot, data: u64) -> VkResult #foreign libvulkan;
+
+vkGetPrivateData :: (device: VkDevice, objectType: VkObjectType, objectHandle: u64, privateDataSlot: VkPrivateDataSlot, pData: *u64) -> void #foreign libvulkan;
+
+vkCmdSetEvent2 :: (commandBuffer: VkCommandBuffer, event: VkEvent, pDependencyInfo: *VkDependencyInfo) -> void #foreign libvulkan;
+
+vkCmdResetEvent2 :: (commandBuffer: VkCommandBuffer, event: VkEvent, stageMask: VkPipelineStageFlags2) -> void #foreign libvulkan;
+
+vkCmdWaitEvents2 :: (commandBuffer: VkCommandBuffer, eventCount: u32, pEvents: *VkEvent, pDependencyInfos: *VkDependencyInfo) -> void #foreign libvulkan;
+
+vkCmdPipelineBarrier2 :: (commandBuffer: VkCommandBuffer, pDependencyInfo: *VkDependencyInfo) -> void #foreign libvulkan;
+
+vkCmdWriteTimestamp2 :: (commandBuffer: VkCommandBuffer, stage: VkPipelineStageFlags2, queryPool: VkQueryPool, query: u32) -> void #foreign libvulkan;
+
+vkQueueSubmit2 :: (queue: VkQueue, submitCount: u32, pSubmits: *VkSubmitInfo2, fence: VkFence) -> VkResult #foreign libvulkan;
+
+vkCmdCopyBuffer2 :: (commandBuffer: VkCommandBuffer, pCopyBufferInfo: *VkCopyBufferInfo2) -> void #foreign libvulkan;
+
+vkCmdCopyImage2 :: (commandBuffer: VkCommandBuffer, pCopyImageInfo: *VkCopyImageInfo2) -> void #foreign libvulkan;
+
+vkCmdCopyBufferToImage2 :: (commandBuffer: VkCommandBuffer, pCopyBufferToImageInfo: *VkCopyBufferToImageInfo2) -> void #foreign libvulkan;
+
+vkCmdCopyImageToBuffer2 :: (commandBuffer: VkCommandBuffer, pCopyImageToBufferInfo: *VkCopyImageToBufferInfo2) -> void #foreign libvulkan;
+
+vkCmdBlitImage2 :: (commandBuffer: VkCommandBuffer, pBlitImageInfo: *VkBlitImageInfo2) -> void #foreign libvulkan;
+
+vkCmdResolveImage2 :: (commandBuffer: VkCommandBuffer, pResolveImageInfo: *VkResolveImageInfo2) -> void #foreign libvulkan;
+
+vkCmdBeginRendering :: (commandBuffer: VkCommandBuffer, pRenderingInfo: *VkRenderingInfo) -> void #foreign libvulkan;
+
+vkCmdEndRendering :: (commandBuffer: VkCommandBuffer) -> void #foreign libvulkan;
+
+vkCmdSetCullMode :: (commandBuffer: VkCommandBuffer, cullMode: VkCullModeFlags) -> void #foreign libvulkan;
+
+vkCmdSetFrontFace :: (commandBuffer: VkCommandBuffer, frontFace: VkFrontFace) -> void #foreign libvulkan;
+
+vkCmdSetPrimitiveTopology :: (commandBuffer: VkCommandBuffer, primitiveTopology: VkPrimitiveTopology) -> void #foreign libvulkan;
+
+vkCmdSetViewportWithCount :: (commandBuffer: VkCommandBuffer, viewportCount: u32, pViewports: *VkViewport) -> void #foreign libvulkan;
+
+vkCmdSetScissorWithCount :: (commandBuffer: VkCommandBuffer, scissorCount: u32, pScissors: *VkRect2D) -> void #foreign libvulkan;
+
+vkCmdBindVertexBuffers2 :: (commandBuffer: VkCommandBuffer, firstBinding: u32, bindingCount: u32, pBuffers: *VkBuffer, pOffsets: *VkDeviceSize, pSizes: *VkDeviceSize, pStrides: *VkDeviceSize) -> void #foreign libvulkan;
+
+vkCmdSetDepthTestEnable :: (commandBuffer: VkCommandBuffer, depthTestEnable: VkBool32) -> void #foreign libvulkan;
+
+vkCmdSetDepthWriteEnable :: (commandBuffer: VkCommandBuffer, depthWriteEnable: VkBool32) -> void #foreign libvulkan;
+
+vkCmdSetDepthCompareOp :: (commandBuffer: VkCommandBuffer, depthCompareOp: VkCompareOp) -> void #foreign libvulkan;
+
+vkCmdSetDepthBoundsTestEnable :: (commandBuffer: VkCommandBuffer, depthBoundsTestEnable: VkBool32) -> void #foreign libvulkan;
+
+vkCmdSetStencilTestEnable :: (commandBuffer: VkCommandBuffer, stencilTestEnable: VkBool32) -> void #foreign libvulkan;
+
+vkCmdSetStencilOp :: (commandBuffer: VkCommandBuffer, faceMask: VkStencilFaceFlags, failOp: VkStencilOp, passOp: VkStencilOp, depthFailOp: VkStencilOp, compareOp: VkCompareOp) -> void #foreign libvulkan;
+
+vkCmdSetRasterizerDiscardEnable :: (commandBuffer: VkCommandBuffer, rasterizerDiscardEnable: VkBool32) -> void #foreign libvulkan;
+
+vkCmdSetDepthBiasEnable :: (commandBuffer: VkCommandBuffer, depthBiasEnable: VkBool32) -> void #foreign libvulkan;
+
+vkCmdSetPrimitiveRestartEnable :: (commandBuffer: VkCommandBuffer, primitiveRestartEnable: VkBool32) -> void #foreign libvulkan;
+
+vkGetDeviceBufferMemoryRequirements :: (device: VkDevice, pInfo: *VkDeviceBufferMemoryRequirements, pMemoryRequirements: *VkMemoryRequirements2) -> void #foreign libvulkan;
+
+vkGetDeviceImageMemoryRequirements :: (device: VkDevice, pInfo: *VkDeviceImageMemoryRequirements, pMemoryRequirements: *VkMemoryRequirements2) -> void #foreign libvulkan;
+
+vkGetDeviceImageSparseMemoryRequirements :: (device: VkDevice, pInfo: *VkDeviceImageMemoryRequirements, pSparseMemoryRequirementCount: *u32, pSparseMemoryRequirements: *VkSparseImageMemoryRequirements2) -> void #foreign libvulkan;
 
 VkSurfaceKHR_T :: struct {}
 VkSurfaceKHR :: *VkSurfaceKHR_T;
@@ -17914,6 +17996,8 @@ VkHeadlessSurfaceCreateInfoEXT :: struct {
 
 PFN_vkCreateHeadlessSurfaceEXT :: #type (instance: VkInstance, pCreateInfo: *VkHeadlessSurfaceCreateInfoEXT, pAllocator: *VkAllocationCallbacks, pSurface: *VkSurfaceKHR) -> VkResult #c_call;
 
+vkCreateHeadlessSurfaceEXT :: (instance: VkInstance, pCreateInfo: *VkHeadlessSurfaceCreateInfoEXT, pAllocator: *VkAllocationCallbacks, pSurface: *VkSurfaceKHR) -> VkResult #foreign libvulkan;
+
 VkLineRasterizationModeEXT :: VkLineRasterizationModeKHR;
 
 VkPhysicalDeviceLineRasterizationFeaturesEXT :: VkPhysicalDeviceLineRasterizationFeaturesKHR;
@@ -20673,18 +20757,6 @@ VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV :: struct {
     extendedSparseBufferUsageFlags: VkBufferUsageFlags;
 }
 
-VkPhysicalDeviceLegacyVertexAttributesFeaturesEXT :: struct {
-    sType:                  VkStructureType = .PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT;
-    pNext:                  *void;
-    legacyVertexAttributes: VkBool32;
-}
-
-VkPhysicalDeviceLegacyVertexAttributesPropertiesEXT :: struct {
-    sType:                      VkStructureType = .PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT;
-    pNext:                      *void;
-    nativeUnalignedPerformance: VkBool32;
-}
-
 VkLayerSettingTypeEXT :: enum u32 {
     BOOL32_EXT   :: 0;
     INT32_EXT    :: 1;
@@ -21013,24 +21085,6 @@ VkPhysicalDeviceRayTracingValidationFeaturesNV :: struct {
     sType:                VkStructureType = .PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV;
     pNext:                *void;
     rayTracingValidation: VkBool32;
-}
-
-VkPhysicalDeviceImageAlignmentControlFeaturesMESA :: struct {
-    sType:                 VkStructureType = .PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA;
-    pNext:                 *void;
-    imageAlignmentControl: VkBool32;
-}
-
-VkPhysicalDeviceImageAlignmentControlPropertiesMESA :: struct {
-    sType:                       VkStructureType = .PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA;
-    pNext:                       *void;
-    supportedImageAlignmentMask: u32;
-}
-
-VkImageAlignmentControlCreateInfoMESA :: struct {
-    sType:                     VkStructureType = .IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA;
-    pNext:                     *void;
-    maximumRequestedAlignment: u32;
 }
 
 VkBuildAccelerationStructureModeKHR :: enum u32 {
@@ -21371,7 +21425,7 @@ PFN_vkCmdDrawMeshTasksIndirectCountEXT :: #type (commandBuffer: VkCommandBuffer,
 
 #scope_file
 
-libvulkan :: #library "win/vulkan-1";
+libvulkan :: #library,system "vulkan-1";
 
 #import "Basic";
 
@@ -21508,6 +21562,28 @@ vkGetPhysicalDeviceSparseImageFormatProperties2 :: (physicalDevice: VkPhysicalDe
     if count == 0 return .[];
     data = NewArray(count, VkSparseImageFormatProperties2, initialized = false);
     vkGetPhysicalDeviceSparseImageFormatProperties2(physicalDevice, pFormatInfo, *count, data.data);
+    return data;
+}
+
+vkGetPhysicalDeviceToolProperties :: (physicalDevice: VkPhysicalDevice) -> [] VkPhysicalDeviceToolProperties, VkResult #must {
+    count: u32;
+    data: [] VkPhysicalDeviceToolProperties;
+    result: VkResult;
+    result = vkGetPhysicalDeviceToolProperties(physicalDevice, *count, data.data);
+    if result return .[], result;
+    if count == 0 return .[], .SUCCESS;
+    data = NewArray(count, VkPhysicalDeviceToolProperties, initialized = false);
+    result = vkGetPhysicalDeviceToolProperties(physicalDevice, *count, data.data);
+    return data, result;
+}
+
+vkGetDeviceImageSparseMemoryRequirements :: (device: VkDevice, pInfo: *VkDeviceImageMemoryRequirements) -> [] VkSparseImageMemoryRequirements2 {
+    count: u32;
+    data: [] VkSparseImageMemoryRequirements2;
+    vkGetDeviceImageSparseMemoryRequirements(device, pInfo, *count, data.data);
+    if count == 0 return .[];
+    data = NewArray(count, VkSparseImageMemoryRequirements2, initialized = false);
+    vkGetDeviceImageSparseMemoryRequirements(device, pInfo, *count, data.data);
     return data;
 }
 

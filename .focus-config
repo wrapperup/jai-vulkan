@@ -1,0 +1,39 @@
+[3]  # Version number. Do not delete.
+
+[[workspace]]
+
+[workspace dirs]
+C:\dev\jai\jai-vulkan
+
+[ignore dirs]
+# The workspace scanner will not descend into the dirs that match these names.
+.git
+.build
+.vscode
+
+[[build commands]]
+build_working_dir: C:\dev\jai\jai-vulkan
+run_working_dir: C:\dev\jai\jai-vulkan
+# open_panel_on_build: true
+# close_panel_on_success: true
+clear_build_output_before_running: true
+error_regex: ^(?P<file>.*):(?P<line>\d+),(?P<col>\d+): (?P<type>Error|Warning|Info): (?P<msg>.*)|^(?P<msg>.*error LNK.*)
+auto_jump_to_error: true
+
+[Build]
+build_command: jai generate.jai
+key_binding: F5
+
+# Example error regexes:
+# For jai:  ^(?P<file>.*):(?P<line>\d+),(?P<col>\d+): (?P<type>Error|Warning|Info): (?P<msg>.*)|^(?P<msg>.*error LNK.*)
+# For msvc: ^(?P<file>.*)\((?P<line>\d+),(?P<col>\d+)\): (?P<type>error|warning) (?P<msg>.*)$
+# ... let us know what regex works for you and we'll add it here
+
+# NOTE:
+# You can use the following variables in build_command or run_command:
+# %FILE%      - full path to currenly active file
+# %FILE_DIR%  - the directory of the currently active file
+# %FILE_NAME% - current file name, with extension
+# %FILE_NAME_NO_EXTENSION% - current file name, without extension
+# %BUILD_WORKING_DIR% - working dir of the build command
+# %RUN_WORKING_DIR%   - working dir of the run command

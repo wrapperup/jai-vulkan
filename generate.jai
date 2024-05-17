@@ -9,7 +9,7 @@ vulkan_h_location :: "source/vulkan.h";
 
 // if the lib path is empty system_library will be used.
 #if OS == .WINDOWS {
-    vulkan_lib_path :: "win";
+    vulkan_lib_path :: "";
 }  else {
     vulkan_lib_path :: "";
 }
@@ -89,7 +89,7 @@ generate_bindings :: () -> bool {
         };
 
         visitor     = vulkan_visitor;
-        log_stripped_declarations = false;
+        log_stripped_declarations = true;
         generate_compile_time_struct_checks = false;
     }
 
@@ -288,7 +288,6 @@ maybe_add_enumeration_wrapper :: (builder: *String_Builder, function: *Function)
 }
 
 get_sType_default_value_from_struct_name :: (name: string) -> string {
-    print("%\n", name);
     assert(name.count >= 3);
 
     is_upper :: (byte: u8) -> bool {
