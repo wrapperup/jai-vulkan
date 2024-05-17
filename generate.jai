@@ -89,7 +89,7 @@ generate_bindings :: () -> bool {
         };
 
         visitor     = vulkan_visitor;
-        log_stripped_declarations = true;
+        log_stripped_declarations = false;
         generate_compile_time_struct_checks = false;
     }
 
