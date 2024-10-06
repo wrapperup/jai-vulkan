@@ -10,7 +10,7 @@ VK_VERSION_1_0 :: 1;
 
 VK_USE_64_BIT_PTR_DEFINES :: 1;
 
-VK_HEADER_VERSION :: 283;
+VK_HEADER_VERSION :: 290;
 
 VK_LOD_CLAMP_NONE :: 1000.0;
 
@@ -549,6 +549,14 @@ VK_KHR_maintenance6 :: 1;
 VK_KHR_MAINTENANCE_6_SPEC_VERSION :: 1;
 VK_KHR_MAINTENANCE_6_EXTENSION_NAME :: "VK_KHR_maintenance6";
 
+VK_KHR_shader_relaxed_extended_instruction :: 1;
+VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_SPEC_VERSION :: 1;
+VK_KHR_SHADER_RELAXED_EXTENDED_INSTRUCTION_EXTENSION_NAME :: "VK_KHR_shader_relaxed_extended_instruction";
+
+VK_KHR_maintenance7 :: 1;
+VK_KHR_MAINTENANCE_7_SPEC_VERSION :: 1;
+VK_KHR_MAINTENANCE_7_EXTENSION_NAME :: "VK_KHR_maintenance7";
+
 VK_EXT_debug_report :: 1;
 
 VK_EXT_DEBUG_REPORT_SPEC_VERSION :: 10;
@@ -730,11 +738,11 @@ VK_EXT_DEPTH_CLIP_ENABLE_SPEC_VERSION :: 1;
 VK_EXT_DEPTH_CLIP_ENABLE_EXTENSION_NAME :: "VK_EXT_depth_clip_enable";
 
 VK_EXT_swapchain_colorspace :: 1;
-VK_EXT_SWAPCHAIN_COLOR_SPACE_SPEC_VERSION :: 4;
+VK_EXT_SWAPCHAIN_COLOR_SPACE_SPEC_VERSION :: 5;
 VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME :: "VK_EXT_swapchain_colorspace";
 
 VK_EXT_hdr_metadata :: 1;
-VK_EXT_HDR_METADATA_SPEC_VERSION :: 2;
+VK_EXT_HDR_METADATA_SPEC_VERSION :: 3;
 VK_EXT_HDR_METADATA_EXTENSION_NAME :: "VK_EXT_hdr_metadata";
 
 VK_IMG_relaxed_line_rasterization :: 1;
@@ -1323,7 +1331,7 @@ VK_ARM_RENDER_PASS_STRIPED_SPEC_VERSION :: 1;
 VK_ARM_RENDER_PASS_STRIPED_EXTENSION_NAME :: "VK_ARM_render_pass_striped";
 
 VK_QCOM_fragment_density_map_offset :: 1;
-VK_QCOM_FRAGMENT_DENSITY_MAP_OFFSET_SPEC_VERSION :: 1;
+VK_QCOM_FRAGMENT_DENSITY_MAP_OFFSET_SPEC_VERSION :: 2;
 VK_QCOM_FRAGMENT_DENSITY_MAP_OFFSET_EXTENSION_NAME :: "VK_QCOM_fragment_density_map_offset";
 
 VK_NV_copy_memory_indirect :: 1;
@@ -1425,6 +1433,10 @@ VK_EXT_mutable_descriptor_type :: 1;
 VK_EXT_MUTABLE_DESCRIPTOR_TYPE_SPEC_VERSION :: 1;
 VK_EXT_MUTABLE_DESCRIPTOR_TYPE_EXTENSION_NAME :: "VK_EXT_mutable_descriptor_type";
 
+VK_EXT_legacy_vertex_attributes :: 1;
+VK_EXT_LEGACY_VERTEX_ATTRIBUTES_SPEC_VERSION :: 1;
+VK_EXT_LEGACY_VERTEX_ATTRIBUTES_EXTENSION_NAME :: "VK_EXT_legacy_vertex_attributes";
+
 VK_EXT_layer_settings :: 1;
 VK_EXT_LAYER_SETTINGS_SPEC_VERSION :: 2;
 VK_EXT_LAYER_SETTINGS_EXTENSION_NAME :: "VK_EXT_layer_settings";
@@ -1489,9 +1501,17 @@ VK_NV_shader_atomic_float16_vector :: 1;
 VK_NV_SHADER_ATOMIC_FLOAT16_VECTOR_SPEC_VERSION :: 1;
 VK_NV_SHADER_ATOMIC_FLOAT16_VECTOR_EXTENSION_NAME :: "VK_NV_shader_atomic_float16_vector";
 
+VK_EXT_shader_replicated_composites :: 1;
+VK_EXT_SHADER_REPLICATED_COMPOSITES_SPEC_VERSION :: 1;
+VK_EXT_SHADER_REPLICATED_COMPOSITES_EXTENSION_NAME :: "VK_EXT_shader_replicated_composites";
+
 VK_NV_ray_tracing_validation :: 1;
 VK_NV_RAY_TRACING_VALIDATION_SPEC_VERSION :: 1;
 VK_NV_RAY_TRACING_VALIDATION_EXTENSION_NAME :: "VK_NV_ray_tracing_validation";
+
+VK_MESA_image_alignment_control :: 1;
+VK_MESA_IMAGE_ALIGNMENT_CONTROL_SPEC_VERSION :: 1;
+VK_MESA_IMAGE_ALIGNMENT_CONTROL_EXTENSION_NAME :: "VK_MESA_image_alignment_control";
 
 VK_KHR_acceleration_structure :: 1;
 VK_KHR_ACCELERATION_STRUCTURE_SPEC_VERSION :: 13;
@@ -2505,6 +2525,8 @@ VkStructureType :: enum u32 {
     PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV         :: 1000492001;
     PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT                :: 1000351000;
     MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT                             :: 1000351002;
+    PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT               :: 1000495000;
+    PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT             :: 1000495001;
     LAYER_SETTINGS_CREATE_INFO_EXT                                      :: 1000496000;
     PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM                   :: 1000497000;
     PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM                 :: 1000497001;
@@ -2569,8 +2591,18 @@ VkStructureType :: enum u32 {
     BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT                   :: 1000545008;
     PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV          :: 1000546000;
     PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV                       :: 1000555000;
+    PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR    :: 1000558000;
+    PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR                          :: 1000562000;
+    PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR                        :: 1000562001;
+    PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR                     :: 1000562002;
+    PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR                          :: 1000562003;
+    PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR                   :: 1000562004;
     PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV            :: 1000563000;
+    PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT           :: 1000564000;
     PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV                  :: 1000568000;
+    PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA               :: 1000575000;
+    PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA             :: 1000575001;
+    IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA                            :: 1000575002;
     PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES                           :: 1000120000;
     PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES                      :: 1000063000;
     DEBUG_REPORT_CREATE_INFO_EXT                                        :: 1000011000;
@@ -3577,6 +3609,8 @@ VkStructureType :: enum u32 {
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV         :: PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_PROPERTIES_NV;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT                :: PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT;
     VK_STRUCTURE_TYPE_MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT                             :: MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT               :: PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT             :: PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT;
     VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT                                      :: LAYER_SETTINGS_CREATE_INFO_EXT;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM                   :: PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_FEATURES_ARM;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM                 :: PHYSICAL_DEVICE_SHADER_CORE_BUILTINS_PROPERTIES_ARM;
@@ -3641,8 +3675,18 @@ VkStructureType :: enum u32 {
     VK_STRUCTURE_TYPE_BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT                   :: BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO_EXT;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV          :: PHYSICAL_DEVICE_DESCRIPTOR_POOL_OVERALLOCATION_FEATURES_NV;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV                       :: PHYSICAL_DEVICE_RAW_ACCESS_CHAINS_FEATURES_NV;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR    :: PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR                          :: PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR                        :: PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR                     :: PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR                          :: PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR                   :: PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV            :: PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT           :: PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV                  :: PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA               :: PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA;
+    VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA             :: PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA;
+    VK_STRUCTURE_TYPE_IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA                            :: IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES                           :: PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES;
     VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES                      :: PHYSICAL_DEVICE_SHADER_DRAW_PARAMETER_FEATURES;
     VK_STRUCTURE_TYPE_DEBUG_REPORT_CREATE_INFO_EXT                                        :: DEBUG_REPORT_CREATE_INFO_EXT;
@@ -4034,6 +4078,7 @@ VkObjectType :: enum u32 {
 }
 
 VkVendorId :: enum u32 {
+    KHRONOS  :: 65536;
     VIV      :: 65537;
     VSI      :: 65538;
     KAZAN    :: 65539;
@@ -4043,6 +4088,7 @@ VkVendorId :: enum u32 {
     MOBILEYE :: 65543;
     MAX_ENUM :: 2147483647;
 
+    VK_VENDOR_ID_KHRONOS  :: KHRONOS;
     VK_VENDOR_ID_VIV      :: VIV;
     VK_VENDOR_ID_VSI      :: VSI;
     VK_VENDOR_ID_KAZAN    :: KAZAN;
@@ -5492,11 +5538,13 @@ VkIndexType :: enum u32 {
 VkSubpassContents :: enum u32 {
     INLINE                                   :: 0;
     SECONDARY_COMMAND_BUFFERS                :: 1;
+    INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR :: 1000451000;
     INLINE_AND_SECONDARY_COMMAND_BUFFERS_EXT :: 1000451000;
     MAX_ENUM                                 :: 2147483647;
 
     VK_SUBPASS_CONTENTS_INLINE                                   :: INLINE;
     VK_SUBPASS_CONTENTS_SECONDARY_COMMAND_BUFFERS                :: SECONDARY_COMMAND_BUFFERS;
+    VK_SUBPASS_CONTENTS_INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR :: INLINE_AND_SECONDARY_COMMAND_BUFFERS_KHR;
     VK_SUBPASS_CONTENTS_INLINE_AND_SECONDARY_COMMAND_BUFFERS_EXT :: INLINE_AND_SECONDARY_COMMAND_BUFFERS_EXT;
     VK_SUBPASS_CONTENTS_MAX_ENUM                                 :: MAX_ENUM;
 }
@@ -9161,7 +9209,8 @@ VkDriverId :: enum u32 {
     MESA_DOZEN                    :: 23;
     MESA_NVK                      :: 24;
     IMAGINATION_OPEN_SOURCE_MESA  :: 25;
-    MESA_AGXV                     :: 26;
+    MESA_HONEYKRISP               :: 26;
+    RESERVED_27                   :: 27;
     AMD_PROPRIETARY_KHR           :: 1;
     AMD_OPEN_SOURCE_KHR           :: 2;
     MESA_RADV_KHR                 :: 3;
@@ -9201,7 +9250,8 @@ VkDriverId :: enum u32 {
     VK_DRIVER_ID_MESA_DOZEN                    :: MESA_DOZEN;
     VK_DRIVER_ID_MESA_NVK                      :: MESA_NVK;
     VK_DRIVER_ID_IMAGINATION_OPEN_SOURCE_MESA  :: IMAGINATION_OPEN_SOURCE_MESA;
-    VK_DRIVER_ID_MESA_AGXV                     :: MESA_AGXV;
+    VK_DRIVER_ID_MESA_HONEYKRISP               :: MESA_HONEYKRISP;
+    VK_DRIVER_ID_RESERVED_27                   :: RESERVED_27;
     VK_DRIVER_ID_AMD_PROPRIETARY_KHR           :: AMD_PROPRIETARY_KHR;
     VK_DRIVER_ID_AMD_OPEN_SOURCE_KHR           :: AMD_OPEN_SOURCE_KHR;
     VK_DRIVER_ID_MESA_RADV_KHR                 :: MESA_RADV_KHR;
@@ -10155,21 +10205,23 @@ VkRenderingFlagBits :: enum_flags u32 {
     CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT     :: 0x1;
     SUSPENDING_BIT                             :: 0x2;
     RESUMING_BIT                               :: 0x4;
-    CONTENTS_INLINE_BIT_EXT                    :: 0x10;
     ENABLE_LEGACY_DITHERING_BIT_EXT            :: 0x8;
+    CONTENTS_INLINE_BIT_KHR                    :: 0x10;
     CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT_KHR :: 0x1;
     SUSPENDING_BIT_KHR                         :: 0x2;
     RESUMING_BIT_KHR                           :: 0x4;
+    CONTENTS_INLINE_BIT_EXT                    :: 0x10;
     FLAG_BITS_MAX_ENUM                         :: 0x7fffffff;
 
     VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT     :: CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT;
     VK_RENDERING_SUSPENDING_BIT                             :: SUSPENDING_BIT;
     VK_RENDERING_RESUMING_BIT                               :: RESUMING_BIT;
-    VK_RENDERING_CONTENTS_INLINE_BIT_EXT                    :: CONTENTS_INLINE_BIT_EXT;
     VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT            :: ENABLE_LEGACY_DITHERING_BIT_EXT;
+    VK_RENDERING_CONTENTS_INLINE_BIT_KHR                    :: CONTENTS_INLINE_BIT_KHR;
     VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT_KHR :: CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT_KHR;
     VK_RENDERING_SUSPENDING_BIT_KHR                         :: SUSPENDING_BIT_KHR;
     VK_RENDERING_RESUMING_BIT_KHR                           :: RESUMING_BIT_KHR;
+    VK_RENDERING_CONTENTS_INLINE_BIT_EXT                    :: CONTENTS_INLINE_BIT_EXT;
     VK_RENDERING_FLAG_BITS_MAX_ENUM                         :: FLAG_BITS_MAX_ENUM;
 }
 
@@ -14192,7 +14244,7 @@ VkRenderingInputAttachmentIndexInfoKHR :: struct {
 }
 
 PFN_vkCmdSetRenderingAttachmentLocationsKHR :: #type (commandBuffer: VkCommandBuffer, pLocationInfo: *VkRenderingAttachmentLocationInfoKHR) -> void #c_call;
-PFN_vkCmdSetRenderingInputAttachmentIndicesKHR :: #type (commandBuffer: VkCommandBuffer, pLocationInfo: *VkRenderingInputAttachmentIndexInfoKHR) -> void #c_call;
+PFN_vkCmdSetRenderingInputAttachmentIndicesKHR :: #type (commandBuffer: VkCommandBuffer, pInputAttachmentIndexInfo: *VkRenderingInputAttachmentIndexInfoKHR) -> void #c_call;
 
 VkPhysicalDeviceShaderQuadControlFeaturesKHR :: struct {
     sType:             VkStructureType = .PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR;
@@ -15777,6 +15829,69 @@ PFN_vkCmdPushDescriptorSet2KHR :: #type (commandBuffer: VkCommandBuffer, pPushDe
 PFN_vkCmdPushDescriptorSetWithTemplate2KHR :: #type (commandBuffer: VkCommandBuffer, pPushDescriptorSetWithTemplateInfo: *VkPushDescriptorSetWithTemplateInfoKHR) -> void #c_call;
 PFN_vkCmdSetDescriptorBufferOffsets2EXT :: #type (commandBuffer: VkCommandBuffer, pSetDescriptorBufferOffsetsInfo: *VkSetDescriptorBufferOffsetsInfoEXT) -> void #c_call;
 PFN_vkCmdBindDescriptorBufferEmbeddedSamplers2EXT :: #type (commandBuffer: VkCommandBuffer, pBindDescriptorBufferEmbeddedSamplersInfo: *VkBindDescriptorBufferEmbeddedSamplersInfoEXT) -> void #c_call;
+
+VkPhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR :: struct {
+    sType:                            VkStructureType = .PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR;
+    pNext:                            *void;
+    shaderRelaxedExtendedInstruction: VkBool32;
+}
+
+VkPhysicalDeviceLayeredApiKHR :: enum u32 {
+    VULKAN_KHR   :: 0;
+    D3D12_KHR    :: 1;
+    METAL_KHR    :: 2;
+    OPENGL_KHR   :: 3;
+    OPENGLES_KHR :: 4;
+    MAX_ENUM_KHR :: 2147483647;
+
+    VK_PHYSICAL_DEVICE_LAYERED_API_VULKAN_KHR   :: VULKAN_KHR;
+    VK_PHYSICAL_DEVICE_LAYERED_API_D3D12_KHR    :: D3D12_KHR;
+    VK_PHYSICAL_DEVICE_LAYERED_API_METAL_KHR    :: METAL_KHR;
+    VK_PHYSICAL_DEVICE_LAYERED_API_OPENGL_KHR   :: OPENGL_KHR;
+    VK_PHYSICAL_DEVICE_LAYERED_API_OPENGLES_KHR :: OPENGLES_KHR;
+    VK_PHYSICAL_DEVICE_LAYERED_API_MAX_ENUM_KHR :: MAX_ENUM_KHR;
+}
+
+VkPhysicalDeviceMaintenance7FeaturesKHR :: struct {
+    sType:        VkStructureType = .PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR;
+    pNext:        *void;
+    maintenance7: VkBool32;
+}
+
+VkPhysicalDeviceMaintenance7PropertiesKHR :: struct {
+    sType:                                                     VkStructureType = .PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR;
+    pNext:                                                     *void;
+    robustFragmentShadingRateAttachmentAccess:                 VkBool32;
+    separateDepthStencilAttachmentAccess:                      VkBool32;
+    maxDescriptorSetTotalUniformBuffersDynamic:                u32;
+    maxDescriptorSetTotalStorageBuffersDynamic:                u32;
+    maxDescriptorSetTotalBuffersDynamic:                       u32;
+    maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic: u32;
+    maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic: u32;
+    maxDescriptorSetUpdateAfterBindTotalBuffersDynamic:        u32;
+}
+
+VkPhysicalDeviceLayeredApiPropertiesKHR :: struct {
+    sType:      VkStructureType = .PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_KHR;
+    pNext:      *void;
+    vendorID:   u32;
+    deviceID:   u32;
+    layeredAPI: VkPhysicalDeviceLayeredApiKHR;
+    deviceName: [256] u8;
+}
+
+VkPhysicalDeviceLayeredApiPropertiesListKHR :: struct {
+    sType:           VkStructureType = .PHYSICAL_DEVICE_LAYERED_API_PROPERTIES_LIST_KHR;
+    pNext:           *void;
+    layeredApiCount: u32;
+    pLayeredApis:    *VkPhysicalDeviceLayeredApiPropertiesKHR;
+}
+
+VkPhysicalDeviceLayeredApiVulkanPropertiesKHR :: struct {
+    sType:      VkStructureType = .PHYSICAL_DEVICE_LAYERED_API_VULKAN_PROPERTIES_KHR;
+    pNext:      *void;
+    properties: VkPhysicalDeviceProperties2;
+}
 
 VkDebugReportCallbackEXT_T :: struct {}
 VkDebugReportCallbackEXT :: *VkDebugReportCallbackEXT_T;
@@ -20757,6 +20872,18 @@ VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV :: struct {
     extendedSparseBufferUsageFlags: VkBufferUsageFlags;
 }
 
+VkPhysicalDeviceLegacyVertexAttributesFeaturesEXT :: struct {
+    sType:                  VkStructureType = .PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_FEATURES_EXT;
+    pNext:                  *void;
+    legacyVertexAttributes: VkBool32;
+}
+
+VkPhysicalDeviceLegacyVertexAttributesPropertiesEXT :: struct {
+    sType:                      VkStructureType = .PHYSICAL_DEVICE_LEGACY_VERTEX_ATTRIBUTES_PROPERTIES_EXT;
+    pNext:                      *void;
+    nativeUnalignedPerformance: VkBool32;
+}
+
 VkLayerSettingTypeEXT :: enum u32 {
     BOOL32_EXT   :: 0;
     INT32_EXT    :: 1;
@@ -21081,10 +21208,34 @@ VkPhysicalDeviceShaderAtomicFloat16VectorFeaturesNV :: struct {
     shaderFloat16VectorAtomics: VkBool32;
 }
 
+VkPhysicalDeviceShaderReplicatedCompositesFeaturesEXT :: struct {
+    sType:                      VkStructureType = .PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT;
+    pNext:                      *void;
+    shaderReplicatedComposites: VkBool32;
+}
+
 VkPhysicalDeviceRayTracingValidationFeaturesNV :: struct {
     sType:                VkStructureType = .PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV;
     pNext:                *void;
     rayTracingValidation: VkBool32;
+}
+
+VkPhysicalDeviceImageAlignmentControlFeaturesMESA :: struct {
+    sType:                 VkStructureType = .PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_FEATURES_MESA;
+    pNext:                 *void;
+    imageAlignmentControl: VkBool32;
+}
+
+VkPhysicalDeviceImageAlignmentControlPropertiesMESA :: struct {
+    sType:                       VkStructureType = .PHYSICAL_DEVICE_IMAGE_ALIGNMENT_CONTROL_PROPERTIES_MESA;
+    pNext:                       *void;
+    supportedImageAlignmentMask: u32;
+}
+
+VkImageAlignmentControlCreateInfoMESA :: struct {
+    sType:                     VkStructureType = .IMAGE_ALIGNMENT_CONTROL_CREATE_INFO_MESA;
+    pNext:                     *void;
+    maximumRequestedAlignment: u32;
 }
 
 VkBuildAccelerationStructureModeKHR :: enum u32 {
