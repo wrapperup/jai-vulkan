@@ -9,6 +9,7 @@ amount of work to get things going well.
 */
 
 // This is commented out because I couldn't see it being used anywhere, if it is needed, I'll add it back
+// - Stowy
 // #module_parameters(USE_VULKAN_1_1 := true);  // #import this with USE_VULKAN_1_1 == false if your driver doesn't have those routines.
 
 VK_NULL_HANDLE                    :: null;
@@ -76,6 +77,9 @@ VK_API_VERSION_PATCH   :: (version: u32) -> u32 { return version & 0xfff; }
     libvulkan :: #library "win/vulkan-1";
 } else #if OS == .LINUX || OS == .ANDROID {
     #load "generated_linux.jai";
+    libvulkan :: #system_library "libvulkan";
+} else #if OS == .MACOS {
+    #load "generated_macos.jai";
     libvulkan :: #system_library "libvulkan";
 } else {
     #assert false  "Unsupported OS";

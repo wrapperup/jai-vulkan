@@ -8,6 +8,7 @@ AT_COMPILE_TIME   :: true;
 vulkan_h_location :: "source/vulkan.h";
 
 // if the lib path is empty system_library will be used.
+// On MacOS, it will try to get the path from the environement variable.
 #if OS == .WINDOWS {
     vulkan_lib_path :: "win";
 }  else {
@@ -71,8 +72,14 @@ generate_bindings :: () -> bool {
             array_add(*system_library_names, "libvulkan.so.1");
             output_filename  = "generated_linux.jai";
         } else #if OS == .MACOS {
-            // @ToDo
-            assert(false);
+            POSIX :: #import "POSIX";
+			vulkan_sdk_path := to_string(POSIX.getenv("VULKAN_SDK"));
+			if !vulkan_sdk_path then sdk_error_and_quit();
+
+            vulkan_library_path := tprint("%/lib/libvulkan.1.dylib", vulkan_sdk_path);
+
+            array_add(*libnames, vulkan_library_path);
+            output_filename  = "generated_macos.jai";
         } else {
             assert(false);
         }
@@ -364,3 +371,7 @@ get_sType_default_value_from_struct_name :: (name: string) -> string {
 #import "String";
 #import "Hash_Table";
 
+sdk_error_and_quit :: () {
+	write_string("Vulkan SDK not found. Please ensure that it's installed on your system!\n", true);
+	exit(1);
+}
