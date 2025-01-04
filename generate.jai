@@ -111,7 +111,6 @@ generate_bindings :: () -> bool {
     }
 
     init_string_builder(*enumeration_wrapper_builder);
-    flag_64_enums_to_compute.allocator = context.allocator;
 
     bindings_builder, success := generate_bindings(options, log_results = true);
     if !success return false;
