@@ -1,7 +1,7 @@
 //
 // This file was auto-generated using the following command:
 //
-// jai generate.jai
+// jai ./generate.jai
 //
 
 
@@ -1529,11 +1529,11 @@ VK_EXT_mesh_shader :: 1;
 VK_EXT_MESH_SHADER_SPEC_VERSION :: 1;
 VK_EXT_MESH_SHADER_EXTENSION_NAME :: "VK_EXT_mesh_shader";
 
-VkBool32 :: u32;
-VkDeviceAddress :: u64;
-VkDeviceSize :: u64;
-VkFlags :: u32;
-VkSampleMask :: u32;
+VkBool32 :: #type,isa u32;
+VkDeviceAddress :: #type,isa u64;
+VkDeviceSize :: #type,isa u64;
+VkFlags :: #type,isa u32;
+VkSampleMask :: #type,isa u32;
 VkBuffer_T :: struct {}
 VkBuffer :: *VkBuffer_T;
 VkImage_T :: struct {}
@@ -9981,7 +9981,7 @@ vkGetBufferOpaqueCaptureAddress :: (device: VkDevice, pInfo: *VkBufferDeviceAddr
 
 vkGetDeviceMemoryOpaqueCaptureAddress :: (device: VkDevice, pInfo: *VkDeviceMemoryOpaqueCaptureAddressInfo) -> u64 #foreign libvulkan;
 
-VkFlags64 :: u64;
+VkFlags64 :: #type,isa u64;
 VkPrivateDataSlot_T :: struct {}
 VkPrivateDataSlot :: *VkPrivateDataSlot_T;
 
@@ -10037,157 +10037,9 @@ VkToolPurposeFlagBits :: enum_flags u32 {
 
 VkToolPurposeFlags :: VkToolPurposeFlagBits;
 VkPrivateDataSlotCreateFlags :: VkFlags;
-VkPipelineStageFlags2 :: VkFlags64;
+VkPipelineStageFlags2 :: VkPipelineStageFlagBits2;
 
-// Flag bits for VkPipelineStageFlagBits2
-VkPipelineStageFlagBits2 :: VkFlags64;
-VK_PIPELINE_STAGE_2_NONE: VkPipelineStageFlagBits2 : 0;
-VK_PIPELINE_STAGE_2_NONE_KHR: VkPipelineStageFlagBits2 : 0;
-VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT: VkPipelineStageFlagBits2 : 1;
-VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR: VkPipelineStageFlagBits2 : 1;
-VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT: VkPipelineStageFlagBits2 : 2;
-VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR: VkPipelineStageFlagBits2 : 2;
-VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT: VkPipelineStageFlagBits2 : 4;
-VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT_KHR: VkPipelineStageFlagBits2 : 4;
-VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT: VkPipelineStageFlagBits2 : 8;
-VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 8;
-VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT: VkPipelineStageFlagBits2 : 16;
-VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 16;
-VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT: VkPipelineStageFlagBits2 : 32;
-VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 32;
-VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT: VkPipelineStageFlagBits2 : 64;
-VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 64;
-VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT: VkPipelineStageFlagBits2 : 128;
-VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 128;
-VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT: VkPipelineStageFlagBits2 : 256;
-VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT_KHR: VkPipelineStageFlagBits2 : 256;
-VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT: VkPipelineStageFlagBits2 : 512;
-VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT_KHR: VkPipelineStageFlagBits2 : 512;
-VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT: VkPipelineStageFlagBits2 : 1024;
-VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT_KHR: VkPipelineStageFlagBits2 : 1024;
-VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT: VkPipelineStageFlagBits2 : 2048;
-VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 2048;
-VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT: VkPipelineStageFlagBits2 : 4096;
-VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT_KHR: VkPipelineStageFlagBits2 : 4096;
-VK_PIPELINE_STAGE_2_TRANSFER_BIT: VkPipelineStageFlagBits2 : 4096;
-VK_PIPELINE_STAGE_2_TRANSFER_BIT_KHR: VkPipelineStageFlagBits2 : 4096;
-VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT: VkPipelineStageFlagBits2 : 8192;
-VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT_KHR: VkPipelineStageFlagBits2 : 8192;
-VK_PIPELINE_STAGE_2_HOST_BIT: VkPipelineStageFlagBits2 : 16384;
-VK_PIPELINE_STAGE_2_HOST_BIT_KHR: VkPipelineStageFlagBits2 : 16384;
-VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT: VkPipelineStageFlagBits2 : 32768;
-VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT_KHR: VkPipelineStageFlagBits2 : 32768;
-VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT: VkPipelineStageFlagBits2 : 65536;
-VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR: VkPipelineStageFlagBits2 : 65536;
-VK_PIPELINE_STAGE_2_COPY_BIT: VkPipelineStageFlagBits2 : 4294967296;
-VK_PIPELINE_STAGE_2_COPY_BIT_KHR: VkPipelineStageFlagBits2 : 4294967296;
-VK_PIPELINE_STAGE_2_RESOLVE_BIT: VkPipelineStageFlagBits2 : 8589934592;
-VK_PIPELINE_STAGE_2_RESOLVE_BIT_KHR: VkPipelineStageFlagBits2 : 8589934592;
-VK_PIPELINE_STAGE_2_BLIT_BIT: VkPipelineStageFlagBits2 : 17179869184;
-VK_PIPELINE_STAGE_2_BLIT_BIT_KHR: VkPipelineStageFlagBits2 : 17179869184;
-VK_PIPELINE_STAGE_2_CLEAR_BIT: VkPipelineStageFlagBits2 : 34359738368;
-VK_PIPELINE_STAGE_2_CLEAR_BIT_KHR: VkPipelineStageFlagBits2 : 34359738368;
-VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT: VkPipelineStageFlagBits2 : 68719476736;
-VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT_KHR: VkPipelineStageFlagBits2 : 68719476736;
-VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT: VkPipelineStageFlagBits2 : 137438953472;
-VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT_KHR: VkPipelineStageFlagBits2 : 137438953472;
-VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT: VkPipelineStageFlagBits2 : 274877906944;
-VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT_KHR: VkPipelineStageFlagBits2 : 274877906944;
-VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR: VkPipelineStageFlagBits2 : 67108864;
-VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR: VkPipelineStageFlagBits2 : 134217728;
-VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT: VkPipelineStageFlagBits2 : 16777216;
-VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT: VkPipelineStageFlagBits2 : 262144;
-VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV: VkPipelineStageFlagBits2 : 131072;
-VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR: VkPipelineStageFlagBits2 : 4194304;
-VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV: VkPipelineStageFlagBits2 : 4194304;
-VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR: VkPipelineStageFlagBits2 : 33554432;
-VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR: VkPipelineStageFlagBits2 : 2097152;
-VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_NV: VkPipelineStageFlagBits2 : 2097152;
-VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_NV: VkPipelineStageFlagBits2 : 33554432;
-VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT: VkPipelineStageFlagBits2 : 8388608;
-VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV: VkPipelineStageFlagBits2 : 524288;
-VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV: VkPipelineStageFlagBits2 : 1048576;
-VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT: VkPipelineStageFlagBits2 : 524288;
-VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT: VkPipelineStageFlagBits2 : 1048576;
-VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI: VkPipelineStageFlagBits2 : 549755813888;
-VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI: VkPipelineStageFlagBits2 : 549755813888;
-VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI: VkPipelineStageFlagBits2 : 1099511627776;
-VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR: VkPipelineStageFlagBits2 : 268435456;
-VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT: VkPipelineStageFlagBits2 : 1073741824;
-VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI: VkPipelineStageFlagBits2 : 2199023255552;
-VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV: VkPipelineStageFlagBits2 : 536870912;
-
-VkAccessFlags2 :: VkFlags64;
-
-// Flag bits for VkAccessFlagBits2
-VkAccessFlagBits2 :: VkFlags64;
-VK_ACCESS_2_NONE: VkAccessFlagBits2 : 0;
-VK_ACCESS_2_NONE_KHR: VkAccessFlagBits2 : 0;
-VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT: VkAccessFlagBits2 : 1;
-VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT_KHR: VkAccessFlagBits2 : 1;
-VK_ACCESS_2_INDEX_READ_BIT: VkAccessFlagBits2 : 2;
-VK_ACCESS_2_INDEX_READ_BIT_KHR: VkAccessFlagBits2 : 2;
-VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT: VkAccessFlagBits2 : 4;
-VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT_KHR: VkAccessFlagBits2 : 4;
-VK_ACCESS_2_UNIFORM_READ_BIT: VkAccessFlagBits2 : 8;
-VK_ACCESS_2_UNIFORM_READ_BIT_KHR: VkAccessFlagBits2 : 8;
-VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT: VkAccessFlagBits2 : 16;
-VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT_KHR: VkAccessFlagBits2 : 16;
-VK_ACCESS_2_SHADER_READ_BIT: VkAccessFlagBits2 : 32;
-VK_ACCESS_2_SHADER_READ_BIT_KHR: VkAccessFlagBits2 : 32;
-VK_ACCESS_2_SHADER_WRITE_BIT: VkAccessFlagBits2 : 64;
-VK_ACCESS_2_SHADER_WRITE_BIT_KHR: VkAccessFlagBits2 : 64;
-VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT: VkAccessFlagBits2 : 128;
-VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT_KHR: VkAccessFlagBits2 : 128;
-VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT: VkAccessFlagBits2 : 256;
-VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT_KHR: VkAccessFlagBits2 : 256;
-VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT: VkAccessFlagBits2 : 512;
-VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR: VkAccessFlagBits2 : 512;
-VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT: VkAccessFlagBits2 : 1024;
-VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR: VkAccessFlagBits2 : 1024;
-VK_ACCESS_2_TRANSFER_READ_BIT: VkAccessFlagBits2 : 2048;
-VK_ACCESS_2_TRANSFER_READ_BIT_KHR: VkAccessFlagBits2 : 2048;
-VK_ACCESS_2_TRANSFER_WRITE_BIT: VkAccessFlagBits2 : 4096;
-VK_ACCESS_2_TRANSFER_WRITE_BIT_KHR: VkAccessFlagBits2 : 4096;
-VK_ACCESS_2_HOST_READ_BIT: VkAccessFlagBits2 : 8192;
-VK_ACCESS_2_HOST_READ_BIT_KHR: VkAccessFlagBits2 : 8192;
-VK_ACCESS_2_HOST_WRITE_BIT: VkAccessFlagBits2 : 16384;
-VK_ACCESS_2_HOST_WRITE_BIT_KHR: VkAccessFlagBits2 : 16384;
-VK_ACCESS_2_MEMORY_READ_BIT: VkAccessFlagBits2 : 32768;
-VK_ACCESS_2_MEMORY_READ_BIT_KHR: VkAccessFlagBits2 : 32768;
-VK_ACCESS_2_MEMORY_WRITE_BIT: VkAccessFlagBits2 : 65536;
-VK_ACCESS_2_MEMORY_WRITE_BIT_KHR: VkAccessFlagBits2 : 65536;
-VK_ACCESS_2_SHADER_SAMPLED_READ_BIT: VkAccessFlagBits2 : 4294967296;
-VK_ACCESS_2_SHADER_SAMPLED_READ_BIT_KHR: VkAccessFlagBits2 : 4294967296;
-VK_ACCESS_2_SHADER_STORAGE_READ_BIT: VkAccessFlagBits2 : 8589934592;
-VK_ACCESS_2_SHADER_STORAGE_READ_BIT_KHR: VkAccessFlagBits2 : 8589934592;
-VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT: VkAccessFlagBits2 : 17179869184;
-VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT_KHR: VkAccessFlagBits2 : 17179869184;
-VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR: VkAccessFlagBits2 : 34359738368;
-VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR: VkAccessFlagBits2 : 68719476736;
-VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR: VkAccessFlagBits2 : 137438953472;
-VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR: VkAccessFlagBits2 : 274877906944;
-VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT: VkAccessFlagBits2 : 33554432;
-VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT: VkAccessFlagBits2 : 67108864;
-VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT: VkAccessFlagBits2 : 134217728;
-VK_ACCESS_2_CONDITIONAL_RENDERING_READ_BIT_EXT: VkAccessFlagBits2 : 1048576;
-VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV: VkAccessFlagBits2 : 131072;
-VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV: VkAccessFlagBits2 : 262144;
-VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR: VkAccessFlagBits2 : 8388608;
-VK_ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV: VkAccessFlagBits2 : 8388608;
-VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR: VkAccessFlagBits2 : 2097152;
-VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_KHR: VkAccessFlagBits2 : 4194304;
-VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_NV: VkAccessFlagBits2 : 2097152;
-VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_NV: VkAccessFlagBits2 : 4194304;
-VK_ACCESS_2_FRAGMENT_DENSITY_MAP_READ_BIT_EXT: VkAccessFlagBits2 : 16777216;
-VK_ACCESS_2_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT: VkAccessFlagBits2 : 524288;
-VK_ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT: VkAccessFlagBits2 : 2199023255552;
-VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI: VkAccessFlagBits2 : 549755813888;
-VK_ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR: VkAccessFlagBits2 : 1099511627776;
-VK_ACCESS_2_MICROMAP_READ_BIT_EXT: VkAccessFlagBits2 : 17592186044416;
-VK_ACCESS_2_MICROMAP_WRITE_BIT_EXT: VkAccessFlagBits2 : 35184372088832;
-VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV: VkAccessFlagBits2 : 4398046511104;
-VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV: VkAccessFlagBits2 : 8796093022208;
+VkAccessFlags2 :: VkAccessFlagBits2;
 
 VkSubmitFlagBits :: enum_flags u32 {
     PROTECTED_BIT      :: 0x1;
@@ -10226,80 +10078,7 @@ VkRenderingFlagBits :: enum_flags u32 {
 }
 
 VkRenderingFlags :: VkRenderingFlagBits;
-VkFormatFeatureFlags2 :: VkFlags64;
-
-// Flag bits for VkFormatFeatureFlagBits2
-VkFormatFeatureFlagBits2 :: VkFlags64;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT: VkFormatFeatureFlagBits2 : 1;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT_KHR: VkFormatFeatureFlagBits2 : 1;
-VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT: VkFormatFeatureFlagBits2 : 2;
-VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT_KHR: VkFormatFeatureFlagBits2 : 2;
-VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT: VkFormatFeatureFlagBits2 : 4;
-VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT_KHR: VkFormatFeatureFlagBits2 : 4;
-VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT: VkFormatFeatureFlagBits2 : 8;
-VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR: VkFormatFeatureFlagBits2 : 8;
-VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT: VkFormatFeatureFlagBits2 : 16;
-VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT_KHR: VkFormatFeatureFlagBits2 : 16;
-VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT: VkFormatFeatureFlagBits2 : 32;
-VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR: VkFormatFeatureFlagBits2 : 32;
-VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT: VkFormatFeatureFlagBits2 : 64;
-VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT_KHR: VkFormatFeatureFlagBits2 : 64;
-VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT: VkFormatFeatureFlagBits2 : 128;
-VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT_KHR: VkFormatFeatureFlagBits2 : 128;
-VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT: VkFormatFeatureFlagBits2 : 256;
-VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT_KHR: VkFormatFeatureFlagBits2 : 256;
-VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT: VkFormatFeatureFlagBits2 : 512;
-VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR: VkFormatFeatureFlagBits2 : 512;
-VK_FORMAT_FEATURE_2_BLIT_SRC_BIT: VkFormatFeatureFlagBits2 : 1024;
-VK_FORMAT_FEATURE_2_BLIT_SRC_BIT_KHR: VkFormatFeatureFlagBits2 : 1024;
-VK_FORMAT_FEATURE_2_BLIT_DST_BIT: VkFormatFeatureFlagBits2 : 2048;
-VK_FORMAT_FEATURE_2_BLIT_DST_BIT_KHR: VkFormatFeatureFlagBits2 : 2048;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT: VkFormatFeatureFlagBits2 : 4096;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR: VkFormatFeatureFlagBits2 : 4096;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT: VkFormatFeatureFlagBits2 : 8192;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT: VkFormatFeatureFlagBits2 : 8192;
-VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT: VkFormatFeatureFlagBits2 : 16384;
-VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT_KHR: VkFormatFeatureFlagBits2 : 16384;
-VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT: VkFormatFeatureFlagBits2 : 32768;
-VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT_KHR: VkFormatFeatureFlagBits2 : 32768;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT: VkFormatFeatureFlagBits2 : 65536;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR: VkFormatFeatureFlagBits2 : 65536;
-VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT: VkFormatFeatureFlagBits2 : 131072;
-VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT_KHR: VkFormatFeatureFlagBits2 : 131072;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT: VkFormatFeatureFlagBits2 : 262144;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR: VkFormatFeatureFlagBits2 : 262144;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT: VkFormatFeatureFlagBits2 : 524288;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR: VkFormatFeatureFlagBits2 : 524288;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT: VkFormatFeatureFlagBits2 : 1048576;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR: VkFormatFeatureFlagBits2 : 1048576;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT: VkFormatFeatureFlagBits2 : 2097152;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR: VkFormatFeatureFlagBits2 : 2097152;
-VK_FORMAT_FEATURE_2_DISJOINT_BIT: VkFormatFeatureFlagBits2 : 4194304;
-VK_FORMAT_FEATURE_2_DISJOINT_BIT_KHR: VkFormatFeatureFlagBits2 : 4194304;
-VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT: VkFormatFeatureFlagBits2 : 8388608;
-VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT_KHR: VkFormatFeatureFlagBits2 : 8388608;
-VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT: VkFormatFeatureFlagBits2 : 2147483648;
-VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT_KHR: VkFormatFeatureFlagBits2 : 2147483648;
-VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT: VkFormatFeatureFlagBits2 : 4294967296;
-VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR: VkFormatFeatureFlagBits2 : 4294967296;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT: VkFormatFeatureFlagBits2 : 8589934592;
-VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR: VkFormatFeatureFlagBits2 : 8589934592;
-VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR: VkFormatFeatureFlagBits2 : 33554432;
-VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR: VkFormatFeatureFlagBits2 : 67108864;
-VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR: VkFormatFeatureFlagBits2 : 536870912;
-VK_FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT: VkFormatFeatureFlagBits2 : 16777216;
-VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR: VkFormatFeatureFlagBits2 : 1073741824;
-VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT: VkFormatFeatureFlagBits2 : 70368744177664;
-VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR: VkFormatFeatureFlagBits2 : 134217728;
-VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR: VkFormatFeatureFlagBits2 : 268435456;
-VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV: VkFormatFeatureFlagBits2 : 274877906944;
-VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM: VkFormatFeatureFlagBits2 : 17179869184;
-VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM: VkFormatFeatureFlagBits2 : 34359738368;
-VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM: VkFormatFeatureFlagBits2 : 68719476736;
-VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM: VkFormatFeatureFlagBits2 : 137438953472;
-VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV: VkFormatFeatureFlagBits2 : 1099511627776;
-VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV: VkFormatFeatureFlagBits2 : 2199023255552;
-VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV: VkFormatFeatureFlagBits2 : 4398046511104;
+VkFormatFeatureFlags2 :: VkFormatFeatureFlagBits2;
 
 VkPhysicalDeviceVulkan13Features :: struct {
     sType:                                              VkStructureType = .PHYSICAL_DEVICE_VULKAN_1_3_FEATURES;
@@ -11926,18 +11705,21 @@ StdVideoH264NonVclNaluType :: enum u32 {
 }
 
 StdVideoH264SpsVuiFlags :: struct {
-    aspect_ratio_info_present_flag:  u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 1*/ overscan_info_present_flag:      u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 2*/ overscan_appropriate_flag:       u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 3*/ video_signal_type_present_flag:  u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 4*/ video_full_range_flag:           u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 5*/ color_description_present_flag:  u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 6*/ chroma_loc_info_present_flag:    u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 7*/ timing_info_present_flag:        u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 8*/ fixed_frame_rate_flag:           u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 9*/ bitstream_restriction_flag:      u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 10*/ nal_hrd_parameters_present_flag: u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 11*/ vcl_hrd_parameters_present_flag: u32;
+    __bitfield: u32;
+    /* 
+        aspect_ratio_info_present_flag: u32; /* 1 bits */
+        overscan_info_present_flag: u32; /* 1 bits */
+        overscan_appropriate_flag: u32; /* 1 bits */
+        video_signal_type_present_flag: u32; /* 1 bits */
+        video_full_range_flag: u32; /* 1 bits */
+        color_description_present_flag: u32; /* 1 bits */
+        chroma_loc_info_present_flag: u32; /* 1 bits */
+        timing_info_present_flag: u32; /* 1 bits */
+        fixed_frame_rate_flag: u32; /* 1 bits */
+        bitstream_restriction_flag: u32; /* 1 bits */
+        nal_hrd_parameters_present_flag: u32; /* 1 bits */
+        vcl_hrd_parameters_present_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH264HrdParameters :: struct {
@@ -11974,22 +11756,25 @@ StdVideoH264SequenceParameterSetVui :: struct {
 }
 
 StdVideoH264SpsFlags :: struct {
-    constraint_set0_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 1*/ constraint_set1_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 2*/ constraint_set2_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 3*/ constraint_set3_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 4*/ constraint_set4_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 5*/ constraint_set5_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 6*/ direct_8x8_inference_flag:            u32;
-    #place constraint_set0_flag; /*bitfield 7*/ mb_adaptive_frame_field_flag:         u32;
-    #place constraint_set0_flag; /*bitfield 8*/ frame_mbs_only_flag:                  u32;
-    #place constraint_set0_flag; /*bitfield 9*/ delta_pic_order_always_zero_flag:     u32;
-    #place constraint_set0_flag; /*bitfield 10*/ separate_colour_plane_flag:           u32;
-    #place constraint_set0_flag; /*bitfield 11*/ gaps_in_frame_num_value_allowed_flag: u32;
-    #place constraint_set0_flag; /*bitfield 12*/ qpprime_y_zero_transform_bypass_flag: u32;
-    #place constraint_set0_flag; /*bitfield 13*/ frame_cropping_flag:                  u32;
-    #place constraint_set0_flag; /*bitfield 14*/ seq_scaling_matrix_present_flag:      u32;
-    #place constraint_set0_flag; /*bitfield 15*/ vui_parameters_present_flag:          u32;
+    __bitfield: u32;
+    /* 
+        constraint_set0_flag: u32; /* 1 bits */
+        constraint_set1_flag: u32; /* 1 bits */
+        constraint_set2_flag: u32; /* 1 bits */
+        constraint_set3_flag: u32; /* 1 bits */
+        constraint_set4_flag: u32; /* 1 bits */
+        constraint_set5_flag: u32; /* 1 bits */
+        direct_8x8_inference_flag: u32; /* 1 bits */
+        mb_adaptive_frame_field_flag: u32; /* 1 bits */
+        frame_mbs_only_flag: u32; /* 1 bits */
+        delta_pic_order_always_zero_flag: u32; /* 1 bits */
+        separate_colour_plane_flag: u32; /* 1 bits */
+        gaps_in_frame_num_value_allowed_flag: u32; /* 1 bits */
+        qpprime_y_zero_transform_bypass_flag: u32; /* 1 bits */
+        frame_cropping_flag: u32; /* 1 bits */
+        seq_scaling_matrix_present_flag: u32; /* 1 bits */
+        vui_parameters_present_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH264ScalingLists :: struct {
@@ -12028,14 +11813,17 @@ StdVideoH264SequenceParameterSet :: struct {
 }
 
 StdVideoH264PpsFlags :: struct {
-    transform_8x8_mode_flag:                      u32;
-    #place transform_8x8_mode_flag; /*bitfield 1*/ redundant_pic_cnt_present_flag:               u32;
-    #place transform_8x8_mode_flag; /*bitfield 2*/ constrained_intra_pred_flag:                  u32;
-    #place transform_8x8_mode_flag; /*bitfield 3*/ deblocking_filter_control_present_flag:       u32;
-    #place transform_8x8_mode_flag; /*bitfield 4*/ weighted_pred_flag:                           u32;
-    #place transform_8x8_mode_flag; /*bitfield 5*/ bottom_field_pic_order_in_frame_present_flag: u32;
-    #place transform_8x8_mode_flag; /*bitfield 6*/ entropy_coding_mode_flag:                     u32;
-    #place transform_8x8_mode_flag; /*bitfield 7*/ pic_scaling_matrix_present_flag:              u32;
+    __bitfield: u32;
+    /* 
+        transform_8x8_mode_flag: u32; /* 1 bits */
+        redundant_pic_cnt_present_flag: u32; /* 1 bits */
+        constrained_intra_pred_flag: u32; /* 1 bits */
+        deblocking_filter_control_present_flag: u32; /* 1 bits */
+        weighted_pred_flag: u32; /* 1 bits */
+        bottom_field_pic_order_in_frame_present_flag: u32; /* 1 bits */
+        entropy_coding_mode_flag: u32; /* 1 bits */
+        pic_scaling_matrix_present_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH264PictureParameterSet :: struct {
@@ -12074,29 +11862,41 @@ StdVideoEncodeH264WeightTable :: struct {
 }
 
 StdVideoEncodeH264SliceHeaderFlags :: struct {
-    direct_spatial_mv_pred_flag:      u32;
-    #place direct_spatial_mv_pred_flag; /*bitfield 1*/ num_ref_idx_active_override_flag: u32;
-    #place direct_spatial_mv_pred_flag; /*bitfield 2*/ reserved:                         u32;
+    __bitfield: u32;
+    /* 
+        direct_spatial_mv_pred_flag: u32; /* 1 bits */
+        num_ref_idx_active_override_flag: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH264PictureInfoFlags :: struct {
-    IdrPicFlag:                         u32;
-    #place IdrPicFlag; /*bitfield 1*/ is_reference:                       u32;
-    #place IdrPicFlag; /*bitfield 2*/ no_output_of_prior_pics_flag:       u32;
-    #place IdrPicFlag; /*bitfield 3*/ long_term_reference_flag:           u32;
-    #place IdrPicFlag; /*bitfield 4*/ adaptive_ref_pic_marking_mode_flag: u32;
-    #place IdrPicFlag; /*bitfield 5*/ reserved:                           u32;
+    __bitfield: u32;
+    /* 
+        IdrPicFlag: u32; /* 1 bits */
+        is_reference: u32; /* 1 bits */
+        no_output_of_prior_pics_flag: u32; /* 1 bits */
+        long_term_reference_flag: u32; /* 1 bits */
+        adaptive_ref_pic_marking_mode_flag: u32; /* 1 bits */
+        reserved: u32; /* 27 bits */;
+    */
 }
 
 StdVideoEncodeH264ReferenceInfoFlags :: struct {
-    used_for_long_term_reference: u32;
-    #place used_for_long_term_reference; /*bitfield 1*/ reserved:                     u32;
+    __bitfield: u32;
+    /* 
+        used_for_long_term_reference: u32; /* 1 bits */
+        reserved: u32; /* 31 bits */;
+    */
 }
 
 StdVideoEncodeH264ReferenceListsInfoFlags :: struct {
-    ref_pic_list_modification_flag_l0: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 1*/ ref_pic_list_modification_flag_l1: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 2*/ reserved:                          u32;
+    __bitfield: u32;
+    /* 
+        ref_pic_list_modification_flag_l0: u32; /* 1 bits */
+        ref_pic_list_modification_flag_l1: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH264RefListModEntry :: struct {
@@ -12554,13 +12354,16 @@ StdVideoH265SubLayerHrdParameters :: struct {
 }
 
 StdVideoH265HrdFlags :: struct {
-    nal_hrd_parameters_present_flag:           u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 1*/ vcl_hrd_parameters_present_flag:           u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 2*/ sub_pic_hrd_params_present_flag:           u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 3*/ sub_pic_cpb_params_in_pic_timing_sei_flag: u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 4*/ fixed_pic_rate_general_flag:               u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 12*/ fixed_pic_rate_within_cvs_flag:            u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 20*/ low_delay_hrd_flag:                        u32;
+    __bitfield: u32;
+    /* 
+        nal_hrd_parameters_present_flag: u32; /* 1 bits */
+        vcl_hrd_parameters_present_flag: u32; /* 1 bits */
+        sub_pic_hrd_params_present_flag: u32; /* 1 bits */
+        sub_pic_cpb_params_in_pic_timing_sei_flag: u32; /* 1 bits */
+        fixed_pic_rate_general_flag: u32; /* 8 bits */
+        fixed_pic_rate_within_cvs_flag: u32; /* 8 bits */
+        low_delay_hrd_flag: u32; /* 8 bits */;
+    */
 }
 
 StdVideoH265HrdParameters :: struct {
@@ -12582,18 +12385,24 @@ StdVideoH265HrdParameters :: struct {
 }
 
 StdVideoH265VpsFlags :: struct {
-    vps_temporal_id_nesting_flag:             u32;
-    #place vps_temporal_id_nesting_flag; /*bitfield 1*/ vps_sub_layer_ordering_info_present_flag: u32;
-    #place vps_temporal_id_nesting_flag; /*bitfield 2*/ vps_timing_info_present_flag:             u32;
-    #place vps_temporal_id_nesting_flag; /*bitfield 3*/ vps_poc_proportional_to_timing_flag:      u32;
+    __bitfield: u32;
+    /* 
+        vps_temporal_id_nesting_flag: u32; /* 1 bits */
+        vps_sub_layer_ordering_info_present_flag: u32; /* 1 bits */
+        vps_timing_info_present_flag: u32; /* 1 bits */
+        vps_poc_proportional_to_timing_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ProfileTierLevelFlags :: struct {
-    general_tier_flag:                  u32;
-    #place general_tier_flag; /*bitfield 1*/ general_progressive_source_flag:    u32;
-    #place general_tier_flag; /*bitfield 2*/ general_interlaced_source_flag:     u32;
-    #place general_tier_flag; /*bitfield 3*/ general_non_packed_constraint_flag: u32;
-    #place general_tier_flag; /*bitfield 4*/ general_frame_only_constraint_flag: u32;
+    __bitfield: u32;
+    /* 
+        general_tier_flag: u32; /* 1 bits */
+        general_progressive_source_flag: u32; /* 1 bits */
+        general_interlaced_source_flag: u32; /* 1 bits */
+        general_non_packed_constraint_flag: u32; /* 1 bits */
+        general_frame_only_constraint_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ProfileTierLevel :: struct {
@@ -12627,24 +12436,27 @@ StdVideoH265ScalingLists :: struct {
 }
 
 StdVideoH265SpsVuiFlags :: struct {
-    aspect_ratio_info_present_flag:          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 1*/ overscan_info_present_flag:              u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 2*/ overscan_appropriate_flag:               u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 3*/ video_signal_type_present_flag:          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 4*/ video_full_range_flag:                   u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 5*/ colour_description_present_flag:         u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 6*/ chroma_loc_info_present_flag:            u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 7*/ neutral_chroma_indication_flag:          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 8*/ field_seq_flag:                          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 9*/ frame_field_info_present_flag:           u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 10*/ default_display_window_flag:             u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 11*/ vui_timing_info_present_flag:            u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 12*/ vui_poc_proportional_to_timing_flag:     u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 13*/ vui_hrd_parameters_present_flag:         u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 14*/ bitstream_restriction_flag:              u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 15*/ tiles_fixed_structure_flag:              u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 16*/ motion_vectors_over_pic_boundaries_flag: u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 17*/ restricted_ref_pic_lists_flag:           u32;
+    __bitfield: u32;
+    /* 
+        aspect_ratio_info_present_flag: u32; /* 1 bits */
+        overscan_info_present_flag: u32; /* 1 bits */
+        overscan_appropriate_flag: u32; /* 1 bits */
+        video_signal_type_present_flag: u32; /* 1 bits */
+        video_full_range_flag: u32; /* 1 bits */
+        colour_description_present_flag: u32; /* 1 bits */
+        chroma_loc_info_present_flag: u32; /* 1 bits */
+        neutral_chroma_indication_flag: u32; /* 1 bits */
+        field_seq_flag: u32; /* 1 bits */
+        frame_field_info_present_flag: u32; /* 1 bits */
+        default_display_window_flag: u32; /* 1 bits */
+        vui_timing_info_present_flag: u32; /* 1 bits */
+        vui_poc_proportional_to_timing_flag: u32; /* 1 bits */
+        vui_hrd_parameters_present_flag: u32; /* 1 bits */
+        bitstream_restriction_flag: u32; /* 1 bits */
+        tiles_fixed_structure_flag: u32; /* 1 bits */
+        motion_vectors_over_pic_boundaries_flag: u32; /* 1 bits */
+        restricted_ref_pic_lists_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265SequenceParameterSetVui :: struct {
@@ -12681,41 +12493,47 @@ StdVideoH265PredictorPaletteEntries :: struct {
 }
 
 StdVideoH265SpsFlags :: struct {
-    sps_temporal_id_nesting_flag:                    u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 1*/ separate_colour_plane_flag:                      u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 2*/ conformance_window_flag:                         u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 3*/ sps_sub_layer_ordering_info_present_flag:        u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 4*/ scaling_list_enabled_flag:                       u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 5*/ sps_scaling_list_data_present_flag:              u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 6*/ amp_enabled_flag:                                u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 7*/ sample_adaptive_offset_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 8*/ pcm_enabled_flag:                                u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 9*/ pcm_loop_filter_disabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 10*/ long_term_ref_pics_present_flag:                 u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 11*/ sps_temporal_mvp_enabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 12*/ strong_intra_smoothing_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 13*/ vui_parameters_present_flag:                     u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 14*/ sps_extension_present_flag:                      u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 15*/ sps_range_extension_flag:                        u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 16*/ transform_skip_rotation_enabled_flag:            u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 17*/ transform_skip_context_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 18*/ implicit_rdpcm_enabled_flag:                     u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 19*/ explicit_rdpcm_enabled_flag:                     u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 20*/ extended_precision_processing_flag:              u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 21*/ intra_smoothing_disabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 22*/ high_precision_offsets_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 23*/ persistent_rice_adaptation_enabled_flag:         u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 24*/ cabac_bypass_alignment_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 25*/ sps_scc_extension_flag:                          u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 26*/ sps_curr_pic_ref_enabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 27*/ palette_mode_enabled_flag:                       u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 28*/ sps_palette_predictor_initializers_present_flag: u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 29*/ intra_boundary_filtering_disabled_flag:          u32;
+    __bitfield: u32;
+    /* 
+        sps_temporal_id_nesting_flag: u32; /* 1 bits */
+        separate_colour_plane_flag: u32; /* 1 bits */
+        conformance_window_flag: u32; /* 1 bits */
+        sps_sub_layer_ordering_info_present_flag: u32; /* 1 bits */
+        scaling_list_enabled_flag: u32; /* 1 bits */
+        sps_scaling_list_data_present_flag: u32; /* 1 bits */
+        amp_enabled_flag: u32; /* 1 bits */
+        sample_adaptive_offset_enabled_flag: u32; /* 1 bits */
+        pcm_enabled_flag: u32; /* 1 bits */
+        pcm_loop_filter_disabled_flag: u32; /* 1 bits */
+        long_term_ref_pics_present_flag: u32; /* 1 bits */
+        sps_temporal_mvp_enabled_flag: u32; /* 1 bits */
+        strong_intra_smoothing_enabled_flag: u32; /* 1 bits */
+        vui_parameters_present_flag: u32; /* 1 bits */
+        sps_extension_present_flag: u32; /* 1 bits */
+        sps_range_extension_flag: u32; /* 1 bits */
+        transform_skip_rotation_enabled_flag: u32; /* 1 bits */
+        transform_skip_context_enabled_flag: u32; /* 1 bits */
+        implicit_rdpcm_enabled_flag: u32; /* 1 bits */
+        explicit_rdpcm_enabled_flag: u32; /* 1 bits */
+        extended_precision_processing_flag: u32; /* 1 bits */
+        intra_smoothing_disabled_flag: u32; /* 1 bits */
+        high_precision_offsets_enabled_flag: u32; /* 1 bits */
+        persistent_rice_adaptation_enabled_flag: u32; /* 1 bits */
+        cabac_bypass_alignment_enabled_flag: u32; /* 1 bits */
+        sps_scc_extension_flag: u32; /* 1 bits */
+        sps_curr_pic_ref_enabled_flag: u32; /* 1 bits */
+        palette_mode_enabled_flag: u32; /* 1 bits */
+        sps_palette_predictor_initializers_present_flag: u32; /* 1 bits */
+        intra_boundary_filtering_disabled_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ShortTermRefPicSetFlags :: struct {
-    inter_ref_pic_set_prediction_flag: u32;
-    #place inter_ref_pic_set_prediction_flag; /*bitfield 1*/ delta_rps_sign:                    u32;
+    __bitfield: u32;
+    /* 
+        inter_ref_pic_set_prediction_flag: u32; /* 1 bits */
+        delta_rps_sign: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ShortTermRefPicSet :: struct {
@@ -12783,37 +12601,40 @@ StdVideoH265SequenceParameterSet :: struct {
 }
 
 StdVideoH265PpsFlags :: struct {
-    dependent_slice_segments_enabled_flag:           u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 1*/ output_flag_present_flag:                        u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 2*/ sign_data_hiding_enabled_flag:                   u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 3*/ cabac_init_present_flag:                         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 4*/ constrained_intra_pred_flag:                     u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 5*/ transform_skip_enabled_flag:                     u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 6*/ cu_qp_delta_enabled_flag:                        u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 7*/ pps_slice_chroma_qp_offsets_present_flag:        u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 8*/ weighted_pred_flag:                              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 9*/ weighted_bipred_flag:                            u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 10*/ transquant_bypass_enabled_flag:                  u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 11*/ tiles_enabled_flag:                              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 12*/ entropy_coding_sync_enabled_flag:                u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 13*/ uniform_spacing_flag:                            u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 14*/ loop_filter_across_tiles_enabled_flag:           u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 15*/ pps_loop_filter_across_slices_enabled_flag:      u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 16*/ deblocking_filter_control_present_flag:          u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 17*/ deblocking_filter_override_enabled_flag:         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 18*/ pps_deblocking_filter_disabled_flag:             u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 19*/ pps_scaling_list_data_present_flag:              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 20*/ lists_modification_present_flag:                 u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 21*/ slice_segment_header_extension_present_flag:     u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 22*/ pps_extension_present_flag:                      u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 23*/ cross_component_prediction_enabled_flag:         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 24*/ chroma_qp_offset_list_enabled_flag:              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 25*/ pps_curr_pic_ref_enabled_flag:                   u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 26*/ residual_adaptive_colour_transform_enabled_flag: u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 27*/ pps_slice_act_qp_offsets_present_flag:           u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 28*/ pps_palette_predictor_initializers_present_flag: u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 29*/ monochrome_palette_flag:                         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 30*/ pps_range_extension_flag:                        u32;
+    __bitfield: u32;
+    /* 
+        dependent_slice_segments_enabled_flag: u32; /* 1 bits */
+        output_flag_present_flag: u32; /* 1 bits */
+        sign_data_hiding_enabled_flag: u32; /* 1 bits */
+        cabac_init_present_flag: u32; /* 1 bits */
+        constrained_intra_pred_flag: u32; /* 1 bits */
+        transform_skip_enabled_flag: u32; /* 1 bits */
+        cu_qp_delta_enabled_flag: u32; /* 1 bits */
+        pps_slice_chroma_qp_offsets_present_flag: u32; /* 1 bits */
+        weighted_pred_flag: u32; /* 1 bits */
+        weighted_bipred_flag: u32; /* 1 bits */
+        transquant_bypass_enabled_flag: u32; /* 1 bits */
+        tiles_enabled_flag: u32; /* 1 bits */
+        entropy_coding_sync_enabled_flag: u32; /* 1 bits */
+        uniform_spacing_flag: u32; /* 1 bits */
+        loop_filter_across_tiles_enabled_flag: u32; /* 1 bits */
+        pps_loop_filter_across_slices_enabled_flag: u32; /* 1 bits */
+        deblocking_filter_control_present_flag: u32; /* 1 bits */
+        deblocking_filter_override_enabled_flag: u32; /* 1 bits */
+        pps_deblocking_filter_disabled_flag: u32; /* 1 bits */
+        pps_scaling_list_data_present_flag: u32; /* 1 bits */
+        lists_modification_present_flag: u32; /* 1 bits */
+        slice_segment_header_extension_present_flag: u32; /* 1 bits */
+        pps_extension_present_flag: u32; /* 1 bits */
+        cross_component_prediction_enabled_flag: u32; /* 1 bits */
+        chroma_qp_offset_list_enabled_flag: u32; /* 1 bits */
+        pps_curr_pic_ref_enabled_flag: u32; /* 1 bits */
+        residual_adaptive_colour_transform_enabled_flag: u32; /* 1 bits */
+        pps_slice_act_qp_offsets_present_flag: u32; /* 1 bits */
+        pps_palette_predictor_initializers_present_flag: u32; /* 1 bits */
+        monochrome_palette_flag: u32; /* 1 bits */
+        pps_range_extension_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265PictureParameterSet :: struct {
@@ -12877,19 +12698,22 @@ StdVideoEncodeH265WeightTable :: struct {
 }
 
 StdVideoEncodeH265SliceSegmentHeaderFlags :: struct {
-    first_slice_segment_in_pic_flag:              u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 1*/ dependent_slice_segment_flag:                 u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 2*/ slice_sao_luma_flag:                          u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 3*/ slice_sao_chroma_flag:                        u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 4*/ num_ref_idx_active_override_flag:             u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 5*/ mvd_l1_zero_flag:                             u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 6*/ cabac_init_flag:                              u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 7*/ cu_chroma_qp_offset_enabled_flag:             u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 8*/ deblocking_filter_override_flag:              u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 9*/ slice_deblocking_filter_disabled_flag:        u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 10*/ collocated_from_l0_flag:                      u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 11*/ slice_loop_filter_across_slices_enabled_flag: u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 12*/ reserved:                                     u32;
+    __bitfield: u32;
+    /* 
+        first_slice_segment_in_pic_flag: u32; /* 1 bits */
+        dependent_slice_segment_flag: u32; /* 1 bits */
+        slice_sao_luma_flag: u32; /* 1 bits */
+        slice_sao_chroma_flag: u32; /* 1 bits */
+        num_ref_idx_active_override_flag: u32; /* 1 bits */
+        mvd_l1_zero_flag: u32; /* 1 bits */
+        cabac_init_flag: u32; /* 1 bits */
+        cu_chroma_qp_offset_enabled_flag: u32; /* 1 bits */
+        deblocking_filter_override_flag: u32; /* 1 bits */
+        slice_deblocking_filter_disabled_flag: u32; /* 1 bits */
+        collocated_from_l0_flag: u32; /* 1 bits */
+        slice_loop_filter_across_slices_enabled_flag: u32; /* 1 bits */
+        reserved: u32; /* 20 bits */;
+    */
 }
 
 StdVideoEncodeH265SliceSegmentHeader :: struct {
@@ -12911,9 +12735,12 @@ StdVideoEncodeH265SliceSegmentHeader :: struct {
 }
 
 StdVideoEncodeH265ReferenceListsInfoFlags :: struct {
-    ref_pic_list_modification_flag_l0: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 1*/ ref_pic_list_modification_flag_l1: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 2*/ reserved:                          u32;
+    __bitfield: u32;
+    /* 
+        ref_pic_list_modification_flag_l0: u32; /* 1 bits */
+        ref_pic_list_modification_flag_l1: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH265ReferenceListsInfo :: struct {
@@ -12927,16 +12754,19 @@ StdVideoEncodeH265ReferenceListsInfo :: struct {
 }
 
 StdVideoEncodeH265PictureInfoFlags :: struct {
-    is_reference:                    u32;
-    #place is_reference; /*bitfield 1*/ IrapPicFlag:                     u32;
-    #place is_reference; /*bitfield 2*/ used_for_long_term_reference:    u32;
-    #place is_reference; /*bitfield 3*/ discardable_flag:                u32;
-    #place is_reference; /*bitfield 4*/ cross_layer_bla_flag:            u32;
-    #place is_reference; /*bitfield 5*/ pic_output_flag:                 u32;
-    #place is_reference; /*bitfield 6*/ no_output_of_prior_pics_flag:    u32;
-    #place is_reference; /*bitfield 7*/ short_term_ref_pic_set_sps_flag: u32;
-    #place is_reference; /*bitfield 8*/ slice_temporal_mvp_enabled_flag: u32;
-    #place is_reference; /*bitfield 9*/ reserved:                        u32;
+    __bitfield: u32;
+    /* 
+        is_reference: u32; /* 1 bits */
+        IrapPicFlag: u32; /* 1 bits */
+        used_for_long_term_reference: u32; /* 1 bits */
+        discardable_flag: u32; /* 1 bits */
+        cross_layer_bla_flag: u32; /* 1 bits */
+        pic_output_flag: u32; /* 1 bits */
+        no_output_of_prior_pics_flag: u32; /* 1 bits */
+        short_term_ref_pic_set_sps_flag: u32; /* 1 bits */
+        slice_temporal_mvp_enabled_flag: u32; /* 1 bits */
+        reserved: u32; /* 23 bits */;
+    */
 }
 
 StdVideoEncodeH265LongTermRefPics :: struct {
@@ -12965,9 +12795,12 @@ StdVideoEncodeH265PictureInfo :: struct {
 }
 
 StdVideoEncodeH265ReferenceInfoFlags :: struct {
-    used_for_long_term_reference: u32;
-    #place used_for_long_term_reference; /*bitfield 1*/ unused_for_reference:         u32;
-    #place used_for_long_term_reference; /*bitfield 2*/ reserved:                     u32;
+    __bitfield: u32;
+    /* 
+        used_for_long_term_reference: u32; /* 1 bits */
+        unused_for_reference: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH265ReferenceInfo :: struct {
@@ -13264,12 +13097,15 @@ StdVideoDecodeH264FieldOrderCount :: enum u32 {
 }
 
 StdVideoDecodeH264PictureInfoFlags :: struct {
-    field_pic_flag:           u32;
-    #place field_pic_flag; /*bitfield 1*/ is_intra:                 u32;
-    #place field_pic_flag; /*bitfield 2*/ IdrPicFlag:               u32;
-    #place field_pic_flag; /*bitfield 3*/ bottom_field_flag:        u32;
-    #place field_pic_flag; /*bitfield 4*/ is_reference:             u32;
-    #place field_pic_flag; /*bitfield 5*/ complementary_field_pair: u32;
+    __bitfield: u32;
+    /* 
+        field_pic_flag: u32; /* 1 bits */
+        is_intra: u32; /* 1 bits */
+        IdrPicFlag: u32; /* 1 bits */
+        bottom_field_flag: u32; /* 1 bits */
+        is_reference: u32; /* 1 bits */
+        complementary_field_pair: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH264PictureInfo :: struct {
@@ -13284,10 +13120,13 @@ StdVideoDecodeH264PictureInfo :: struct {
 }
 
 StdVideoDecodeH264ReferenceInfoFlags :: struct {
-    top_field_flag:               u32;
-    #place top_field_flag; /*bitfield 1*/ bottom_field_flag:            u32;
-    #place top_field_flag; /*bitfield 2*/ used_for_long_term_reference: u32;
-    #place top_field_flag; /*bitfield 3*/ is_non_existing:              u32;
+    __bitfield: u32;
+    /* 
+        top_field_flag: u32; /* 1 bits */
+        bottom_field_flag: u32; /* 1 bits */
+        used_for_long_term_reference: u32; /* 1 bits */
+        is_non_existing: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH264ReferenceInfo :: struct {
@@ -13990,10 +13829,13 @@ VkPhysicalDeviceShaderClockFeaturesKHR :: struct {
 }
 
 StdVideoDecodeH265PictureInfoFlags :: struct {
-    IrapPicFlag:                     u32;
-    #place IrapPicFlag; /*bitfield 1*/ IdrPicFlag:                      u32;
-    #place IrapPicFlag; /*bitfield 2*/ IsReference:                     u32;
-    #place IrapPicFlag; /*bitfield 3*/ short_term_ref_pic_set_sps_flag: u32;
+    __bitfield: u32;
+    /* 
+        IrapPicFlag: u32; /* 1 bits */
+        IdrPicFlag: u32; /* 1 bits */
+        IsReference: u32; /* 1 bits */
+        short_term_ref_pic_set_sps_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH265PictureInfo :: struct {
@@ -14011,8 +13853,11 @@ StdVideoDecodeH265PictureInfo :: struct {
 }
 
 StdVideoDecodeH265ReferenceInfoFlags :: struct {
-    used_for_long_term_reference: u32;
-    #place used_for_long_term_reference; /*bitfield 1*/ unused_for_reference:         u32;
+    __bitfield: u32;
+    /* 
+        used_for_long_term_reference: u32; /* 1 bits */
+        unused_for_reference: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH265ReferenceInfo :: struct {
@@ -14780,74 +14625,9 @@ VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR :: struct {
     shaderMaximalReconvergence: VkBool32;
 }
 
-VkPipelineCreateFlags2KHR :: VkFlags64;
+VkPipelineCreateFlags2KHR :: VkPipelineCreateFlagBits2KHR;
 
-// Flag bits for VkPipelineCreateFlagBits2KHR
-VkPipelineCreateFlagBits2KHR :: VkFlags64;
-VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT_KHR: VkPipelineCreateFlagBits2KHR : 1;
-VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT_KHR: VkPipelineCreateFlagBits2KHR : 2;
-VK_PIPELINE_CREATE_2_DERIVATIVE_BIT_KHR: VkPipelineCreateFlagBits2KHR : 4;
-VK_PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT: VkPipelineCreateFlagBits2KHR : 17179869184;
-VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR: VkPipelineCreateFlagBits2KHR : 8;
-VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT_KHR: VkPipelineCreateFlagBits2KHR : 16;
-VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV: VkPipelineCreateFlagBits2KHR : 32;
-VK_PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 64;
-VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 128;
-VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR: VkPipelineCreateFlagBits2KHR : 256;
-VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR: VkPipelineCreateFlagBits2KHR : 512;
-VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT: VkPipelineCreateFlagBits2KHR : 1024;
-VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT: VkPipelineCreateFlagBits2KHR : 8388608;
-VK_PIPELINE_CREATE_2_LIBRARY_BIT_KHR: VkPipelineCreateFlagBits2KHR : 2048;
-VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR: VkPipelineCreateFlagBits2KHR : 4096;
-VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_AABBS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 8192;
-VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 16384;
-VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 32768;
-VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 65536;
-VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR: VkPipelineCreateFlagBits2KHR : 131072;
-VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR: VkPipelineCreateFlagBits2KHR : 524288;
-VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV: VkPipelineCreateFlagBits2KHR : 262144;
-VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV: VkPipelineCreateFlagBits2KHR : 1048576;
-VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR: VkPipelineCreateFlagBits2KHR : 2097152;
-VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT: VkPipelineCreateFlagBits2KHR : 4194304;
-VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT: VkPipelineCreateFlagBits2KHR : 16777216;
-VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT: VkPipelineCreateFlagBits2KHR : 33554432;
-VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT: VkPipelineCreateFlagBits2KHR : 67108864;
-VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT: VkPipelineCreateFlagBits2KHR : 134217728;
-VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT: VkPipelineCreateFlagBits2KHR : 1073741824;
-VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV: VkPipelineCreateFlagBits2KHR : 268435456;
-VK_PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT: VkPipelineCreateFlagBits2KHR : 536870912;
-
-VkBufferUsageFlags2KHR :: VkFlags64;
-
-// Flag bits for VkBufferUsageFlagBits2KHR
-VkBufferUsageFlagBits2KHR :: VkFlags64;
-VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT_KHR: VkBufferUsageFlagBits2KHR : 1;
-VK_BUFFER_USAGE_2_TRANSFER_DST_BIT_KHR: VkBufferUsageFlagBits2KHR : 2;
-VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 4;
-VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 8;
-VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 16;
-VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 32;
-VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 64;
-VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 128;
-VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT_KHR: VkBufferUsageFlagBits2KHR : 256;
-VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX: VkBufferUsageFlagBits2KHR : 33554432;
-VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT: VkBufferUsageFlagBits2KHR : 512;
-VK_BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR: VkBufferUsageFlagBits2KHR : 1024;
-VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV: VkBufferUsageFlagBits2KHR : 1024;
-VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT: VkBufferUsageFlagBits2KHR : 2048;
-VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT: VkBufferUsageFlagBits2KHR : 4096;
-VK_BUFFER_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR: VkBufferUsageFlagBits2KHR : 8192;
-VK_BUFFER_USAGE_2_VIDEO_DECODE_DST_BIT_KHR: VkBufferUsageFlagBits2KHR : 16384;
-VK_BUFFER_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR: VkBufferUsageFlagBits2KHR : 32768;
-VK_BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR: VkBufferUsageFlagBits2KHR : 65536;
-VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR: VkBufferUsageFlagBits2KHR : 131072;
-VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR: VkBufferUsageFlagBits2KHR : 524288;
-VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR: VkBufferUsageFlagBits2KHR : 1048576;
-VK_BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT: VkBufferUsageFlagBits2KHR : 2097152;
-VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT: VkBufferUsageFlagBits2KHR : 4194304;
-VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT: VkBufferUsageFlagBits2KHR : 67108864;
-VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT: VkBufferUsageFlagBits2KHR : 8388608;
-VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT: VkBufferUsageFlagBits2KHR : 16777216;
+VkBufferUsageFlags2KHR :: VkBufferUsageFlagBits2KHR;
 
 VkPhysicalDeviceMaintenance5FeaturesKHR :: struct {
     sType:        VkStructureType = .PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES_KHR;
@@ -15310,11 +15090,14 @@ StdVideoAV1ChromaSamplePosition :: enum u32 {
 }
 
 StdVideoAV1ColorConfigFlags :: struct {
-    mono_chrome:                    u32;
-    #place mono_chrome; /*bitfield 1*/ color_range:                    u32;
-    #place mono_chrome; /*bitfield 2*/ separate_uv_delta_q:            u32;
-    #place mono_chrome; /*bitfield 3*/ color_description_present_flag: u32;
-    #place mono_chrome; /*bitfield 4*/ reserved:                       u32;
+    __bitfield: u32;
+    /* 
+        mono_chrome: u32; /* 1 bits */
+        color_range: u32; /* 1 bits */
+        separate_uv_delta_q: u32; /* 1 bits */
+        color_description_present_flag: u32; /* 1 bits */
+        reserved: u32; /* 28 bits */;
+    */
 }
 
 StdVideoAV1ColorConfig :: struct {
@@ -15330,8 +15113,11 @@ StdVideoAV1ColorConfig :: struct {
 }
 
 StdVideoAV1TimingInfoFlags :: struct {
-    equal_picture_interval: u32;
-    #place equal_picture_interval; /*bitfield 1*/ reserved:               u32;
+    __bitfield: u32;
+    /* 
+        equal_picture_interval: u32; /* 1 bits */
+        reserved: u32; /* 31 bits */;
+    */
 }
 
 StdVideoAV1TimingInfo :: struct {
@@ -15342,9 +15128,12 @@ StdVideoAV1TimingInfo :: struct {
 }
 
 StdVideoAV1LoopFilterFlags :: struct {
-    loop_filter_delta_enabled: u32;
-    #place loop_filter_delta_enabled; /*bitfield 1*/ loop_filter_delta_update:  u32;
-    #place loop_filter_delta_enabled; /*bitfield 2*/ reserved:                  u32;
+    __bitfield: u32;
+    /* 
+        loop_filter_delta_enabled: u32; /* 1 bits */
+        loop_filter_delta_update: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoAV1LoopFilter :: struct {
@@ -15358,9 +15147,12 @@ StdVideoAV1LoopFilter :: struct {
 }
 
 StdVideoAV1QuantizationFlags :: struct {
-    using_qmatrix: u32;
-    #place using_qmatrix; /*bitfield 1*/ diff_uv_delta: u32;
-    #place using_qmatrix; /*bitfield 2*/ reserved:      u32;
+    __bitfield: u32;
+    /* 
+        using_qmatrix: u32; /* 1 bits */
+        diff_uv_delta: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoAV1Quantization :: struct {
@@ -15382,8 +15174,11 @@ StdVideoAV1Segmentation :: struct {
 }
 
 StdVideoAV1TileInfoFlags :: struct {
-    uniform_tile_spacing_flag: u32;
-    #place uniform_tile_spacing_flag; /*bitfield 1*/ reserved:                  u32;
+    __bitfield: u32;
+    /* 
+        uniform_tile_spacing_flag: u32; /* 1 bits */
+        reserved: u32; /* 31 bits */;
+    */
 }
 
 StdVideoAV1TileInfo :: struct {
@@ -15419,11 +15214,14 @@ StdVideoAV1GlobalMotion :: struct {
 }
 
 StdVideoAV1FilmGrainFlags :: struct {
-    chroma_scaling_from_luma: u32;
-    #place chroma_scaling_from_luma; /*bitfield 1*/ overlap_flag:             u32;
-    #place chroma_scaling_from_luma; /*bitfield 2*/ clip_to_restricted_range: u32;
-    #place chroma_scaling_from_luma; /*bitfield 3*/ update_grain:             u32;
-    #place chroma_scaling_from_luma; /*bitfield 4*/ reserved:                 u32;
+    __bitfield: u32;
+    /* 
+        chroma_scaling_from_luma: u32; /* 1 bits */
+        overlap_flag: u32; /* 1 bits */
+        clip_to_restricted_range: u32; /* 1 bits */
+        update_grain: u32; /* 1 bits */
+        reserved: u32; /* 28 bits */;
+    */
 }
 
 StdVideoAV1FilmGrain :: struct {
@@ -15455,26 +15253,29 @@ StdVideoAV1FilmGrain :: struct {
 }
 
 StdVideoAV1SequenceHeaderFlags :: struct {
-    still_picture:                      u32;
-    #place still_picture; /*bitfield 1*/ reduced_still_picture_header:       u32;
-    #place still_picture; /*bitfield 2*/ use_128x128_superblock:             u32;
-    #place still_picture; /*bitfield 3*/ enable_filter_intra:                u32;
-    #place still_picture; /*bitfield 4*/ enable_intra_edge_filter:           u32;
-    #place still_picture; /*bitfield 5*/ enable_interintra_compound:         u32;
-    #place still_picture; /*bitfield 6*/ enable_masked_compound:             u32;
-    #place still_picture; /*bitfield 7*/ enable_warped_motion:               u32;
-    #place still_picture; /*bitfield 8*/ enable_dual_filter:                 u32;
-    #place still_picture; /*bitfield 9*/ enable_order_hint:                  u32;
-    #place still_picture; /*bitfield 10*/ enable_jnt_comp:                    u32;
-    #place still_picture; /*bitfield 11*/ enable_ref_frame_mvs:               u32;
-    #place still_picture; /*bitfield 12*/ frame_id_numbers_present_flag:      u32;
-    #place still_picture; /*bitfield 13*/ enable_superres:                    u32;
-    #place still_picture; /*bitfield 14*/ enable_cdef:                        u32;
-    #place still_picture; /*bitfield 15*/ enable_restoration:                 u32;
-    #place still_picture; /*bitfield 16*/ film_grain_params_present:          u32;
-    #place still_picture; /*bitfield 17*/ timing_info_present_flag:           u32;
-    #place still_picture; /*bitfield 18*/ initial_display_delay_present_flag: u32;
-    #place still_picture; /*bitfield 19*/ reserved:                           u32;
+    __bitfield: u32;
+    /* 
+        still_picture: u32; /* 1 bits */
+        reduced_still_picture_header: u32; /* 1 bits */
+        use_128x128_superblock: u32; /* 1 bits */
+        enable_filter_intra: u32; /* 1 bits */
+        enable_intra_edge_filter: u32; /* 1 bits */
+        enable_interintra_compound: u32; /* 1 bits */
+        enable_masked_compound: u32; /* 1 bits */
+        enable_warped_motion: u32; /* 1 bits */
+        enable_dual_filter: u32; /* 1 bits */
+        enable_order_hint: u32; /* 1 bits */
+        enable_jnt_comp: u32; /* 1 bits */
+        enable_ref_frame_mvs: u32; /* 1 bits */
+        frame_id_numbers_present_flag: u32; /* 1 bits */
+        enable_superres: u32; /* 1 bits */
+        enable_cdef: u32; /* 1 bits */
+        enable_restoration: u32; /* 1 bits */
+        film_grain_params_present: u32; /* 1 bits */
+        timing_info_present_flag: u32; /* 1 bits */
+        initial_display_delay_present_flag: u32; /* 1 bits */
+        reserved: u32; /* 13 bits */;
+    */
 }
 
 StdVideoAV1SequenceHeader :: struct {
@@ -15495,36 +15296,39 @@ StdVideoAV1SequenceHeader :: struct {
 }
 
 StdVideoDecodeAV1PictureInfoFlags :: struct {
-    error_resilient_mode:             u32;
-    #place error_resilient_mode; /*bitfield 1*/ disable_cdf_update:               u32;
-    #place error_resilient_mode; /*bitfield 2*/ use_superres:                     u32;
-    #place error_resilient_mode; /*bitfield 3*/ render_and_frame_size_different:  u32;
-    #place error_resilient_mode; /*bitfield 4*/ allow_screen_content_tools:       u32;
-    #place error_resilient_mode; /*bitfield 5*/ is_filter_switchable:             u32;
-    #place error_resilient_mode; /*bitfield 6*/ force_integer_mv:                 u32;
-    #place error_resilient_mode; /*bitfield 7*/ frame_size_override_flag:         u32;
-    #place error_resilient_mode; /*bitfield 8*/ buffer_removal_time_present_flag: u32;
-    #place error_resilient_mode; /*bitfield 9*/ allow_intrabc:                    u32;
-    #place error_resilient_mode; /*bitfield 10*/ frame_refs_short_signaling:       u32;
-    #place error_resilient_mode; /*bitfield 11*/ allow_high_precision_mv:          u32;
-    #place error_resilient_mode; /*bitfield 12*/ is_motion_mode_switchable:        u32;
-    #place error_resilient_mode; /*bitfield 13*/ use_ref_frame_mvs:                u32;
-    #place error_resilient_mode; /*bitfield 14*/ disable_frame_end_update_cdf:     u32;
-    #place error_resilient_mode; /*bitfield 15*/ allow_warped_motion:              u32;
-    #place error_resilient_mode; /*bitfield 16*/ reduced_tx_set:                   u32;
-    #place error_resilient_mode; /*bitfield 17*/ reference_select:                 u32;
-    #place error_resilient_mode; /*bitfield 18*/ skip_mode_present:                u32;
-    #place error_resilient_mode; /*bitfield 19*/ delta_q_present:                  u32;
-    #place error_resilient_mode; /*bitfield 20*/ delta_lf_present:                 u32;
-    #place error_resilient_mode; /*bitfield 21*/ delta_lf_multi:                   u32;
-    #place error_resilient_mode; /*bitfield 22*/ segmentation_enabled:             u32;
-    #place error_resilient_mode; /*bitfield 23*/ segmentation_update_map:          u32;
-    #place error_resilient_mode; /*bitfield 24*/ segmentation_temporal_update:     u32;
-    #place error_resilient_mode; /*bitfield 25*/ segmentation_update_data:         u32;
-    #place error_resilient_mode; /*bitfield 26*/ UsesLr:                           u32;
-    #place error_resilient_mode; /*bitfield 27*/ usesChromaLr:                     u32;
-    #place error_resilient_mode; /*bitfield 28*/ apply_grain:                      u32;
-    #place error_resilient_mode; /*bitfield 29*/ reserved:                         u32;
+    __bitfield: u32;
+    /* 
+        error_resilient_mode: u32; /* 1 bits */
+        disable_cdf_update: u32; /* 1 bits */
+        use_superres: u32; /* 1 bits */
+        render_and_frame_size_different: u32; /* 1 bits */
+        allow_screen_content_tools: u32; /* 1 bits */
+        is_filter_switchable: u32; /* 1 bits */
+        force_integer_mv: u32; /* 1 bits */
+        frame_size_override_flag: u32; /* 1 bits */
+        buffer_removal_time_present_flag: u32; /* 1 bits */
+        allow_intrabc: u32; /* 1 bits */
+        frame_refs_short_signaling: u32; /* 1 bits */
+        allow_high_precision_mv: u32; /* 1 bits */
+        is_motion_mode_switchable: u32; /* 1 bits */
+        use_ref_frame_mvs: u32; /* 1 bits */
+        disable_frame_end_update_cdf: u32; /* 1 bits */
+        allow_warped_motion: u32; /* 1 bits */
+        reduced_tx_set: u32; /* 1 bits */
+        reference_select: u32; /* 1 bits */
+        skip_mode_present: u32; /* 1 bits */
+        delta_q_present: u32; /* 1 bits */
+        delta_lf_present: u32; /* 1 bits */
+        delta_lf_multi: u32; /* 1 bits */
+        segmentation_enabled: u32; /* 1 bits */
+        segmentation_update_map: u32; /* 1 bits */
+        segmentation_temporal_update: u32; /* 1 bits */
+        segmentation_update_data: u32; /* 1 bits */
+        UsesLr: u32; /* 1 bits */
+        usesChromaLr: u32; /* 1 bits */
+        apply_grain: u32; /* 1 bits */
+        reserved: u32; /* 3 bits */;
+    */
 }
 
 StdVideoDecodeAV1PictureInfo :: struct {
@@ -15555,9 +15359,12 @@ StdVideoDecodeAV1PictureInfo :: struct {
 }
 
 StdVideoDecodeAV1ReferenceInfoFlags :: struct {
-    disable_frame_end_update_cdf: u32;
-    #place disable_frame_end_update_cdf; /*bitfield 1*/ segmentation_enabled:         u32;
-    #place disable_frame_end_update_cdf; /*bitfield 2*/ reserved:                     u32;
+    __bitfield: u32;
+    /* 
+        disable_frame_end_update_cdf: u32; /* 1 bits */
+        segmentation_enabled: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoDecodeAV1ReferenceInfo :: struct {
@@ -17455,12 +17262,16 @@ VkAabbPositionsKHR :: struct {
 VkAabbPositionsNV :: VkAabbPositionsKHR;
 
 VkAccelerationStructureInstanceKHR :: struct {
-    transform:                              VkTransformMatrixKHR;
-    instanceCustomIndex:                    u32;
-    #place instanceCustomIndex; /*bitfield 24*/ mask:                                   u32;
-    instanceShaderBindingTableRecordOffset: u32;
-    #place instanceShaderBindingTableRecordOffset; /*bitfield 24*/ flags:                                  VkGeometryInstanceFlagsKHR;
-    accelerationStructureReference:         u64;
+    transform:                      VkTransformMatrixKHR;
+    __bitfield:                     [8] u8;
+    /* 
+        instanceCustomIndex: u32; /* 24 bits */
+        mask: u32; /* 8 bits */
+        instanceShaderBindingTableRecordOffset: u32; /* 24 bits */
+        flags: VkGeometryInstanceFlagsKHR; /* 8 bits */;
+    */
+
+    accelerationStructureReference: u64;
 }
 
 VkAccelerationStructureInstanceNV :: VkAccelerationStructureInstanceKHR;
@@ -19154,13 +18965,17 @@ VkAccelerationStructureMotionInfoNV :: struct {
 }
 
 VkAccelerationStructureMatrixMotionInstanceNV :: struct {
-    transformT0:                            VkTransformMatrixKHR;
-    transformT1:                            VkTransformMatrixKHR;
-    instanceCustomIndex:                    u32;
-    #place instanceCustomIndex; /*bitfield 24*/ mask:                                   u32;
-    instanceShaderBindingTableRecordOffset: u32;
-    #place instanceShaderBindingTableRecordOffset; /*bitfield 24*/ flags:                                  VkGeometryInstanceFlagsKHR;
-    accelerationStructureReference:         u64;
+    transformT0:                    VkTransformMatrixKHR;
+    transformT1:                    VkTransformMatrixKHR;
+    __bitfield:                     [8] u8;
+    /* 
+        instanceCustomIndex: u32; /* 24 bits */
+        mask: u32; /* 8 bits */
+        instanceShaderBindingTableRecordOffset: u32; /* 24 bits */
+        flags: VkGeometryInstanceFlagsKHR; /* 8 bits */;
+    */
+
+    accelerationStructureReference: u64;
 }
 
 VkSRTDataNV :: struct {
@@ -19183,13 +18998,17 @@ VkSRTDataNV :: struct {
 }
 
 VkAccelerationStructureSRTMotionInstanceNV :: struct {
-    transformT0:                            VkSRTDataNV;
-    transformT1:                            VkSRTDataNV;
-    instanceCustomIndex:                    u32;
-    #place instanceCustomIndex; /*bitfield 24*/ mask:                                   u32;
-    instanceShaderBindingTableRecordOffset: u32;
-    #place instanceShaderBindingTableRecordOffset; /*bitfield 24*/ flags:                                  VkGeometryInstanceFlagsKHR;
-    accelerationStructureReference:         u64;
+    transformT0:                    VkSRTDataNV;
+    transformT1:                    VkSRTDataNV;
+    __bitfield:                     [8] u8;
+    /* 
+        instanceCustomIndex: u32; /* 24 bits */
+        mask: u32; /* 8 bits */
+        instanceShaderBindingTableRecordOffset: u32; /* 24 bits */
+        flags: VkGeometryInstanceFlagsKHR; /* 8 bits */;
+    */
+
+    accelerationStructureReference: u64;
 }
 
 VkAccelerationStructureMotionInstanceDataNV :: union {
@@ -20054,11 +19873,7 @@ VkPhysicalDeviceShaderCorePropertiesARM :: struct {
     fmaRate:   u32;
 }
 
-VkPhysicalDeviceSchedulingControlsFlagsARM :: VkFlags64;
-
-// Flag bits for VkPhysicalDeviceSchedulingControlsFlagBitsARM
-VkPhysicalDeviceSchedulingControlsFlagBitsARM :: VkFlags64;
-VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_SHADER_CORE_COUNT_ARM: VkPhysicalDeviceSchedulingControlsFlagBitsARM : 1;
+VkPhysicalDeviceSchedulingControlsFlagsARM :: VkPhysicalDeviceSchedulingControlsFlagBitsARM;
 
 VkDeviceQueueShaderCoreControlCreateInfoARM :: struct {
     sType:           VkStructureType = .DEVICE_QUEUE_SHADER_CORE_CONTROL_CREATE_INFO_ARM;
@@ -20208,11 +20023,7 @@ VkPhysicalDeviceCopyMemoryIndirectPropertiesNV :: struct {
 PFN_vkCmdCopyMemoryIndirectNV :: #type (commandBuffer: VkCommandBuffer, copyBufferAddress: VkDeviceAddress, copyCount: u32, stride: u32) -> void #c_call;
 PFN_vkCmdCopyMemoryToImageIndirectNV :: #type (commandBuffer: VkCommandBuffer, copyBufferAddress: VkDeviceAddress, copyCount: u32, stride: u32, dstImage: VkImage, dstImageLayout: VkImageLayout, pImageSubresources: *VkImageSubresourceLayers) -> void #c_call;
 
-// Flag bits for VkMemoryDecompressionMethodFlagBitsNV
-VkMemoryDecompressionMethodFlagBitsNV :: VkFlags64;
-VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV: VkMemoryDecompressionMethodFlagBitsNV : 1;
-
-VkMemoryDecompressionMethodFlagsNV :: VkFlags64;
+VkMemoryDecompressionMethodFlagsNV :: VkMemoryDecompressionMethodFlagBitsNV;
 VkDecompressMemoryRegionNV :: struct {
     srcAddress:          VkDeviceAddress;
     dstAddress:          VkDeviceAddress;
@@ -21573,6 +21384,565 @@ VkDrawMeshTasksIndirectCommandEXT :: struct {
 PFN_vkCmdDrawMeshTasksEXT :: #type (commandBuffer: VkCommandBuffer, groupCountX: u32, groupCountY: u32, groupCountZ: u32) -> void #c_call;
 PFN_vkCmdDrawMeshTasksIndirectEXT :: #type (commandBuffer: VkCommandBuffer, buffer: VkBuffer, offset: VkDeviceSize, drawCount: u32, stride: u32) -> void #c_call;
 PFN_vkCmdDrawMeshTasksIndirectCountEXT :: #type (commandBuffer: VkCommandBuffer, buffer: VkBuffer, offset: VkDeviceSize, countBuffer: VkBuffer, countBufferOffset: VkDeviceSize, maxDrawCount: u32, stride: u32) -> void #c_call;
+
+VkPipelineStageFlagBits2 :: enum_flags u64 {
+    NONE                                     :: 0x0;
+    NONE_KHR                                 :: 0x0;
+    TOP_OF_PIPE_BIT                          :: 0x1;
+    TOP_OF_PIPE_BIT_KHR                      :: 0x1;
+    DRAW_INDIRECT_BIT                        :: 0x2;
+    DRAW_INDIRECT_BIT_KHR                    :: 0x2;
+    VERTEX_INPUT_BIT                         :: 0x4;
+    VERTEX_INPUT_BIT_KHR                     :: 0x4;
+    VERTEX_SHADER_BIT                        :: 0x8;
+    VERTEX_SHADER_BIT_KHR                    :: 0x8;
+    TESSELLATION_CONTROL_SHADER_BIT          :: 0x10;
+    TESSELLATION_CONTROL_SHADER_BIT_KHR      :: 0x10;
+    TESSELLATION_EVALUATION_SHADER_BIT       :: 0x20;
+    TESSELLATION_EVALUATION_SHADER_BIT_KHR   :: 0x20;
+    GEOMETRY_SHADER_BIT                      :: 0x40;
+    GEOMETRY_SHADER_BIT_KHR                  :: 0x40;
+    FRAGMENT_SHADER_BIT                      :: 0x80;
+    FRAGMENT_SHADER_BIT_KHR                  :: 0x80;
+    EARLY_FRAGMENT_TESTS_BIT                 :: 0x100;
+    EARLY_FRAGMENT_TESTS_BIT_KHR             :: 0x100;
+    LATE_FRAGMENT_TESTS_BIT                  :: 0x200;
+    LATE_FRAGMENT_TESTS_BIT_KHR              :: 0x200;
+    COLOR_ATTACHMENT_OUTPUT_BIT              :: 0x400;
+    COLOR_ATTACHMENT_OUTPUT_BIT_KHR          :: 0x400;
+    COMPUTE_SHADER_BIT                       :: 0x800;
+    COMPUTE_SHADER_BIT_KHR                   :: 0x800;
+    ALL_TRANSFER_BIT                         :: 0x1000;
+    ALL_TRANSFER_BIT_KHR                     :: 0x1000;
+    TRANSFER_BIT                             :: 0x1000;
+    TRANSFER_BIT_KHR                         :: 0x1000;
+    BOTTOM_OF_PIPE_BIT                       :: 0x2000;
+    BOTTOM_OF_PIPE_BIT_KHR                   :: 0x2000;
+    HOST_BIT                                 :: 0x4000;
+    HOST_BIT_KHR                             :: 0x4000;
+    ALL_GRAPHICS_BIT                         :: 0x8000;
+    ALL_GRAPHICS_BIT_KHR                     :: 0x8000;
+    ALL_COMMANDS_BIT                         :: 0x10000;
+    ALL_COMMANDS_BIT_KHR                     :: 0x10000;
+    COPY_BIT                                 :: 0x100000000;
+    COPY_BIT_KHR                             :: 0x100000000;
+    RESOLVE_BIT                              :: 0x200000000;
+    RESOLVE_BIT_KHR                          :: 0x200000000;
+    BLIT_BIT                                 :: 0x400000000;
+    BLIT_BIT_KHR                             :: 0x400000000;
+    CLEAR_BIT                                :: 0x800000000;
+    CLEAR_BIT_KHR                            :: 0x800000000;
+    INDEX_INPUT_BIT                          :: 0x1000000000;
+    INDEX_INPUT_BIT_KHR                      :: 0x1000000000;
+    VERTEX_ATTRIBUTE_INPUT_BIT               :: 0x2000000000;
+    VERTEX_ATTRIBUTE_INPUT_BIT_KHR           :: 0x2000000000;
+    PRE_RASTERIZATION_SHADERS_BIT            :: 0x4000000000;
+    PRE_RASTERIZATION_SHADERS_BIT_KHR        :: 0x4000000000;
+    VIDEO_DECODE_BIT_KHR                     :: 0x4000000;
+    VIDEO_ENCODE_BIT_KHR                     :: 0x8000000;
+    TRANSFORM_FEEDBACK_BIT_EXT               :: 0x1000000;
+    CONDITIONAL_RENDERING_BIT_EXT            :: 0x40000;
+    COMMAND_PREPROCESS_BIT_NV                :: 0x20000;
+    FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR :: 0x400000;
+    SHADING_RATE_IMAGE_BIT_NV                :: 0x400000;
+    ACCELERATION_STRUCTURE_BUILD_BIT_KHR     :: 0x2000000;
+    RAY_TRACING_SHADER_BIT_KHR               :: 0x200000;
+    RAY_TRACING_SHADER_BIT_NV                :: 0x200000;
+    ACCELERATION_STRUCTURE_BUILD_BIT_NV      :: 0x2000000;
+    FRAGMENT_DENSITY_PROCESS_BIT_EXT         :: 0x800000;
+    TASK_SHADER_BIT_NV                       :: 0x80000;
+    MESH_SHADER_BIT_NV                       :: 0x100000;
+    TASK_SHADER_BIT_EXT                      :: 0x80000;
+    MESH_SHADER_BIT_EXT                      :: 0x100000;
+    SUBPASS_SHADER_BIT_HUAWEI                :: 0x8000000000;
+    SUBPASS_SHADING_BIT_HUAWEI               :: 0x8000000000;
+    INVOCATION_MASK_BIT_HUAWEI               :: 0x10000000000;
+    ACCELERATION_STRUCTURE_COPY_BIT_KHR      :: 0x10000000;
+    MICROMAP_BUILD_BIT_EXT                   :: 0x40000000;
+    CLUSTER_CULLING_SHADER_BIT_HUAWEI        :: 0x20000000000;
+    OPTICAL_FLOW_BIT_NV                      :: 0x20000000;
+    VK_PIPELINE_STAGE_2_NONE                                     :: NONE;
+    VK_PIPELINE_STAGE_2_NONE_KHR                                 :: NONE_KHR;
+    VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT                          :: TOP_OF_PIPE_BIT;
+    VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR                      :: TOP_OF_PIPE_BIT_KHR;
+    VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT                        :: DRAW_INDIRECT_BIT;
+    VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR                    :: DRAW_INDIRECT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT                         :: VERTEX_INPUT_BIT;
+    VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT_KHR                     :: VERTEX_INPUT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT                        :: VERTEX_SHADER_BIT;
+    VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT_KHR                    :: VERTEX_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT          :: TESSELLATION_CONTROL_SHADER_BIT;
+    VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT_KHR      :: TESSELLATION_CONTROL_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT       :: TESSELLATION_EVALUATION_SHADER_BIT;
+    VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT_KHR   :: TESSELLATION_EVALUATION_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT                      :: GEOMETRY_SHADER_BIT;
+    VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT_KHR                  :: GEOMETRY_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT                      :: FRAGMENT_SHADER_BIT;
+    VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT_KHR                  :: FRAGMENT_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT                 :: EARLY_FRAGMENT_TESTS_BIT;
+    VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT_KHR             :: EARLY_FRAGMENT_TESTS_BIT_KHR;
+    VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT                  :: LATE_FRAGMENT_TESTS_BIT;
+    VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT_KHR              :: LATE_FRAGMENT_TESTS_BIT_KHR;
+    VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT              :: COLOR_ATTACHMENT_OUTPUT_BIT;
+    VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT_KHR          :: COLOR_ATTACHMENT_OUTPUT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT                       :: COMPUTE_SHADER_BIT;
+    VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT_KHR                   :: COMPUTE_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT                         :: ALL_TRANSFER_BIT;
+    VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT_KHR                     :: ALL_TRANSFER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_TRANSFER_BIT                             :: TRANSFER_BIT;
+    VK_PIPELINE_STAGE_2_TRANSFER_BIT_KHR                         :: TRANSFER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT                       :: BOTTOM_OF_PIPE_BIT;
+    VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT_KHR                   :: BOTTOM_OF_PIPE_BIT_KHR;
+    VK_PIPELINE_STAGE_2_HOST_BIT                                 :: HOST_BIT;
+    VK_PIPELINE_STAGE_2_HOST_BIT_KHR                             :: HOST_BIT_KHR;
+    VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT                         :: ALL_GRAPHICS_BIT;
+    VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT_KHR                     :: ALL_GRAPHICS_BIT_KHR;
+    VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT                         :: ALL_COMMANDS_BIT;
+    VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR                     :: ALL_COMMANDS_BIT_KHR;
+    VK_PIPELINE_STAGE_2_COPY_BIT                                 :: COPY_BIT;
+    VK_PIPELINE_STAGE_2_COPY_BIT_KHR                             :: COPY_BIT_KHR;
+    VK_PIPELINE_STAGE_2_RESOLVE_BIT                              :: RESOLVE_BIT;
+    VK_PIPELINE_STAGE_2_RESOLVE_BIT_KHR                          :: RESOLVE_BIT_KHR;
+    VK_PIPELINE_STAGE_2_BLIT_BIT                                 :: BLIT_BIT;
+    VK_PIPELINE_STAGE_2_BLIT_BIT_KHR                             :: BLIT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_CLEAR_BIT                                :: CLEAR_BIT;
+    VK_PIPELINE_STAGE_2_CLEAR_BIT_KHR                            :: CLEAR_BIT_KHR;
+    VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT                          :: INDEX_INPUT_BIT;
+    VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT_KHR                      :: INDEX_INPUT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT               :: VERTEX_ATTRIBUTE_INPUT_BIT;
+    VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT_KHR           :: VERTEX_ATTRIBUTE_INPUT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT            :: PRE_RASTERIZATION_SHADERS_BIT;
+    VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT_KHR        :: PRE_RASTERIZATION_SHADERS_BIT_KHR;
+    VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR                     :: VIDEO_DECODE_BIT_KHR;
+    VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR                     :: VIDEO_ENCODE_BIT_KHR;
+    VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT               :: TRANSFORM_FEEDBACK_BIT_EXT;
+    VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT            :: CONDITIONAL_RENDERING_BIT_EXT;
+    VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV                :: COMMAND_PREPROCESS_BIT_NV;
+    VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR :: FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+    VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV                :: SHADING_RATE_IMAGE_BIT_NV;
+    VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR     :: ACCELERATION_STRUCTURE_BUILD_BIT_KHR;
+    VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR               :: RAY_TRACING_SHADER_BIT_KHR;
+    VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_NV                :: RAY_TRACING_SHADER_BIT_NV;
+    VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_NV      :: ACCELERATION_STRUCTURE_BUILD_BIT_NV;
+    VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT         :: FRAGMENT_DENSITY_PROCESS_BIT_EXT;
+    VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV                       :: TASK_SHADER_BIT_NV;
+    VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV                       :: MESH_SHADER_BIT_NV;
+    VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT                      :: TASK_SHADER_BIT_EXT;
+    VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT                      :: MESH_SHADER_BIT_EXT;
+    VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI                :: SUBPASS_SHADER_BIT_HUAWEI;
+    VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI               :: SUBPASS_SHADING_BIT_HUAWEI;
+    VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI               :: INVOCATION_MASK_BIT_HUAWEI;
+    VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR      :: ACCELERATION_STRUCTURE_COPY_BIT_KHR;
+    VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT                   :: MICROMAP_BUILD_BIT_EXT;
+    VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI        :: CLUSTER_CULLING_SHADER_BIT_HUAWEI;
+    VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV                      :: OPTICAL_FLOW_BIT_NV;
+}
+VkAccessFlagBits2 :: enum_flags u64 {
+    NONE                                          :: 0x0;
+    NONE_KHR                                      :: 0x0;
+    INDIRECT_COMMAND_READ_BIT                     :: 0x1;
+    INDIRECT_COMMAND_READ_BIT_KHR                 :: 0x1;
+    INDEX_READ_BIT                                :: 0x2;
+    INDEX_READ_BIT_KHR                            :: 0x2;
+    VERTEX_ATTRIBUTE_READ_BIT                     :: 0x4;
+    VERTEX_ATTRIBUTE_READ_BIT_KHR                 :: 0x4;
+    UNIFORM_READ_BIT                              :: 0x8;
+    UNIFORM_READ_BIT_KHR                          :: 0x8;
+    INPUT_ATTACHMENT_READ_BIT                     :: 0x10;
+    INPUT_ATTACHMENT_READ_BIT_KHR                 :: 0x10;
+    SHADER_READ_BIT                               :: 0x20;
+    SHADER_READ_BIT_KHR                           :: 0x20;
+    SHADER_WRITE_BIT                              :: 0x40;
+    SHADER_WRITE_BIT_KHR                          :: 0x40;
+    COLOR_ATTACHMENT_READ_BIT                     :: 0x80;
+    COLOR_ATTACHMENT_READ_BIT_KHR                 :: 0x80;
+    COLOR_ATTACHMENT_WRITE_BIT                    :: 0x100;
+    COLOR_ATTACHMENT_WRITE_BIT_KHR                :: 0x100;
+    DEPTH_STENCIL_ATTACHMENT_READ_BIT             :: 0x200;
+    DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR         :: 0x200;
+    DEPTH_STENCIL_ATTACHMENT_WRITE_BIT            :: 0x400;
+    DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR        :: 0x400;
+    TRANSFER_READ_BIT                             :: 0x800;
+    TRANSFER_READ_BIT_KHR                         :: 0x800;
+    TRANSFER_WRITE_BIT                            :: 0x1000;
+    TRANSFER_WRITE_BIT_KHR                        :: 0x1000;
+    HOST_READ_BIT                                 :: 0x2000;
+    HOST_READ_BIT_KHR                             :: 0x2000;
+    HOST_WRITE_BIT                                :: 0x4000;
+    HOST_WRITE_BIT_KHR                            :: 0x4000;
+    MEMORY_READ_BIT                               :: 0x8000;
+    MEMORY_READ_BIT_KHR                           :: 0x8000;
+    MEMORY_WRITE_BIT                              :: 0x10000;
+    MEMORY_WRITE_BIT_KHR                          :: 0x10000;
+    SHADER_SAMPLED_READ_BIT                       :: 0x100000000;
+    SHADER_SAMPLED_READ_BIT_KHR                   :: 0x100000000;
+    SHADER_STORAGE_READ_BIT                       :: 0x200000000;
+    SHADER_STORAGE_READ_BIT_KHR                   :: 0x200000000;
+    SHADER_STORAGE_WRITE_BIT                      :: 0x400000000;
+    SHADER_STORAGE_WRITE_BIT_KHR                  :: 0x400000000;
+    VIDEO_DECODE_READ_BIT_KHR                     :: 0x800000000;
+    VIDEO_DECODE_WRITE_BIT_KHR                    :: 0x1000000000;
+    VIDEO_ENCODE_READ_BIT_KHR                     :: 0x2000000000;
+    VIDEO_ENCODE_WRITE_BIT_KHR                    :: 0x4000000000;
+    TRANSFORM_FEEDBACK_WRITE_BIT_EXT              :: 0x2000000;
+    TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT       :: 0x4000000;
+    TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT      :: 0x8000000;
+    CONDITIONAL_RENDERING_READ_BIT_EXT            :: 0x100000;
+    COMMAND_PREPROCESS_READ_BIT_NV                :: 0x20000;
+    COMMAND_PREPROCESS_WRITE_BIT_NV               :: 0x40000;
+    FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR :: 0x800000;
+    SHADING_RATE_IMAGE_READ_BIT_NV                :: 0x800000;
+    ACCELERATION_STRUCTURE_READ_BIT_KHR           :: 0x200000;
+    ACCELERATION_STRUCTURE_WRITE_BIT_KHR          :: 0x400000;
+    ACCELERATION_STRUCTURE_READ_BIT_NV            :: 0x200000;
+    ACCELERATION_STRUCTURE_WRITE_BIT_NV           :: 0x400000;
+    FRAGMENT_DENSITY_MAP_READ_BIT_EXT             :: 0x1000000;
+    COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT     :: 0x80000;
+    DESCRIPTOR_BUFFER_READ_BIT_EXT                :: 0x20000000000;
+    INVOCATION_MASK_READ_BIT_HUAWEI               :: 0x8000000000;
+    SHADER_BINDING_TABLE_READ_BIT_KHR             :: 0x10000000000;
+    MICROMAP_READ_BIT_EXT                         :: 0x100000000000;
+    MICROMAP_WRITE_BIT_EXT                        :: 0x200000000000;
+    OPTICAL_FLOW_READ_BIT_NV                      :: 0x40000000000;
+    OPTICAL_FLOW_WRITE_BIT_NV                     :: 0x80000000000;
+    VK_ACCESS_2_NONE                                          :: NONE;
+    VK_ACCESS_2_NONE_KHR                                      :: NONE_KHR;
+    VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT                     :: INDIRECT_COMMAND_READ_BIT;
+    VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT_KHR                 :: INDIRECT_COMMAND_READ_BIT_KHR;
+    VK_ACCESS_2_INDEX_READ_BIT                                :: INDEX_READ_BIT;
+    VK_ACCESS_2_INDEX_READ_BIT_KHR                            :: INDEX_READ_BIT_KHR;
+    VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT                     :: VERTEX_ATTRIBUTE_READ_BIT;
+    VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT_KHR                 :: VERTEX_ATTRIBUTE_READ_BIT_KHR;
+    VK_ACCESS_2_UNIFORM_READ_BIT                              :: UNIFORM_READ_BIT;
+    VK_ACCESS_2_UNIFORM_READ_BIT_KHR                          :: UNIFORM_READ_BIT_KHR;
+    VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT                     :: INPUT_ATTACHMENT_READ_BIT;
+    VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT_KHR                 :: INPUT_ATTACHMENT_READ_BIT_KHR;
+    VK_ACCESS_2_SHADER_READ_BIT                               :: SHADER_READ_BIT;
+    VK_ACCESS_2_SHADER_READ_BIT_KHR                           :: SHADER_READ_BIT_KHR;
+    VK_ACCESS_2_SHADER_WRITE_BIT                              :: SHADER_WRITE_BIT;
+    VK_ACCESS_2_SHADER_WRITE_BIT_KHR                          :: SHADER_WRITE_BIT_KHR;
+    VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT                     :: COLOR_ATTACHMENT_READ_BIT;
+    VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT_KHR                 :: COLOR_ATTACHMENT_READ_BIT_KHR;
+    VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT                    :: COLOR_ATTACHMENT_WRITE_BIT;
+    VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT_KHR                :: COLOR_ATTACHMENT_WRITE_BIT_KHR;
+    VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT             :: DEPTH_STENCIL_ATTACHMENT_READ_BIT;
+    VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR         :: DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR;
+    VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT            :: DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+    VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR        :: DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR;
+    VK_ACCESS_2_TRANSFER_READ_BIT                             :: TRANSFER_READ_BIT;
+    VK_ACCESS_2_TRANSFER_READ_BIT_KHR                         :: TRANSFER_READ_BIT_KHR;
+    VK_ACCESS_2_TRANSFER_WRITE_BIT                            :: TRANSFER_WRITE_BIT;
+    VK_ACCESS_2_TRANSFER_WRITE_BIT_KHR                        :: TRANSFER_WRITE_BIT_KHR;
+    VK_ACCESS_2_HOST_READ_BIT                                 :: HOST_READ_BIT;
+    VK_ACCESS_2_HOST_READ_BIT_KHR                             :: HOST_READ_BIT_KHR;
+    VK_ACCESS_2_HOST_WRITE_BIT                                :: HOST_WRITE_BIT;
+    VK_ACCESS_2_HOST_WRITE_BIT_KHR                            :: HOST_WRITE_BIT_KHR;
+    VK_ACCESS_2_MEMORY_READ_BIT                               :: MEMORY_READ_BIT;
+    VK_ACCESS_2_MEMORY_READ_BIT_KHR                           :: MEMORY_READ_BIT_KHR;
+    VK_ACCESS_2_MEMORY_WRITE_BIT                              :: MEMORY_WRITE_BIT;
+    VK_ACCESS_2_MEMORY_WRITE_BIT_KHR                          :: MEMORY_WRITE_BIT_KHR;
+    VK_ACCESS_2_SHADER_SAMPLED_READ_BIT                       :: SHADER_SAMPLED_READ_BIT;
+    VK_ACCESS_2_SHADER_SAMPLED_READ_BIT_KHR                   :: SHADER_SAMPLED_READ_BIT_KHR;
+    VK_ACCESS_2_SHADER_STORAGE_READ_BIT                       :: SHADER_STORAGE_READ_BIT;
+    VK_ACCESS_2_SHADER_STORAGE_READ_BIT_KHR                   :: SHADER_STORAGE_READ_BIT_KHR;
+    VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT                      :: SHADER_STORAGE_WRITE_BIT;
+    VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT_KHR                  :: SHADER_STORAGE_WRITE_BIT_KHR;
+    VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR                     :: VIDEO_DECODE_READ_BIT_KHR;
+    VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR                    :: VIDEO_DECODE_WRITE_BIT_KHR;
+    VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR                     :: VIDEO_ENCODE_READ_BIT_KHR;
+    VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR                    :: VIDEO_ENCODE_WRITE_BIT_KHR;
+    VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT              :: TRANSFORM_FEEDBACK_WRITE_BIT_EXT;
+    VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT       :: TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT;
+    VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT      :: TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT;
+    VK_ACCESS_2_CONDITIONAL_RENDERING_READ_BIT_EXT            :: CONDITIONAL_RENDERING_READ_BIT_EXT;
+    VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV                :: COMMAND_PREPROCESS_READ_BIT_NV;
+    VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV               :: COMMAND_PREPROCESS_WRITE_BIT_NV;
+    VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR :: FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR;
+    VK_ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV                :: SHADING_RATE_IMAGE_READ_BIT_NV;
+    VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR           :: ACCELERATION_STRUCTURE_READ_BIT_KHR;
+    VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_KHR          :: ACCELERATION_STRUCTURE_WRITE_BIT_KHR;
+    VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_NV            :: ACCELERATION_STRUCTURE_READ_BIT_NV;
+    VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_NV           :: ACCELERATION_STRUCTURE_WRITE_BIT_NV;
+    VK_ACCESS_2_FRAGMENT_DENSITY_MAP_READ_BIT_EXT             :: FRAGMENT_DENSITY_MAP_READ_BIT_EXT;
+    VK_ACCESS_2_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT     :: COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT;
+    VK_ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT                :: DESCRIPTOR_BUFFER_READ_BIT_EXT;
+    VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI               :: INVOCATION_MASK_READ_BIT_HUAWEI;
+    VK_ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR             :: SHADER_BINDING_TABLE_READ_BIT_KHR;
+    VK_ACCESS_2_MICROMAP_READ_BIT_EXT                         :: MICROMAP_READ_BIT_EXT;
+    VK_ACCESS_2_MICROMAP_WRITE_BIT_EXT                        :: MICROMAP_WRITE_BIT_EXT;
+    VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV                      :: OPTICAL_FLOW_READ_BIT_NV;
+    VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV                     :: OPTICAL_FLOW_WRITE_BIT_NV;
+}
+VkFormatFeatureFlagBits2 :: enum_flags u64 {
+    SAMPLED_IMAGE_BIT                                                               :: 0x1;
+    SAMPLED_IMAGE_BIT_KHR                                                           :: 0x1;
+    STORAGE_IMAGE_BIT                                                               :: 0x2;
+    STORAGE_IMAGE_BIT_KHR                                                           :: 0x2;
+    STORAGE_IMAGE_ATOMIC_BIT                                                        :: 0x4;
+    STORAGE_IMAGE_ATOMIC_BIT_KHR                                                    :: 0x4;
+    UNIFORM_TEXEL_BUFFER_BIT                                                        :: 0x8;
+    UNIFORM_TEXEL_BUFFER_BIT_KHR                                                    :: 0x8;
+    STORAGE_TEXEL_BUFFER_BIT                                                        :: 0x10;
+    STORAGE_TEXEL_BUFFER_BIT_KHR                                                    :: 0x10;
+    STORAGE_TEXEL_BUFFER_ATOMIC_BIT                                                 :: 0x20;
+    STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR                                             :: 0x20;
+    VERTEX_BUFFER_BIT                                                               :: 0x40;
+    VERTEX_BUFFER_BIT_KHR                                                           :: 0x40;
+    COLOR_ATTACHMENT_BIT                                                            :: 0x80;
+    COLOR_ATTACHMENT_BIT_KHR                                                        :: 0x80;
+    COLOR_ATTACHMENT_BLEND_BIT                                                      :: 0x100;
+    COLOR_ATTACHMENT_BLEND_BIT_KHR                                                  :: 0x100;
+    DEPTH_STENCIL_ATTACHMENT_BIT                                                    :: 0x200;
+    DEPTH_STENCIL_ATTACHMENT_BIT_KHR                                                :: 0x200;
+    BLIT_SRC_BIT                                                                    :: 0x400;
+    BLIT_SRC_BIT_KHR                                                                :: 0x400;
+    BLIT_DST_BIT                                                                    :: 0x800;
+    BLIT_DST_BIT_KHR                                                                :: 0x800;
+    SAMPLED_IMAGE_FILTER_LINEAR_BIT                                                 :: 0x1000;
+    SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR                                             :: 0x1000;
+    SAMPLED_IMAGE_FILTER_CUBIC_BIT                                                  :: 0x2000;
+    SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT                                              :: 0x2000;
+    TRANSFER_SRC_BIT                                                                :: 0x4000;
+    TRANSFER_SRC_BIT_KHR                                                            :: 0x4000;
+    TRANSFER_DST_BIT                                                                :: 0x8000;
+    TRANSFER_DST_BIT_KHR                                                            :: 0x8000;
+    SAMPLED_IMAGE_FILTER_MINMAX_BIT                                                 :: 0x10000;
+    SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR                                             :: 0x10000;
+    MIDPOINT_CHROMA_SAMPLES_BIT                                                     :: 0x20000;
+    MIDPOINT_CHROMA_SAMPLES_BIT_KHR                                                 :: 0x20000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT                                :: 0x40000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR                            :: 0x40000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT               :: 0x80000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR           :: 0x80000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT               :: 0x100000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR           :: 0x100000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT     :: 0x200000;
+    SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR :: 0x200000;
+    DISJOINT_BIT                                                                    :: 0x400000;
+    DISJOINT_BIT_KHR                                                                :: 0x400000;
+    COSITED_CHROMA_SAMPLES_BIT                                                      :: 0x800000;
+    COSITED_CHROMA_SAMPLES_BIT_KHR                                                  :: 0x800000;
+    STORAGE_READ_WITHOUT_FORMAT_BIT                                                 :: 0x80000000;
+    STORAGE_READ_WITHOUT_FORMAT_BIT_KHR                                             :: 0x80000000;
+    STORAGE_WRITE_WITHOUT_FORMAT_BIT                                                :: 0x100000000;
+    STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR                                            :: 0x100000000;
+    SAMPLED_IMAGE_DEPTH_COMPARISON_BIT                                              :: 0x200000000;
+    SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR                                          :: 0x200000000;
+    VIDEO_DECODE_OUTPUT_BIT_KHR                                                     :: 0x2000000;
+    VIDEO_DECODE_DPB_BIT_KHR                                                        :: 0x4000000;
+    ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR                                    :: 0x20000000;
+    FRAGMENT_DENSITY_MAP_BIT_EXT                                                    :: 0x1000000;
+    FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR                                        :: 0x40000000;
+    HOST_IMAGE_TRANSFER_BIT_EXT                                                     :: 0x400000000000;
+    VIDEO_ENCODE_INPUT_BIT_KHR                                                      :: 0x8000000;
+    VIDEO_ENCODE_DPB_BIT_KHR                                                        :: 0x10000000;
+    LINEAR_COLOR_ATTACHMENT_BIT_NV                                                  :: 0x4000000000;
+    WEIGHT_IMAGE_BIT_QCOM                                                           :: 0x400000000;
+    WEIGHT_SAMPLED_IMAGE_BIT_QCOM                                                   :: 0x800000000;
+    BLOCK_MATCHING_BIT_QCOM                                                         :: 0x1000000000;
+    BOX_FILTER_SAMPLED_BIT_QCOM                                                     :: 0x2000000000;
+    OPTICAL_FLOW_IMAGE_BIT_NV                                                       :: 0x10000000000;
+    OPTICAL_FLOW_VECTOR_BIT_NV                                                      :: 0x20000000000;
+    OPTICAL_FLOW_COST_BIT_NV                                                        :: 0x40000000000;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT                                                               :: SAMPLED_IMAGE_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT_KHR                                                           :: SAMPLED_IMAGE_BIT_KHR;
+    VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT                                                               :: STORAGE_IMAGE_BIT;
+    VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT_KHR                                                           :: STORAGE_IMAGE_BIT_KHR;
+    VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT                                                        :: STORAGE_IMAGE_ATOMIC_BIT;
+    VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT_KHR                                                    :: STORAGE_IMAGE_ATOMIC_BIT_KHR;
+    VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT                                                        :: UNIFORM_TEXEL_BUFFER_BIT;
+    VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR                                                    :: UNIFORM_TEXEL_BUFFER_BIT_KHR;
+    VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT                                                        :: STORAGE_TEXEL_BUFFER_BIT;
+    VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT_KHR                                                    :: STORAGE_TEXEL_BUFFER_BIT_KHR;
+    VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT                                                 :: STORAGE_TEXEL_BUFFER_ATOMIC_BIT;
+    VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR                                             :: STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR;
+    VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT                                                               :: VERTEX_BUFFER_BIT;
+    VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT_KHR                                                           :: VERTEX_BUFFER_BIT_KHR;
+    VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT                                                            :: COLOR_ATTACHMENT_BIT;
+    VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT_KHR                                                        :: COLOR_ATTACHMENT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT                                                      :: COLOR_ATTACHMENT_BLEND_BIT;
+    VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT_KHR                                                  :: COLOR_ATTACHMENT_BLEND_BIT_KHR;
+    VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT                                                    :: DEPTH_STENCIL_ATTACHMENT_BIT;
+    VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR                                                :: DEPTH_STENCIL_ATTACHMENT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_BLIT_SRC_BIT                                                                    :: BLIT_SRC_BIT;
+    VK_FORMAT_FEATURE_2_BLIT_SRC_BIT_KHR                                                                :: BLIT_SRC_BIT_KHR;
+    VK_FORMAT_FEATURE_2_BLIT_DST_BIT                                                                    :: BLIT_DST_BIT;
+    VK_FORMAT_FEATURE_2_BLIT_DST_BIT_KHR                                                                :: BLIT_DST_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT                                                 :: SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR                                             :: SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT                                                  :: SAMPLED_IMAGE_FILTER_CUBIC_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT                                              :: SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT;
+    VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT                                                                :: TRANSFER_SRC_BIT;
+    VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT_KHR                                                            :: TRANSFER_SRC_BIT_KHR;
+    VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT                                                                :: TRANSFER_DST_BIT;
+    VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT_KHR                                                            :: TRANSFER_DST_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT                                                 :: SAMPLED_IMAGE_FILTER_MINMAX_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR                                             :: SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR;
+    VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT                                                     :: MIDPOINT_CHROMA_SAMPLES_BIT;
+    VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT_KHR                                                 :: MIDPOINT_CHROMA_SAMPLES_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT                                :: SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR                            :: SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT               :: SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR           :: SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT               :: SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR           :: SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT     :: SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR :: SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR;
+    VK_FORMAT_FEATURE_2_DISJOINT_BIT                                                                    :: DISJOINT_BIT;
+    VK_FORMAT_FEATURE_2_DISJOINT_BIT_KHR                                                                :: DISJOINT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT                                                      :: COSITED_CHROMA_SAMPLES_BIT;
+    VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT_KHR                                                  :: COSITED_CHROMA_SAMPLES_BIT_KHR;
+    VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT                                                 :: STORAGE_READ_WITHOUT_FORMAT_BIT;
+    VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT_KHR                                             :: STORAGE_READ_WITHOUT_FORMAT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT                                                :: STORAGE_WRITE_WITHOUT_FORMAT_BIT;
+    VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR                                            :: STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT                                              :: SAMPLED_IMAGE_DEPTH_COMPARISON_BIT;
+    VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR                                          :: SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR;
+    VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR                                                     :: VIDEO_DECODE_OUTPUT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR                                                        :: VIDEO_DECODE_DPB_BIT_KHR;
+    VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR                                    :: ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR;
+    VK_FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT                                                    :: FRAGMENT_DENSITY_MAP_BIT_EXT;
+    VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR                                        :: FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT                                                     :: HOST_IMAGE_TRANSFER_BIT_EXT;
+    VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR                                                      :: VIDEO_ENCODE_INPUT_BIT_KHR;
+    VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR                                                        :: VIDEO_ENCODE_DPB_BIT_KHR;
+    VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV                                                  :: LINEAR_COLOR_ATTACHMENT_BIT_NV;
+    VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM                                                           :: WEIGHT_IMAGE_BIT_QCOM;
+    VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM                                                   :: WEIGHT_SAMPLED_IMAGE_BIT_QCOM;
+    VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM                                                         :: BLOCK_MATCHING_BIT_QCOM;
+    VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM                                                     :: BOX_FILTER_SAMPLED_BIT_QCOM;
+    VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV                                                       :: OPTICAL_FLOW_IMAGE_BIT_NV;
+    VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV                                                      :: OPTICAL_FLOW_VECTOR_BIT_NV;
+    VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV                                                        :: OPTICAL_FLOW_COST_BIT_NV;
+}
+VkPipelineCreateFlagBits2KHR :: enum_flags u64 {
+    DISABLE_OPTIMIZATION_BIT_KHR                           :: 0x1;
+    ALLOW_DERIVATIVES_BIT_KHR                              :: 0x2;
+    DERIVATIVE_BIT_KHR                                     :: 0x4;
+    ENABLE_LEGACY_DITHERING_BIT_EXT                        :: 0x400000000;
+    VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR                   :: 0x8;
+    DISPATCH_BASE_BIT_KHR                                  :: 0x10;
+    DEFER_COMPILE_BIT_NV                                   :: 0x20;
+    CAPTURE_STATISTICS_BIT_KHR                             :: 0x40;
+    CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR               :: 0x80;
+    FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR              :: 0x100;
+    EARLY_RETURN_ON_FAILURE_BIT_KHR                        :: 0x200;
+    LINK_TIME_OPTIMIZATION_BIT_EXT                         :: 0x400;
+    RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT             :: 0x800000;
+    LIBRARY_BIT_KHR                                        :: 0x800;
+    RAY_TRACING_SKIP_TRIANGLES_BIT_KHR                     :: 0x1000;
+    RAY_TRACING_SKIP_AABBS_BIT_KHR                         :: 0x2000;
+    RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR            :: 0x4000;
+    RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR        :: 0x8000;
+    RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR               :: 0x10000;
+    RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR       :: 0x20000;
+    RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR :: 0x80000;
+    INDIRECT_BINDABLE_BIT_NV                               :: 0x40000;
+    RAY_TRACING_ALLOW_MOTION_BIT_NV                        :: 0x100000;
+    RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR     :: 0x200000;
+    RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT      :: 0x400000;
+    RAY_TRACING_OPACITY_MICROMAP_BIT_EXT                   :: 0x1000000;
+    COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT                 :: 0x2000000;
+    DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT         :: 0x4000000;
+    NO_PROTECTED_ACCESS_BIT_EXT                            :: 0x8000000;
+    PROTECTED_ACCESS_ONLY_BIT_EXT                          :: 0x40000000;
+    RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV               :: 0x10000000;
+    DESCRIPTOR_BUFFER_BIT_EXT                              :: 0x20000000;
+    VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT_KHR                           :: DISABLE_OPTIMIZATION_BIT_KHR;
+    VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT_KHR                              :: ALLOW_DERIVATIVES_BIT_KHR;
+    VK_PIPELINE_CREATE_2_DERIVATIVE_BIT_KHR                                     :: DERIVATIVE_BIT_KHR;
+    VK_PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT                        :: ENABLE_LEGACY_DITHERING_BIT_EXT;
+    VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR                   :: VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR;
+    VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT_KHR                                  :: DISPATCH_BASE_BIT_KHR;
+    VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV                                   :: DEFER_COMPILE_BIT_NV;
+    VK_PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR                             :: CAPTURE_STATISTICS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR               :: CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR              :: FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR;
+    VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR                        :: EARLY_RETURN_ON_FAILURE_BIT_KHR;
+    VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT                         :: LINK_TIME_OPTIMIZATION_BIT_EXT;
+    VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT             :: RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT;
+    VK_PIPELINE_CREATE_2_LIBRARY_BIT_KHR                                        :: LIBRARY_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR                     :: RAY_TRACING_SKIP_TRIANGLES_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_AABBS_BIT_KHR                         :: RAY_TRACING_SKIP_AABBS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR            :: RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR        :: RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR               :: RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR       :: RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR :: RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR;
+    VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV                               :: INDIRECT_BINDABLE_BIT_NV;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV                        :: RAY_TRACING_ALLOW_MOTION_BIT_NV;
+    VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR     :: RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+    VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT      :: RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT                   :: RAY_TRACING_OPACITY_MICROMAP_BIT_EXT;
+    VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT                 :: COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT;
+    VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT         :: DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT;
+    VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT                            :: NO_PROTECTED_ACCESS_BIT_EXT;
+    VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT                          :: PROTECTED_ACCESS_ONLY_BIT_EXT;
+    VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV               :: RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV;
+    VK_PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT                              :: DESCRIPTOR_BUFFER_BIT_EXT;
+}
+VkBufferUsageFlagBits2KHR :: enum_flags u64 {
+    TRANSFER_SRC_BIT_KHR                                 :: 0x1;
+    TRANSFER_DST_BIT_KHR                                 :: 0x2;
+    UNIFORM_TEXEL_BUFFER_BIT_KHR                         :: 0x4;
+    STORAGE_TEXEL_BUFFER_BIT_KHR                         :: 0x8;
+    UNIFORM_BUFFER_BIT_KHR                               :: 0x10;
+    STORAGE_BUFFER_BIT_KHR                               :: 0x20;
+    INDEX_BUFFER_BIT_KHR                                 :: 0x40;
+    VERTEX_BUFFER_BIT_KHR                                :: 0x80;
+    INDIRECT_BUFFER_BIT_KHR                              :: 0x100;
+    EXECUTION_GRAPH_SCRATCH_BIT_AMDX                     :: 0x2000000;
+    CONDITIONAL_RENDERING_BIT_EXT                        :: 0x200;
+    SHADER_BINDING_TABLE_BIT_KHR                         :: 0x400;
+    RAY_TRACING_BIT_NV                                   :: 0x400;
+    TRANSFORM_FEEDBACK_BUFFER_BIT_EXT                    :: 0x800;
+    TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT            :: 0x1000;
+    VIDEO_DECODE_SRC_BIT_KHR                             :: 0x2000;
+    VIDEO_DECODE_DST_BIT_KHR                             :: 0x4000;
+    VIDEO_ENCODE_DST_BIT_KHR                             :: 0x8000;
+    VIDEO_ENCODE_SRC_BIT_KHR                             :: 0x10000;
+    SHADER_DEVICE_ADDRESS_BIT_KHR                        :: 0x20000;
+    ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR :: 0x80000;
+    ACCELERATION_STRUCTURE_STORAGE_BIT_KHR               :: 0x100000;
+    SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT                    :: 0x200000;
+    RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT                   :: 0x400000;
+    PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT           :: 0x4000000;
+    MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT               :: 0x800000;
+    MICROMAP_STORAGE_BIT_EXT                             :: 0x1000000;
+    VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT_KHR                                 :: TRANSFER_SRC_BIT_KHR;
+    VK_BUFFER_USAGE_2_TRANSFER_DST_BIT_KHR                                 :: TRANSFER_DST_BIT_KHR;
+    VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR                         :: UNIFORM_TEXEL_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR                         :: STORAGE_TEXEL_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT_KHR                               :: UNIFORM_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT_KHR                               :: STORAGE_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT_KHR                                 :: INDEX_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT_KHR                                :: VERTEX_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT_KHR                              :: INDIRECT_BUFFER_BIT_KHR;
+    VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX                     :: EXECUTION_GRAPH_SCRATCH_BIT_AMDX;
+    VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT                        :: CONDITIONAL_RENDERING_BIT_EXT;
+    VK_BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR                         :: SHADER_BINDING_TABLE_BIT_KHR;
+    VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV                                   :: RAY_TRACING_BIT_NV;
+    VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT                    :: TRANSFORM_FEEDBACK_BUFFER_BIT_EXT;
+    VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT            :: TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT;
+    VK_BUFFER_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR                             :: VIDEO_DECODE_SRC_BIT_KHR;
+    VK_BUFFER_USAGE_2_VIDEO_DECODE_DST_BIT_KHR                             :: VIDEO_DECODE_DST_BIT_KHR;
+    VK_BUFFER_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR                             :: VIDEO_ENCODE_DST_BIT_KHR;
+    VK_BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR                             :: VIDEO_ENCODE_SRC_BIT_KHR;
+    VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR                        :: SHADER_DEVICE_ADDRESS_BIT_KHR;
+    VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR :: ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR;
+    VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR               :: ACCELERATION_STRUCTURE_STORAGE_BIT_KHR;
+    VK_BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT                    :: SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT;
+    VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT                   :: RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT;
+    VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT           :: PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT;
+    VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT               :: MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT;
+    VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT                             :: MICROMAP_STORAGE_BIT_EXT;
+}
+VkPhysicalDeviceSchedulingControlsFlagBitsARM :: enum_flags u64 {
+    VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_SHADER_CORE_COUNT_ARM :: 0x1;
+}
+VkMemoryDecompressionMethodFlagBitsNV :: enum_flags u64 {
+    VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV :: 0x1;
+}
 
 #scope_file
 
