@@ -1529,11 +1529,11 @@ VK_EXT_mesh_shader :: 1;
 VK_EXT_MESH_SHADER_SPEC_VERSION :: 1;
 VK_EXT_MESH_SHADER_EXTENSION_NAME :: "VK_EXT_mesh_shader";
 
-VkBool32 :: #type,isa u32;
+VkBool32 :: u32;
 VkDeviceAddress :: #type,isa u64;
-VkDeviceSize :: #type,isa u64;
-VkFlags :: #type,isa u32;
-VkSampleMask :: #type,isa u32;
+VkDeviceSize :: u64;
+VkFlags :: u32;
+VkSampleMask :: u32;
 VkBuffer_T :: struct {}
 VkBuffer :: *VkBuffer_T;
 VkImage_T :: struct {}
@@ -9981,7 +9981,7 @@ vkGetBufferOpaqueCaptureAddress :: (device: VkDevice, pInfo: *VkBufferDeviceAddr
 
 vkGetDeviceMemoryOpaqueCaptureAddress :: (device: VkDevice, pInfo: *VkDeviceMemoryOpaqueCaptureAddressInfo) -> u64 #foreign libvulkan;
 
-VkFlags64 :: #type,isa u64;
+VkFlags64 :: u64;
 VkPrivateDataSlot_T :: struct {}
 VkPrivateDataSlot :: *VkPrivateDataSlot_T;
 

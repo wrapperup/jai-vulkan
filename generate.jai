@@ -59,12 +59,7 @@ OMIT_LIST :: string.[
 ];
 
 ISA_TYPE_LIST :: string.[
-    "VkBool32",
     "VkDeviceAddress",
-    "VkDeviceSize",
-    "VkFlags",
-    "VkSampleMask",
-    "VkFlags64",
 ];
 
 generate_bindings :: () -> bool {
