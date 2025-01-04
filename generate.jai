@@ -58,6 +58,15 @@ OMIT_LIST :: string.[
     "vkGetPhysicalDeviceSurfaceFormats2KHR",
 ];
 
+ISA_TYPE_LIST :: string.[
+    "VkBool32",
+    "VkDeviceAddress",
+    "VkDeviceSize",
+    "VkFlags",
+    "VkSampleMask",
+    "VkFlags64",
+];
+
 generate_bindings :: () -> bool {
     output_filename: string;
     options: Generate_Bindings_Options;
@@ -93,6 +102,12 @@ generate_bindings :: () -> bool {
             // Change the library name to be the same on all platforms
             // so that we don't have to generate identical bindings for every platform just because the library name is different.
             context.generator.libraries[0].name = "libvulkan";
+
+            // @Hack compute the enum names for the generated VkFlag64 enum_flags.
+            // The generator is still valid, and this function is called directly after the visitor function.
+            for enum_decl: flag_64_enums_to_compute {
+                compute_enum_names(enum_decl);
+            }
         };
 
         visitor     = vulkan_visitor;
@@ -101,6 +116,7 @@ generate_bindings :: () -> bool {
     }
 
     init_string_builder(*enumeration_wrapper_builder);
+    flag_64_enums_to_compute.allocator = context.allocator;
 
     bindings_builder, success := generate_bindings(options, log_results = true);
     if !success return false;
@@ -120,6 +136,9 @@ generate_bindings :: () -> bool {
 available_flag_bits: Table(string, *Enum);
 struct_type_decl: *Enum;
 
+name_to_enum_flags_64: Table(string, *Enum);
+flag_64_enums_to_compute: [..] *Enum;
+
 enumeration_wrapper_builder: String_Builder;
 
 vulkan_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration_Visit_Result {
@@ -134,6 +153,13 @@ vulkan_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration
     if !parent_decl && array_find(OMIT_LIST, decl.name) {
         //print("OMIT_LIST: %\n", decl.name);
         decl.decl_flags |= .OMIT_FROM_OUTPUT;
+        return .STOP;
+    }
+
+    if decl.kind == .TYPEDEF && array_find(ISA_TYPE_LIST, decl.name) {
+        // print("ISA_TYPE_LIST: %\n", decl.name);
+        typedef := cast(*Typedef)decl;
+        typedef.flags |= .ISA;
         return .STOP;
     }
 
@@ -178,6 +204,69 @@ vulkan_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration
             type.type_of_enum = enum_decl;
             type.size = enum_decl.type.size;
             decl.type = type;
+        }
+    }
+
+    // Generate enum_flag versions of VkFlags64 flags. Ideally we would replace them, but since we aren't
+    // allowed to modify the declarations directly, we just strip them and generate new enum ones.
+    {
+        // This also inserts the generated enum into the global scope, adding it to the generated definitions.
+        find_or_add_flags_64_enum :: (flags_name: string) -> *Enum {
+            en, newly_added := find_or_add(*name_to_enum_flags_64, flags_name);
+            if newly_added {
+                en.* = create_enum(flags_name);
+                enum_decl := en.*;
+
+                enum_decl.flags |= .IS_ENUM_FLAGS;
+                enum_decl.flags |= .VALUES_IN_HEX;
+                enum_decl.type = context.generator.type_def_u64;
+
+                array_add(*context.generator.global_scope.members, enum_decl);
+                array_add(*flag_64_enums_to_compute, enum_decl);
+            }
+
+            return en.*;
+        }
+
+        // The 64-bit flags are defined as a list of constants, this strips those and replaces them with a usable enum for enum_flags.
+        if decl.kind == .TYPEDEF && decl.type.type_of_typedef &&  decl.type.type_of_typedef.name == "VkFlags64" {
+            if contains(decl.name, "Flags") {
+                flags_name := replace(decl.name, "Flags", "FlagBits");
+                enum_decl := find_or_add_flags_64_enum(flags_name);
+
+                type := New(CType);
+                type.type_of_enum = enum_decl;
+                type.size = enum_decl.type.size;
+                decl.type = type;
+            } else if contains(decl.name, "FlagBits") {
+                // Ensures the enum is generated, sometimes these are not ordered correctly in the headers.
+                find_or_add_flags_64_enum(decl.name);
+
+                decl.decl_flags |= .OMIT_FROM_OUTPUT;
+                return .STOP;
+            }
+        }
+
+        // Capture the static declarations that represent the flag bits into the respective VkFlags64 enum.
+        if decl.kind == .DECLARATION && decl.type.type_of_typedef {
+            enum_decl, found := table_find(*name_to_enum_flags_64, decl.type.type_of_typedef.name);
+            if found {
+                literal := cast(*Literal, decl.expression);
+
+                assert(decl.expression.kind == .LITERAL, "Expected flag bits typedef to be an integer literal");
+                assert(literal.literal_kind == .INTEGER, "Expected flag bits typedef to be an integer literal");
+
+                enumerate: Enum.Enumerate;
+                enumerate.name           = decl.name;
+                enumerate.output_name    = stripped_name(get_enum_value_name(enum_decl, enumerate));
+                enumerate.signed_value   = xx literal.int_value;
+                enumerate.unsigned_value = xx literal.int_value;
+
+                array_add(*enum_decl.enumerates, enumerate);
+
+                decl.decl_flags |= .OMIT_FROM_OUTPUT;
+                return .STOP;
+            }
         }
     }
 
