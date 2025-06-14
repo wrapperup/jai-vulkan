@@ -241,7 +241,7 @@ maybe_add_enumeration_wrapper :: (builder: *String_Builder, function: *Function)
     print_type_to_builder(builder, data_arg.type.pointer_to, null);
 
     if has_return_value {
-        append(builder, ", VkResult #must");
+        append(builder, ", VkResult");
     }
 
     append(builder, " {\n");
