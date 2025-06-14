@@ -1,7 +1,7 @@
 //
 // This file was auto-generated using the following command:
 //
-// jai generate.jai
+// jai ./generate.jai
 //
 
 
@@ -11926,18 +11926,21 @@ StdVideoH264NonVclNaluType :: enum u32 {
 }
 
 StdVideoH264SpsVuiFlags :: struct {
-    aspect_ratio_info_present_flag:  u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 1*/ overscan_info_present_flag:      u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 2*/ overscan_appropriate_flag:       u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 3*/ video_signal_type_present_flag:  u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 4*/ video_full_range_flag:           u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 5*/ color_description_present_flag:  u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 6*/ chroma_loc_info_present_flag:    u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 7*/ timing_info_present_flag:        u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 8*/ fixed_frame_rate_flag:           u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 9*/ bitstream_restriction_flag:      u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 10*/ nal_hrd_parameters_present_flag: u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 11*/ vcl_hrd_parameters_present_flag: u32;
+    __bitfield: u32;
+    /* 
+        aspect_ratio_info_present_flag: u32; /* 1 bits */
+        overscan_info_present_flag: u32; /* 1 bits */
+        overscan_appropriate_flag: u32; /* 1 bits */
+        video_signal_type_present_flag: u32; /* 1 bits */
+        video_full_range_flag: u32; /* 1 bits */
+        color_description_present_flag: u32; /* 1 bits */
+        chroma_loc_info_present_flag: u32; /* 1 bits */
+        timing_info_present_flag: u32; /* 1 bits */
+        fixed_frame_rate_flag: u32; /* 1 bits */
+        bitstream_restriction_flag: u32; /* 1 bits */
+        nal_hrd_parameters_present_flag: u32; /* 1 bits */
+        vcl_hrd_parameters_present_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH264HrdParameters :: struct {
@@ -11974,22 +11977,25 @@ StdVideoH264SequenceParameterSetVui :: struct {
 }
 
 StdVideoH264SpsFlags :: struct {
-    constraint_set0_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 1*/ constraint_set1_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 2*/ constraint_set2_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 3*/ constraint_set3_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 4*/ constraint_set4_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 5*/ constraint_set5_flag:                 u32;
-    #place constraint_set0_flag; /*bitfield 6*/ direct_8x8_inference_flag:            u32;
-    #place constraint_set0_flag; /*bitfield 7*/ mb_adaptive_frame_field_flag:         u32;
-    #place constraint_set0_flag; /*bitfield 8*/ frame_mbs_only_flag:                  u32;
-    #place constraint_set0_flag; /*bitfield 9*/ delta_pic_order_always_zero_flag:     u32;
-    #place constraint_set0_flag; /*bitfield 10*/ separate_colour_plane_flag:           u32;
-    #place constraint_set0_flag; /*bitfield 11*/ gaps_in_frame_num_value_allowed_flag: u32;
-    #place constraint_set0_flag; /*bitfield 12*/ qpprime_y_zero_transform_bypass_flag: u32;
-    #place constraint_set0_flag; /*bitfield 13*/ frame_cropping_flag:                  u32;
-    #place constraint_set0_flag; /*bitfield 14*/ seq_scaling_matrix_present_flag:      u32;
-    #place constraint_set0_flag; /*bitfield 15*/ vui_parameters_present_flag:          u32;
+    __bitfield: u32;
+    /* 
+        constraint_set0_flag: u32; /* 1 bits */
+        constraint_set1_flag: u32; /* 1 bits */
+        constraint_set2_flag: u32; /* 1 bits */
+        constraint_set3_flag: u32; /* 1 bits */
+        constraint_set4_flag: u32; /* 1 bits */
+        constraint_set5_flag: u32; /* 1 bits */
+        direct_8x8_inference_flag: u32; /* 1 bits */
+        mb_adaptive_frame_field_flag: u32; /* 1 bits */
+        frame_mbs_only_flag: u32; /* 1 bits */
+        delta_pic_order_always_zero_flag: u32; /* 1 bits */
+        separate_colour_plane_flag: u32; /* 1 bits */
+        gaps_in_frame_num_value_allowed_flag: u32; /* 1 bits */
+        qpprime_y_zero_transform_bypass_flag: u32; /* 1 bits */
+        frame_cropping_flag: u32; /* 1 bits */
+        seq_scaling_matrix_present_flag: u32; /* 1 bits */
+        vui_parameters_present_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH264ScalingLists :: struct {
@@ -12028,14 +12034,17 @@ StdVideoH264SequenceParameterSet :: struct {
 }
 
 StdVideoH264PpsFlags :: struct {
-    transform_8x8_mode_flag:                      u32;
-    #place transform_8x8_mode_flag; /*bitfield 1*/ redundant_pic_cnt_present_flag:               u32;
-    #place transform_8x8_mode_flag; /*bitfield 2*/ constrained_intra_pred_flag:                  u32;
-    #place transform_8x8_mode_flag; /*bitfield 3*/ deblocking_filter_control_present_flag:       u32;
-    #place transform_8x8_mode_flag; /*bitfield 4*/ weighted_pred_flag:                           u32;
-    #place transform_8x8_mode_flag; /*bitfield 5*/ bottom_field_pic_order_in_frame_present_flag: u32;
-    #place transform_8x8_mode_flag; /*bitfield 6*/ entropy_coding_mode_flag:                     u32;
-    #place transform_8x8_mode_flag; /*bitfield 7*/ pic_scaling_matrix_present_flag:              u32;
+    __bitfield: u32;
+    /* 
+        transform_8x8_mode_flag: u32; /* 1 bits */
+        redundant_pic_cnt_present_flag: u32; /* 1 bits */
+        constrained_intra_pred_flag: u32; /* 1 bits */
+        deblocking_filter_control_present_flag: u32; /* 1 bits */
+        weighted_pred_flag: u32; /* 1 bits */
+        bottom_field_pic_order_in_frame_present_flag: u32; /* 1 bits */
+        entropy_coding_mode_flag: u32; /* 1 bits */
+        pic_scaling_matrix_present_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH264PictureParameterSet :: struct {
@@ -12074,29 +12083,41 @@ StdVideoEncodeH264WeightTable :: struct {
 }
 
 StdVideoEncodeH264SliceHeaderFlags :: struct {
-    direct_spatial_mv_pred_flag:      u32;
-    #place direct_spatial_mv_pred_flag; /*bitfield 1*/ num_ref_idx_active_override_flag: u32;
-    #place direct_spatial_mv_pred_flag; /*bitfield 2*/ reserved:                         u32;
+    __bitfield: u32;
+    /* 
+        direct_spatial_mv_pred_flag: u32; /* 1 bits */
+        num_ref_idx_active_override_flag: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH264PictureInfoFlags :: struct {
-    IdrPicFlag:                         u32;
-    #place IdrPicFlag; /*bitfield 1*/ is_reference:                       u32;
-    #place IdrPicFlag; /*bitfield 2*/ no_output_of_prior_pics_flag:       u32;
-    #place IdrPicFlag; /*bitfield 3*/ long_term_reference_flag:           u32;
-    #place IdrPicFlag; /*bitfield 4*/ adaptive_ref_pic_marking_mode_flag: u32;
-    #place IdrPicFlag; /*bitfield 5*/ reserved:                           u32;
+    __bitfield: u32;
+    /* 
+        IdrPicFlag: u32; /* 1 bits */
+        is_reference: u32; /* 1 bits */
+        no_output_of_prior_pics_flag: u32; /* 1 bits */
+        long_term_reference_flag: u32; /* 1 bits */
+        adaptive_ref_pic_marking_mode_flag: u32; /* 1 bits */
+        reserved: u32; /* 27 bits */;
+    */
 }
 
 StdVideoEncodeH264ReferenceInfoFlags :: struct {
-    used_for_long_term_reference: u32;
-    #place used_for_long_term_reference; /*bitfield 1*/ reserved:                     u32;
+    __bitfield: u32;
+    /* 
+        used_for_long_term_reference: u32; /* 1 bits */
+        reserved: u32; /* 31 bits */;
+    */
 }
 
 StdVideoEncodeH264ReferenceListsInfoFlags :: struct {
-    ref_pic_list_modification_flag_l0: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 1*/ ref_pic_list_modification_flag_l1: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 2*/ reserved:                          u32;
+    __bitfield: u32;
+    /* 
+        ref_pic_list_modification_flag_l0: u32; /* 1 bits */
+        ref_pic_list_modification_flag_l1: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH264RefListModEntry :: struct {
@@ -12554,13 +12575,16 @@ StdVideoH265SubLayerHrdParameters :: struct {
 }
 
 StdVideoH265HrdFlags :: struct {
-    nal_hrd_parameters_present_flag:           u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 1*/ vcl_hrd_parameters_present_flag:           u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 2*/ sub_pic_hrd_params_present_flag:           u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 3*/ sub_pic_cpb_params_in_pic_timing_sei_flag: u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 4*/ fixed_pic_rate_general_flag:               u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 12*/ fixed_pic_rate_within_cvs_flag:            u32;
-    #place nal_hrd_parameters_present_flag; /*bitfield 20*/ low_delay_hrd_flag:                        u32;
+    __bitfield: u32;
+    /* 
+        nal_hrd_parameters_present_flag: u32; /* 1 bits */
+        vcl_hrd_parameters_present_flag: u32; /* 1 bits */
+        sub_pic_hrd_params_present_flag: u32; /* 1 bits */
+        sub_pic_cpb_params_in_pic_timing_sei_flag: u32; /* 1 bits */
+        fixed_pic_rate_general_flag: u32; /* 8 bits */
+        fixed_pic_rate_within_cvs_flag: u32; /* 8 bits */
+        low_delay_hrd_flag: u32; /* 8 bits */;
+    */
 }
 
 StdVideoH265HrdParameters :: struct {
@@ -12582,18 +12606,24 @@ StdVideoH265HrdParameters :: struct {
 }
 
 StdVideoH265VpsFlags :: struct {
-    vps_temporal_id_nesting_flag:             u32;
-    #place vps_temporal_id_nesting_flag; /*bitfield 1*/ vps_sub_layer_ordering_info_present_flag: u32;
-    #place vps_temporal_id_nesting_flag; /*bitfield 2*/ vps_timing_info_present_flag:             u32;
-    #place vps_temporal_id_nesting_flag; /*bitfield 3*/ vps_poc_proportional_to_timing_flag:      u32;
+    __bitfield: u32;
+    /* 
+        vps_temporal_id_nesting_flag: u32; /* 1 bits */
+        vps_sub_layer_ordering_info_present_flag: u32; /* 1 bits */
+        vps_timing_info_present_flag: u32; /* 1 bits */
+        vps_poc_proportional_to_timing_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ProfileTierLevelFlags :: struct {
-    general_tier_flag:                  u32;
-    #place general_tier_flag; /*bitfield 1*/ general_progressive_source_flag:    u32;
-    #place general_tier_flag; /*bitfield 2*/ general_interlaced_source_flag:     u32;
-    #place general_tier_flag; /*bitfield 3*/ general_non_packed_constraint_flag: u32;
-    #place general_tier_flag; /*bitfield 4*/ general_frame_only_constraint_flag: u32;
+    __bitfield: u32;
+    /* 
+        general_tier_flag: u32; /* 1 bits */
+        general_progressive_source_flag: u32; /* 1 bits */
+        general_interlaced_source_flag: u32; /* 1 bits */
+        general_non_packed_constraint_flag: u32; /* 1 bits */
+        general_frame_only_constraint_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ProfileTierLevel :: struct {
@@ -12627,24 +12657,27 @@ StdVideoH265ScalingLists :: struct {
 }
 
 StdVideoH265SpsVuiFlags :: struct {
-    aspect_ratio_info_present_flag:          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 1*/ overscan_info_present_flag:              u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 2*/ overscan_appropriate_flag:               u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 3*/ video_signal_type_present_flag:          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 4*/ video_full_range_flag:                   u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 5*/ colour_description_present_flag:         u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 6*/ chroma_loc_info_present_flag:            u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 7*/ neutral_chroma_indication_flag:          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 8*/ field_seq_flag:                          u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 9*/ frame_field_info_present_flag:           u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 10*/ default_display_window_flag:             u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 11*/ vui_timing_info_present_flag:            u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 12*/ vui_poc_proportional_to_timing_flag:     u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 13*/ vui_hrd_parameters_present_flag:         u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 14*/ bitstream_restriction_flag:              u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 15*/ tiles_fixed_structure_flag:              u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 16*/ motion_vectors_over_pic_boundaries_flag: u32;
-    #place aspect_ratio_info_present_flag; /*bitfield 17*/ restricted_ref_pic_lists_flag:           u32;
+    __bitfield: u32;
+    /* 
+        aspect_ratio_info_present_flag: u32; /* 1 bits */
+        overscan_info_present_flag: u32; /* 1 bits */
+        overscan_appropriate_flag: u32; /* 1 bits */
+        video_signal_type_present_flag: u32; /* 1 bits */
+        video_full_range_flag: u32; /* 1 bits */
+        colour_description_present_flag: u32; /* 1 bits */
+        chroma_loc_info_present_flag: u32; /* 1 bits */
+        neutral_chroma_indication_flag: u32; /* 1 bits */
+        field_seq_flag: u32; /* 1 bits */
+        frame_field_info_present_flag: u32; /* 1 bits */
+        default_display_window_flag: u32; /* 1 bits */
+        vui_timing_info_present_flag: u32; /* 1 bits */
+        vui_poc_proportional_to_timing_flag: u32; /* 1 bits */
+        vui_hrd_parameters_present_flag: u32; /* 1 bits */
+        bitstream_restriction_flag: u32; /* 1 bits */
+        tiles_fixed_structure_flag: u32; /* 1 bits */
+        motion_vectors_over_pic_boundaries_flag: u32; /* 1 bits */
+        restricted_ref_pic_lists_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265SequenceParameterSetVui :: struct {
@@ -12681,41 +12714,47 @@ StdVideoH265PredictorPaletteEntries :: struct {
 }
 
 StdVideoH265SpsFlags :: struct {
-    sps_temporal_id_nesting_flag:                    u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 1*/ separate_colour_plane_flag:                      u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 2*/ conformance_window_flag:                         u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 3*/ sps_sub_layer_ordering_info_present_flag:        u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 4*/ scaling_list_enabled_flag:                       u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 5*/ sps_scaling_list_data_present_flag:              u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 6*/ amp_enabled_flag:                                u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 7*/ sample_adaptive_offset_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 8*/ pcm_enabled_flag:                                u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 9*/ pcm_loop_filter_disabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 10*/ long_term_ref_pics_present_flag:                 u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 11*/ sps_temporal_mvp_enabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 12*/ strong_intra_smoothing_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 13*/ vui_parameters_present_flag:                     u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 14*/ sps_extension_present_flag:                      u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 15*/ sps_range_extension_flag:                        u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 16*/ transform_skip_rotation_enabled_flag:            u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 17*/ transform_skip_context_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 18*/ implicit_rdpcm_enabled_flag:                     u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 19*/ explicit_rdpcm_enabled_flag:                     u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 20*/ extended_precision_processing_flag:              u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 21*/ intra_smoothing_disabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 22*/ high_precision_offsets_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 23*/ persistent_rice_adaptation_enabled_flag:         u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 24*/ cabac_bypass_alignment_enabled_flag:             u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 25*/ sps_scc_extension_flag:                          u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 26*/ sps_curr_pic_ref_enabled_flag:                   u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 27*/ palette_mode_enabled_flag:                       u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 28*/ sps_palette_predictor_initializers_present_flag: u32;
-    #place sps_temporal_id_nesting_flag; /*bitfield 29*/ intra_boundary_filtering_disabled_flag:          u32;
+    __bitfield: u32;
+    /* 
+        sps_temporal_id_nesting_flag: u32; /* 1 bits */
+        separate_colour_plane_flag: u32; /* 1 bits */
+        conformance_window_flag: u32; /* 1 bits */
+        sps_sub_layer_ordering_info_present_flag: u32; /* 1 bits */
+        scaling_list_enabled_flag: u32; /* 1 bits */
+        sps_scaling_list_data_present_flag: u32; /* 1 bits */
+        amp_enabled_flag: u32; /* 1 bits */
+        sample_adaptive_offset_enabled_flag: u32; /* 1 bits */
+        pcm_enabled_flag: u32; /* 1 bits */
+        pcm_loop_filter_disabled_flag: u32; /* 1 bits */
+        long_term_ref_pics_present_flag: u32; /* 1 bits */
+        sps_temporal_mvp_enabled_flag: u32; /* 1 bits */
+        strong_intra_smoothing_enabled_flag: u32; /* 1 bits */
+        vui_parameters_present_flag: u32; /* 1 bits */
+        sps_extension_present_flag: u32; /* 1 bits */
+        sps_range_extension_flag: u32; /* 1 bits */
+        transform_skip_rotation_enabled_flag: u32; /* 1 bits */
+        transform_skip_context_enabled_flag: u32; /* 1 bits */
+        implicit_rdpcm_enabled_flag: u32; /* 1 bits */
+        explicit_rdpcm_enabled_flag: u32; /* 1 bits */
+        extended_precision_processing_flag: u32; /* 1 bits */
+        intra_smoothing_disabled_flag: u32; /* 1 bits */
+        high_precision_offsets_enabled_flag: u32; /* 1 bits */
+        persistent_rice_adaptation_enabled_flag: u32; /* 1 bits */
+        cabac_bypass_alignment_enabled_flag: u32; /* 1 bits */
+        sps_scc_extension_flag: u32; /* 1 bits */
+        sps_curr_pic_ref_enabled_flag: u32; /* 1 bits */
+        palette_mode_enabled_flag: u32; /* 1 bits */
+        sps_palette_predictor_initializers_present_flag: u32; /* 1 bits */
+        intra_boundary_filtering_disabled_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ShortTermRefPicSetFlags :: struct {
-    inter_ref_pic_set_prediction_flag: u32;
-    #place inter_ref_pic_set_prediction_flag; /*bitfield 1*/ delta_rps_sign:                    u32;
+    __bitfield: u32;
+    /* 
+        inter_ref_pic_set_prediction_flag: u32; /* 1 bits */
+        delta_rps_sign: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265ShortTermRefPicSet :: struct {
@@ -12783,37 +12822,40 @@ StdVideoH265SequenceParameterSet :: struct {
 }
 
 StdVideoH265PpsFlags :: struct {
-    dependent_slice_segments_enabled_flag:           u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 1*/ output_flag_present_flag:                        u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 2*/ sign_data_hiding_enabled_flag:                   u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 3*/ cabac_init_present_flag:                         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 4*/ constrained_intra_pred_flag:                     u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 5*/ transform_skip_enabled_flag:                     u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 6*/ cu_qp_delta_enabled_flag:                        u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 7*/ pps_slice_chroma_qp_offsets_present_flag:        u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 8*/ weighted_pred_flag:                              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 9*/ weighted_bipred_flag:                            u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 10*/ transquant_bypass_enabled_flag:                  u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 11*/ tiles_enabled_flag:                              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 12*/ entropy_coding_sync_enabled_flag:                u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 13*/ uniform_spacing_flag:                            u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 14*/ loop_filter_across_tiles_enabled_flag:           u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 15*/ pps_loop_filter_across_slices_enabled_flag:      u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 16*/ deblocking_filter_control_present_flag:          u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 17*/ deblocking_filter_override_enabled_flag:         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 18*/ pps_deblocking_filter_disabled_flag:             u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 19*/ pps_scaling_list_data_present_flag:              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 20*/ lists_modification_present_flag:                 u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 21*/ slice_segment_header_extension_present_flag:     u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 22*/ pps_extension_present_flag:                      u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 23*/ cross_component_prediction_enabled_flag:         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 24*/ chroma_qp_offset_list_enabled_flag:              u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 25*/ pps_curr_pic_ref_enabled_flag:                   u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 26*/ residual_adaptive_colour_transform_enabled_flag: u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 27*/ pps_slice_act_qp_offsets_present_flag:           u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 28*/ pps_palette_predictor_initializers_present_flag: u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 29*/ monochrome_palette_flag:                         u32;
-    #place dependent_slice_segments_enabled_flag; /*bitfield 30*/ pps_range_extension_flag:                        u32;
+    __bitfield: u32;
+    /* 
+        dependent_slice_segments_enabled_flag: u32; /* 1 bits */
+        output_flag_present_flag: u32; /* 1 bits */
+        sign_data_hiding_enabled_flag: u32; /* 1 bits */
+        cabac_init_present_flag: u32; /* 1 bits */
+        constrained_intra_pred_flag: u32; /* 1 bits */
+        transform_skip_enabled_flag: u32; /* 1 bits */
+        cu_qp_delta_enabled_flag: u32; /* 1 bits */
+        pps_slice_chroma_qp_offsets_present_flag: u32; /* 1 bits */
+        weighted_pred_flag: u32; /* 1 bits */
+        weighted_bipred_flag: u32; /* 1 bits */
+        transquant_bypass_enabled_flag: u32; /* 1 bits */
+        tiles_enabled_flag: u32; /* 1 bits */
+        entropy_coding_sync_enabled_flag: u32; /* 1 bits */
+        uniform_spacing_flag: u32; /* 1 bits */
+        loop_filter_across_tiles_enabled_flag: u32; /* 1 bits */
+        pps_loop_filter_across_slices_enabled_flag: u32; /* 1 bits */
+        deblocking_filter_control_present_flag: u32; /* 1 bits */
+        deblocking_filter_override_enabled_flag: u32; /* 1 bits */
+        pps_deblocking_filter_disabled_flag: u32; /* 1 bits */
+        pps_scaling_list_data_present_flag: u32; /* 1 bits */
+        lists_modification_present_flag: u32; /* 1 bits */
+        slice_segment_header_extension_present_flag: u32; /* 1 bits */
+        pps_extension_present_flag: u32; /* 1 bits */
+        cross_component_prediction_enabled_flag: u32; /* 1 bits */
+        chroma_qp_offset_list_enabled_flag: u32; /* 1 bits */
+        pps_curr_pic_ref_enabled_flag: u32; /* 1 bits */
+        residual_adaptive_colour_transform_enabled_flag: u32; /* 1 bits */
+        pps_slice_act_qp_offsets_present_flag: u32; /* 1 bits */
+        pps_palette_predictor_initializers_present_flag: u32; /* 1 bits */
+        monochrome_palette_flag: u32; /* 1 bits */
+        pps_range_extension_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoH265PictureParameterSet :: struct {
@@ -12877,19 +12919,22 @@ StdVideoEncodeH265WeightTable :: struct {
 }
 
 StdVideoEncodeH265SliceSegmentHeaderFlags :: struct {
-    first_slice_segment_in_pic_flag:              u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 1*/ dependent_slice_segment_flag:                 u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 2*/ slice_sao_luma_flag:                          u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 3*/ slice_sao_chroma_flag:                        u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 4*/ num_ref_idx_active_override_flag:             u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 5*/ mvd_l1_zero_flag:                             u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 6*/ cabac_init_flag:                              u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 7*/ cu_chroma_qp_offset_enabled_flag:             u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 8*/ deblocking_filter_override_flag:              u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 9*/ slice_deblocking_filter_disabled_flag:        u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 10*/ collocated_from_l0_flag:                      u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 11*/ slice_loop_filter_across_slices_enabled_flag: u32;
-    #place first_slice_segment_in_pic_flag; /*bitfield 12*/ reserved:                                     u32;
+    __bitfield: u32;
+    /* 
+        first_slice_segment_in_pic_flag: u32; /* 1 bits */
+        dependent_slice_segment_flag: u32; /* 1 bits */
+        slice_sao_luma_flag: u32; /* 1 bits */
+        slice_sao_chroma_flag: u32; /* 1 bits */
+        num_ref_idx_active_override_flag: u32; /* 1 bits */
+        mvd_l1_zero_flag: u32; /* 1 bits */
+        cabac_init_flag: u32; /* 1 bits */
+        cu_chroma_qp_offset_enabled_flag: u32; /* 1 bits */
+        deblocking_filter_override_flag: u32; /* 1 bits */
+        slice_deblocking_filter_disabled_flag: u32; /* 1 bits */
+        collocated_from_l0_flag: u32; /* 1 bits */
+        slice_loop_filter_across_slices_enabled_flag: u32; /* 1 bits */
+        reserved: u32; /* 20 bits */;
+    */
 }
 
 StdVideoEncodeH265SliceSegmentHeader :: struct {
@@ -12911,9 +12956,12 @@ StdVideoEncodeH265SliceSegmentHeader :: struct {
 }
 
 StdVideoEncodeH265ReferenceListsInfoFlags :: struct {
-    ref_pic_list_modification_flag_l0: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 1*/ ref_pic_list_modification_flag_l1: u32;
-    #place ref_pic_list_modification_flag_l0; /*bitfield 2*/ reserved:                          u32;
+    __bitfield: u32;
+    /* 
+        ref_pic_list_modification_flag_l0: u32; /* 1 bits */
+        ref_pic_list_modification_flag_l1: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH265ReferenceListsInfo :: struct {
@@ -12927,16 +12975,19 @@ StdVideoEncodeH265ReferenceListsInfo :: struct {
 }
 
 StdVideoEncodeH265PictureInfoFlags :: struct {
-    is_reference:                    u32;
-    #place is_reference; /*bitfield 1*/ IrapPicFlag:                     u32;
-    #place is_reference; /*bitfield 2*/ used_for_long_term_reference:    u32;
-    #place is_reference; /*bitfield 3*/ discardable_flag:                u32;
-    #place is_reference; /*bitfield 4*/ cross_layer_bla_flag:            u32;
-    #place is_reference; /*bitfield 5*/ pic_output_flag:                 u32;
-    #place is_reference; /*bitfield 6*/ no_output_of_prior_pics_flag:    u32;
-    #place is_reference; /*bitfield 7*/ short_term_ref_pic_set_sps_flag: u32;
-    #place is_reference; /*bitfield 8*/ slice_temporal_mvp_enabled_flag: u32;
-    #place is_reference; /*bitfield 9*/ reserved:                        u32;
+    __bitfield: u32;
+    /* 
+        is_reference: u32; /* 1 bits */
+        IrapPicFlag: u32; /* 1 bits */
+        used_for_long_term_reference: u32; /* 1 bits */
+        discardable_flag: u32; /* 1 bits */
+        cross_layer_bla_flag: u32; /* 1 bits */
+        pic_output_flag: u32; /* 1 bits */
+        no_output_of_prior_pics_flag: u32; /* 1 bits */
+        short_term_ref_pic_set_sps_flag: u32; /* 1 bits */
+        slice_temporal_mvp_enabled_flag: u32; /* 1 bits */
+        reserved: u32; /* 23 bits */;
+    */
 }
 
 StdVideoEncodeH265LongTermRefPics :: struct {
@@ -12965,9 +13016,12 @@ StdVideoEncodeH265PictureInfo :: struct {
 }
 
 StdVideoEncodeH265ReferenceInfoFlags :: struct {
-    used_for_long_term_reference: u32;
-    #place used_for_long_term_reference; /*bitfield 1*/ unused_for_reference:         u32;
-    #place used_for_long_term_reference; /*bitfield 2*/ reserved:                     u32;
+    __bitfield: u32;
+    /* 
+        used_for_long_term_reference: u32; /* 1 bits */
+        unused_for_reference: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoEncodeH265ReferenceInfo :: struct {
@@ -13264,12 +13318,15 @@ StdVideoDecodeH264FieldOrderCount :: enum u32 {
 }
 
 StdVideoDecodeH264PictureInfoFlags :: struct {
-    field_pic_flag:           u32;
-    #place field_pic_flag; /*bitfield 1*/ is_intra:                 u32;
-    #place field_pic_flag; /*bitfield 2*/ IdrPicFlag:               u32;
-    #place field_pic_flag; /*bitfield 3*/ bottom_field_flag:        u32;
-    #place field_pic_flag; /*bitfield 4*/ is_reference:             u32;
-    #place field_pic_flag; /*bitfield 5*/ complementary_field_pair: u32;
+    __bitfield: u32;
+    /* 
+        field_pic_flag: u32; /* 1 bits */
+        is_intra: u32; /* 1 bits */
+        IdrPicFlag: u32; /* 1 bits */
+        bottom_field_flag: u32; /* 1 bits */
+        is_reference: u32; /* 1 bits */
+        complementary_field_pair: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH264PictureInfo :: struct {
@@ -13284,10 +13341,13 @@ StdVideoDecodeH264PictureInfo :: struct {
 }
 
 StdVideoDecodeH264ReferenceInfoFlags :: struct {
-    top_field_flag:               u32;
-    #place top_field_flag; /*bitfield 1*/ bottom_field_flag:            u32;
-    #place top_field_flag; /*bitfield 2*/ used_for_long_term_reference: u32;
-    #place top_field_flag; /*bitfield 3*/ is_non_existing:              u32;
+    __bitfield: u32;
+    /* 
+        top_field_flag: u32; /* 1 bits */
+        bottom_field_flag: u32; /* 1 bits */
+        used_for_long_term_reference: u32; /* 1 bits */
+        is_non_existing: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH264ReferenceInfo :: struct {
@@ -13990,10 +14050,13 @@ VkPhysicalDeviceShaderClockFeaturesKHR :: struct {
 }
 
 StdVideoDecodeH265PictureInfoFlags :: struct {
-    IrapPicFlag:                     u32;
-    #place IrapPicFlag; /*bitfield 1*/ IdrPicFlag:                      u32;
-    #place IrapPicFlag; /*bitfield 2*/ IsReference:                     u32;
-    #place IrapPicFlag; /*bitfield 3*/ short_term_ref_pic_set_sps_flag: u32;
+    __bitfield: u32;
+    /* 
+        IrapPicFlag: u32; /* 1 bits */
+        IdrPicFlag: u32; /* 1 bits */
+        IsReference: u32; /* 1 bits */
+        short_term_ref_pic_set_sps_flag: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH265PictureInfo :: struct {
@@ -14011,8 +14074,11 @@ StdVideoDecodeH265PictureInfo :: struct {
 }
 
 StdVideoDecodeH265ReferenceInfoFlags :: struct {
-    used_for_long_term_reference: u32;
-    #place used_for_long_term_reference; /*bitfield 1*/ unused_for_reference:         u32;
+    __bitfield: u32;
+    /* 
+        used_for_long_term_reference: u32; /* 1 bits */
+        unused_for_reference: u32; /* 1 bits */;
+    */
 }
 
 StdVideoDecodeH265ReferenceInfo :: struct {
@@ -15310,11 +15376,14 @@ StdVideoAV1ChromaSamplePosition :: enum u32 {
 }
 
 StdVideoAV1ColorConfigFlags :: struct {
-    mono_chrome:                    u32;
-    #place mono_chrome; /*bitfield 1*/ color_range:                    u32;
-    #place mono_chrome; /*bitfield 2*/ separate_uv_delta_q:            u32;
-    #place mono_chrome; /*bitfield 3*/ color_description_present_flag: u32;
-    #place mono_chrome; /*bitfield 4*/ reserved:                       u32;
+    __bitfield: u32;
+    /* 
+        mono_chrome: u32; /* 1 bits */
+        color_range: u32; /* 1 bits */
+        separate_uv_delta_q: u32; /* 1 bits */
+        color_description_present_flag: u32; /* 1 bits */
+        reserved: u32; /* 28 bits */;
+    */
 }
 
 StdVideoAV1ColorConfig :: struct {
@@ -15330,8 +15399,11 @@ StdVideoAV1ColorConfig :: struct {
 }
 
 StdVideoAV1TimingInfoFlags :: struct {
-    equal_picture_interval: u32;
-    #place equal_picture_interval; /*bitfield 1*/ reserved:               u32;
+    __bitfield: u32;
+    /* 
+        equal_picture_interval: u32; /* 1 bits */
+        reserved: u32; /* 31 bits */;
+    */
 }
 
 StdVideoAV1TimingInfo :: struct {
@@ -15342,9 +15414,12 @@ StdVideoAV1TimingInfo :: struct {
 }
 
 StdVideoAV1LoopFilterFlags :: struct {
-    loop_filter_delta_enabled: u32;
-    #place loop_filter_delta_enabled; /*bitfield 1*/ loop_filter_delta_update:  u32;
-    #place loop_filter_delta_enabled; /*bitfield 2*/ reserved:                  u32;
+    __bitfield: u32;
+    /* 
+        loop_filter_delta_enabled: u32; /* 1 bits */
+        loop_filter_delta_update: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoAV1LoopFilter :: struct {
@@ -15358,9 +15433,12 @@ StdVideoAV1LoopFilter :: struct {
 }
 
 StdVideoAV1QuantizationFlags :: struct {
-    using_qmatrix: u32;
-    #place using_qmatrix; /*bitfield 1*/ diff_uv_delta: u32;
-    #place using_qmatrix; /*bitfield 2*/ reserved:      u32;
+    __bitfield: u32;
+    /* 
+        using_qmatrix: u32; /* 1 bits */
+        diff_uv_delta: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoAV1Quantization :: struct {
@@ -15382,8 +15460,11 @@ StdVideoAV1Segmentation :: struct {
 }
 
 StdVideoAV1TileInfoFlags :: struct {
-    uniform_tile_spacing_flag: u32;
-    #place uniform_tile_spacing_flag; /*bitfield 1*/ reserved:                  u32;
+    __bitfield: u32;
+    /* 
+        uniform_tile_spacing_flag: u32; /* 1 bits */
+        reserved: u32; /* 31 bits */;
+    */
 }
 
 StdVideoAV1TileInfo :: struct {
@@ -15419,11 +15500,14 @@ StdVideoAV1GlobalMotion :: struct {
 }
 
 StdVideoAV1FilmGrainFlags :: struct {
-    chroma_scaling_from_luma: u32;
-    #place chroma_scaling_from_luma; /*bitfield 1*/ overlap_flag:             u32;
-    #place chroma_scaling_from_luma; /*bitfield 2*/ clip_to_restricted_range: u32;
-    #place chroma_scaling_from_luma; /*bitfield 3*/ update_grain:             u32;
-    #place chroma_scaling_from_luma; /*bitfield 4*/ reserved:                 u32;
+    __bitfield: u32;
+    /* 
+        chroma_scaling_from_luma: u32; /* 1 bits */
+        overlap_flag: u32; /* 1 bits */
+        clip_to_restricted_range: u32; /* 1 bits */
+        update_grain: u32; /* 1 bits */
+        reserved: u32; /* 28 bits */;
+    */
 }
 
 StdVideoAV1FilmGrain :: struct {
@@ -15455,26 +15539,29 @@ StdVideoAV1FilmGrain :: struct {
 }
 
 StdVideoAV1SequenceHeaderFlags :: struct {
-    still_picture:                      u32;
-    #place still_picture; /*bitfield 1*/ reduced_still_picture_header:       u32;
-    #place still_picture; /*bitfield 2*/ use_128x128_superblock:             u32;
-    #place still_picture; /*bitfield 3*/ enable_filter_intra:                u32;
-    #place still_picture; /*bitfield 4*/ enable_intra_edge_filter:           u32;
-    #place still_picture; /*bitfield 5*/ enable_interintra_compound:         u32;
-    #place still_picture; /*bitfield 6*/ enable_masked_compound:             u32;
-    #place still_picture; /*bitfield 7*/ enable_warped_motion:               u32;
-    #place still_picture; /*bitfield 8*/ enable_dual_filter:                 u32;
-    #place still_picture; /*bitfield 9*/ enable_order_hint:                  u32;
-    #place still_picture; /*bitfield 10*/ enable_jnt_comp:                    u32;
-    #place still_picture; /*bitfield 11*/ enable_ref_frame_mvs:               u32;
-    #place still_picture; /*bitfield 12*/ frame_id_numbers_present_flag:      u32;
-    #place still_picture; /*bitfield 13*/ enable_superres:                    u32;
-    #place still_picture; /*bitfield 14*/ enable_cdef:                        u32;
-    #place still_picture; /*bitfield 15*/ enable_restoration:                 u32;
-    #place still_picture; /*bitfield 16*/ film_grain_params_present:          u32;
-    #place still_picture; /*bitfield 17*/ timing_info_present_flag:           u32;
-    #place still_picture; /*bitfield 18*/ initial_display_delay_present_flag: u32;
-    #place still_picture; /*bitfield 19*/ reserved:                           u32;
+    __bitfield: u32;
+    /* 
+        still_picture: u32; /* 1 bits */
+        reduced_still_picture_header: u32; /* 1 bits */
+        use_128x128_superblock: u32; /* 1 bits */
+        enable_filter_intra: u32; /* 1 bits */
+        enable_intra_edge_filter: u32; /* 1 bits */
+        enable_interintra_compound: u32; /* 1 bits */
+        enable_masked_compound: u32; /* 1 bits */
+        enable_warped_motion: u32; /* 1 bits */
+        enable_dual_filter: u32; /* 1 bits */
+        enable_order_hint: u32; /* 1 bits */
+        enable_jnt_comp: u32; /* 1 bits */
+        enable_ref_frame_mvs: u32; /* 1 bits */
+        frame_id_numbers_present_flag: u32; /* 1 bits */
+        enable_superres: u32; /* 1 bits */
+        enable_cdef: u32; /* 1 bits */
+        enable_restoration: u32; /* 1 bits */
+        film_grain_params_present: u32; /* 1 bits */
+        timing_info_present_flag: u32; /* 1 bits */
+        initial_display_delay_present_flag: u32; /* 1 bits */
+        reserved: u32; /* 13 bits */;
+    */
 }
 
 StdVideoAV1SequenceHeader :: struct {
@@ -15495,36 +15582,39 @@ StdVideoAV1SequenceHeader :: struct {
 }
 
 StdVideoDecodeAV1PictureInfoFlags :: struct {
-    error_resilient_mode:             u32;
-    #place error_resilient_mode; /*bitfield 1*/ disable_cdf_update:               u32;
-    #place error_resilient_mode; /*bitfield 2*/ use_superres:                     u32;
-    #place error_resilient_mode; /*bitfield 3*/ render_and_frame_size_different:  u32;
-    #place error_resilient_mode; /*bitfield 4*/ allow_screen_content_tools:       u32;
-    #place error_resilient_mode; /*bitfield 5*/ is_filter_switchable:             u32;
-    #place error_resilient_mode; /*bitfield 6*/ force_integer_mv:                 u32;
-    #place error_resilient_mode; /*bitfield 7*/ frame_size_override_flag:         u32;
-    #place error_resilient_mode; /*bitfield 8*/ buffer_removal_time_present_flag: u32;
-    #place error_resilient_mode; /*bitfield 9*/ allow_intrabc:                    u32;
-    #place error_resilient_mode; /*bitfield 10*/ frame_refs_short_signaling:       u32;
-    #place error_resilient_mode; /*bitfield 11*/ allow_high_precision_mv:          u32;
-    #place error_resilient_mode; /*bitfield 12*/ is_motion_mode_switchable:        u32;
-    #place error_resilient_mode; /*bitfield 13*/ use_ref_frame_mvs:                u32;
-    #place error_resilient_mode; /*bitfield 14*/ disable_frame_end_update_cdf:     u32;
-    #place error_resilient_mode; /*bitfield 15*/ allow_warped_motion:              u32;
-    #place error_resilient_mode; /*bitfield 16*/ reduced_tx_set:                   u32;
-    #place error_resilient_mode; /*bitfield 17*/ reference_select:                 u32;
-    #place error_resilient_mode; /*bitfield 18*/ skip_mode_present:                u32;
-    #place error_resilient_mode; /*bitfield 19*/ delta_q_present:                  u32;
-    #place error_resilient_mode; /*bitfield 20*/ delta_lf_present:                 u32;
-    #place error_resilient_mode; /*bitfield 21*/ delta_lf_multi:                   u32;
-    #place error_resilient_mode; /*bitfield 22*/ segmentation_enabled:             u32;
-    #place error_resilient_mode; /*bitfield 23*/ segmentation_update_map:          u32;
-    #place error_resilient_mode; /*bitfield 24*/ segmentation_temporal_update:     u32;
-    #place error_resilient_mode; /*bitfield 25*/ segmentation_update_data:         u32;
-    #place error_resilient_mode; /*bitfield 26*/ UsesLr:                           u32;
-    #place error_resilient_mode; /*bitfield 27*/ usesChromaLr:                     u32;
-    #place error_resilient_mode; /*bitfield 28*/ apply_grain:                      u32;
-    #place error_resilient_mode; /*bitfield 29*/ reserved:                         u32;
+    __bitfield: u32;
+    /* 
+        error_resilient_mode: u32; /* 1 bits */
+        disable_cdf_update: u32; /* 1 bits */
+        use_superres: u32; /* 1 bits */
+        render_and_frame_size_different: u32; /* 1 bits */
+        allow_screen_content_tools: u32; /* 1 bits */
+        is_filter_switchable: u32; /* 1 bits */
+        force_integer_mv: u32; /* 1 bits */
+        frame_size_override_flag: u32; /* 1 bits */
+        buffer_removal_time_present_flag: u32; /* 1 bits */
+        allow_intrabc: u32; /* 1 bits */
+        frame_refs_short_signaling: u32; /* 1 bits */
+        allow_high_precision_mv: u32; /* 1 bits */
+        is_motion_mode_switchable: u32; /* 1 bits */
+        use_ref_frame_mvs: u32; /* 1 bits */
+        disable_frame_end_update_cdf: u32; /* 1 bits */
+        allow_warped_motion: u32; /* 1 bits */
+        reduced_tx_set: u32; /* 1 bits */
+        reference_select: u32; /* 1 bits */
+        skip_mode_present: u32; /* 1 bits */
+        delta_q_present: u32; /* 1 bits */
+        delta_lf_present: u32; /* 1 bits */
+        delta_lf_multi: u32; /* 1 bits */
+        segmentation_enabled: u32; /* 1 bits */
+        segmentation_update_map: u32; /* 1 bits */
+        segmentation_temporal_update: u32; /* 1 bits */
+        segmentation_update_data: u32; /* 1 bits */
+        UsesLr: u32; /* 1 bits */
+        usesChromaLr: u32; /* 1 bits */
+        apply_grain: u32; /* 1 bits */
+        reserved: u32; /* 3 bits */;
+    */
 }
 
 StdVideoDecodeAV1PictureInfo :: struct {
@@ -15555,9 +15645,12 @@ StdVideoDecodeAV1PictureInfo :: struct {
 }
 
 StdVideoDecodeAV1ReferenceInfoFlags :: struct {
-    disable_frame_end_update_cdf: u32;
-    #place disable_frame_end_update_cdf; /*bitfield 1*/ segmentation_enabled:         u32;
-    #place disable_frame_end_update_cdf; /*bitfield 2*/ reserved:                     u32;
+    __bitfield: u32;
+    /* 
+        disable_frame_end_update_cdf: u32; /* 1 bits */
+        segmentation_enabled: u32; /* 1 bits */
+        reserved: u32; /* 30 bits */;
+    */
 }
 
 StdVideoDecodeAV1ReferenceInfo :: struct {
@@ -17455,12 +17548,16 @@ VkAabbPositionsKHR :: struct {
 VkAabbPositionsNV :: VkAabbPositionsKHR;
 
 VkAccelerationStructureInstanceKHR :: struct {
-    transform:                              VkTransformMatrixKHR;
-    instanceCustomIndex:                    u32;
-    #place instanceCustomIndex; /*bitfield 24*/ mask:                                   u32;
-    instanceShaderBindingTableRecordOffset: u32;
-    #place instanceShaderBindingTableRecordOffset; /*bitfield 24*/ flags:                                  VkGeometryInstanceFlagsKHR;
-    accelerationStructureReference:         u64;
+    transform:                      VkTransformMatrixKHR;
+    __bitfield:                     [8] u8;
+    /* 
+        instanceCustomIndex: u32; /* 24 bits */
+        mask: u32; /* 8 bits */
+        instanceShaderBindingTableRecordOffset: u32; /* 24 bits */
+        flags: VkGeometryInstanceFlagsKHR; /* 8 bits */;
+    */
+
+    accelerationStructureReference: u64;
 }
 
 VkAccelerationStructureInstanceNV :: VkAccelerationStructureInstanceKHR;
@@ -19154,13 +19251,17 @@ VkAccelerationStructureMotionInfoNV :: struct {
 }
 
 VkAccelerationStructureMatrixMotionInstanceNV :: struct {
-    transformT0:                            VkTransformMatrixKHR;
-    transformT1:                            VkTransformMatrixKHR;
-    instanceCustomIndex:                    u32;
-    #place instanceCustomIndex; /*bitfield 24*/ mask:                                   u32;
-    instanceShaderBindingTableRecordOffset: u32;
-    #place instanceShaderBindingTableRecordOffset; /*bitfield 24*/ flags:                                  VkGeometryInstanceFlagsKHR;
-    accelerationStructureReference:         u64;
+    transformT0:                    VkTransformMatrixKHR;
+    transformT1:                    VkTransformMatrixKHR;
+    __bitfield:                     [8] u8;
+    /* 
+        instanceCustomIndex: u32; /* 24 bits */
+        mask: u32; /* 8 bits */
+        instanceShaderBindingTableRecordOffset: u32; /* 24 bits */
+        flags: VkGeometryInstanceFlagsKHR; /* 8 bits */;
+    */
+
+    accelerationStructureReference: u64;
 }
 
 VkSRTDataNV :: struct {
@@ -19183,13 +19284,17 @@ VkSRTDataNV :: struct {
 }
 
 VkAccelerationStructureSRTMotionInstanceNV :: struct {
-    transformT0:                            VkSRTDataNV;
-    transformT1:                            VkSRTDataNV;
-    instanceCustomIndex:                    u32;
-    #place instanceCustomIndex; /*bitfield 24*/ mask:                                   u32;
-    instanceShaderBindingTableRecordOffset: u32;
-    #place instanceShaderBindingTableRecordOffset; /*bitfield 24*/ flags:                                  VkGeometryInstanceFlagsKHR;
-    accelerationStructureReference:         u64;
+    transformT0:                    VkSRTDataNV;
+    transformT1:                    VkSRTDataNV;
+    __bitfield:                     [8] u8;
+    /* 
+        instanceCustomIndex: u32; /* 24 bits */
+        mask: u32; /* 8 bits */
+        instanceShaderBindingTableRecordOffset: u32; /* 24 bits */
+        flags: VkGeometryInstanceFlagsKHR; /* 8 bits */;
+    */
+
+    accelerationStructureReference: u64;
 }
 
 VkAccelerationStructureMotionInstanceDataNV :: union {
