@@ -69,7 +69,7 @@ generate_bindings :: () -> bool {
         using options;
 
         #if OS == .WINDOWS {
-            array_add(*libnames, "vulkan-1");
+            array_add(*libraries, .{ filename = "vulkan-1.lib", identifier = "vulkan-1" });
             array_add(*extra_clang_arguments, "-x", "c", "-DWIN32_LEAN_AND_MEAN");
             output_filename  = "generated_windows.jai";
         } else #if OS == .LINUX {
@@ -96,7 +96,7 @@ generate_bindings :: () -> bool {
         will_print_bindings = () {
             // Change the library name to be the same on all platforms
             // so that we don't have to generate identical bindings for every platform just because the library name is different.
-            context.generator.libraries[0].name = "libvulkan";
+            context.generator.libraries[0].identifier = "libvulkan";
 
             // @Hack compute the enum names for the generated VkFlag64 enum_flags.
             // The generator is still valid, and this function is called directly after the visitor function.
@@ -192,7 +192,7 @@ vulkan_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration
     if decl.kind == .TYPEDEF && decl.type.type_of_typedef &&  decl.type.type_of_typedef.name == "VkFlags" {
         //print("TYPEDEF(VkFlags):%\n", << decl.name);
         flags_name := replace(decl.name, "Flags", "FlagBits");
-        enum_decl, found := table_find(*available_flag_bits, flags_name);
+        found, enum_decl := table_find_new(*available_flag_bits, flags_name);
         if found {
             type := New(CType);
             type.type_of_enum = enum_decl;
@@ -243,7 +243,7 @@ vulkan_visitor :: (decl: *Declaration, parent_decl: *Declaration) -> Declaration
 
         // Capture the static declarations that represent the flag bits into the respective VkFlags64 enum.
         if decl.kind == .DECLARATION && decl.type.type_of_typedef {
-            enum_decl, found := table_find(*name_to_enum_flags_64, decl.type.type_of_typedef.name);
+            found, enum_decl := table_find_new(*name_to_enum_flags_64, decl.type.type_of_typedef.name);
             if found {
                 literal := cast(*Literal, decl.expression);
 
@@ -324,7 +324,7 @@ maybe_add_enumeration_wrapper :: (builder: *String_Builder, function: *Function)
     print_type_to_builder(builder, data_arg.type.pointer_to, null);
 
     if has_return_value {
-        append(builder, ", VkResult #must");
+        append(builder, ", VkResult");
     }
 
     append(builder, " {\n");
