@@ -21954,7 +21954,7 @@ libvulkan :: #library "win/vulkan-1";
 
 // Enumeration helpers
 
-vkEnumeratePhysicalDevices :: (instance: VkInstance) -> [] VkPhysicalDevice, VkResult #must {
+vkEnumeratePhysicalDevices :: (instance: VkInstance) -> [] VkPhysicalDevice, VkResult {
     count: u32;
     data: [] VkPhysicalDevice;
     result: VkResult;
@@ -21976,7 +21976,7 @@ vkGetPhysicalDeviceQueueFamilyProperties :: (physicalDevice: VkPhysicalDevice) -
     return data;
 }
 
-vkEnumerateInstanceExtensionProperties :: (pLayerName: *u8) -> [] VkExtensionProperties, VkResult #must {
+vkEnumerateInstanceExtensionProperties :: (pLayerName: *u8) -> [] VkExtensionProperties, VkResult {
     count: u32;
     data: [] VkExtensionProperties;
     result: VkResult;
@@ -21988,7 +21988,7 @@ vkEnumerateInstanceExtensionProperties :: (pLayerName: *u8) -> [] VkExtensionPro
     return data, result;
 }
 
-vkEnumerateDeviceExtensionProperties :: (physicalDevice: VkPhysicalDevice, pLayerName: *u8) -> [] VkExtensionProperties, VkResult #must {
+vkEnumerateDeviceExtensionProperties :: (physicalDevice: VkPhysicalDevice, pLayerName: *u8) -> [] VkExtensionProperties, VkResult {
     count: u32;
     data: [] VkExtensionProperties;
     result: VkResult;
@@ -22000,7 +22000,7 @@ vkEnumerateDeviceExtensionProperties :: (physicalDevice: VkPhysicalDevice, pLaye
     return data, result;
 }
 
-vkEnumerateInstanceLayerProperties :: () -> [] VkLayerProperties, VkResult #must {
+vkEnumerateInstanceLayerProperties :: () -> [] VkLayerProperties, VkResult {
     count: u32;
     data: [] VkLayerProperties;
     result: VkResult;
@@ -22012,7 +22012,7 @@ vkEnumerateInstanceLayerProperties :: () -> [] VkLayerProperties, VkResult #must
     return data, result;
 }
 
-vkEnumerateDeviceLayerProperties :: (physicalDevice: VkPhysicalDevice) -> [] VkLayerProperties, VkResult #must {
+vkEnumerateDeviceLayerProperties :: (physicalDevice: VkPhysicalDevice) -> [] VkLayerProperties, VkResult {
     count: u32;
     data: [] VkLayerProperties;
     result: VkResult;
@@ -22044,7 +22044,7 @@ vkGetPhysicalDeviceSparseImageFormatProperties :: (physicalDevice: VkPhysicalDev
     return data;
 }
 
-vkEnumeratePhysicalDeviceGroups :: (instance: VkInstance) -> [] VkPhysicalDeviceGroupProperties, VkResult #must {
+vkEnumeratePhysicalDeviceGroups :: (instance: VkInstance) -> [] VkPhysicalDeviceGroupProperties, VkResult {
     count: u32;
     data: [] VkPhysicalDeviceGroupProperties;
     result: VkResult;
@@ -22086,7 +22086,7 @@ vkGetPhysicalDeviceSparseImageFormatProperties2 :: (physicalDevice: VkPhysicalDe
     return data;
 }
 
-vkGetPhysicalDeviceToolProperties :: (physicalDevice: VkPhysicalDevice) -> [] VkPhysicalDeviceToolProperties, VkResult #must {
+vkGetPhysicalDeviceToolProperties :: (physicalDevice: VkPhysicalDevice) -> [] VkPhysicalDeviceToolProperties, VkResult {
     count: u32;
     data: [] VkPhysicalDeviceToolProperties;
     result: VkResult;
@@ -22108,7 +22108,7 @@ vkGetDeviceImageSparseMemoryRequirements :: (device: VkDevice, pInfo: *VkDeviceI
     return data;
 }
 
-vkGetPhysicalDeviceSurfaceFormatsKHR :: (physicalDevice: VkPhysicalDevice, surface: VkSurfaceKHR) -> [] VkSurfaceFormatKHR, VkResult #must {
+vkGetPhysicalDeviceSurfaceFormatsKHR :: (physicalDevice: VkPhysicalDevice, surface: VkSurfaceKHR) -> [] VkSurfaceFormatKHR, VkResult {
     count: u32;
     data: [] VkSurfaceFormatKHR;
     result: VkResult;
@@ -22120,7 +22120,7 @@ vkGetPhysicalDeviceSurfaceFormatsKHR :: (physicalDevice: VkPhysicalDevice, surfa
     return data, result;
 }
 
-vkGetPhysicalDeviceSurfacePresentModesKHR :: (physicalDevice: VkPhysicalDevice, surface: VkSurfaceKHR) -> [] VkPresentModeKHR, VkResult #must {
+vkGetPhysicalDeviceSurfacePresentModesKHR :: (physicalDevice: VkPhysicalDevice, surface: VkSurfaceKHR) -> [] VkPresentModeKHR, VkResult {
     count: u32;
     data: [] VkPresentModeKHR;
     result: VkResult;
@@ -22132,7 +22132,7 @@ vkGetPhysicalDeviceSurfacePresentModesKHR :: (physicalDevice: VkPhysicalDevice, 
     return data, result;
 }
 
-vkGetSwapchainImagesKHR :: (device: VkDevice, swapchain: VkSwapchainKHR) -> [] VkImage, VkResult #must {
+vkGetSwapchainImagesKHR :: (device: VkDevice, swapchain: VkSwapchainKHR) -> [] VkImage, VkResult {
     count: u32;
     data: [] VkImage;
     result: VkResult;
@@ -22144,7 +22144,7 @@ vkGetSwapchainImagesKHR :: (device: VkDevice, swapchain: VkSwapchainKHR) -> [] V
     return data, result;
 }
 
-vkGetPhysicalDevicePresentRectanglesKHR :: (physicalDevice: VkPhysicalDevice, surface: VkSurfaceKHR) -> [] VkRect2D, VkResult #must {
+vkGetPhysicalDevicePresentRectanglesKHR :: (physicalDevice: VkPhysicalDevice, surface: VkSurfaceKHR) -> [] VkRect2D, VkResult {
     count: u32;
     data: [] VkRect2D;
     result: VkResult;
@@ -22156,7 +22156,7 @@ vkGetPhysicalDevicePresentRectanglesKHR :: (physicalDevice: VkPhysicalDevice, su
     return data, result;
 }
 
-vkGetPhysicalDeviceDisplayPropertiesKHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayPropertiesKHR, VkResult #must {
+vkGetPhysicalDeviceDisplayPropertiesKHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayPropertiesKHR, VkResult {
     count: u32;
     data: [] VkDisplayPropertiesKHR;
     result: VkResult;
@@ -22168,7 +22168,7 @@ vkGetPhysicalDeviceDisplayPropertiesKHR :: (physicalDevice: VkPhysicalDevice) ->
     return data, result;
 }
 
-vkGetPhysicalDeviceDisplayPlanePropertiesKHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayPlanePropertiesKHR, VkResult #must {
+vkGetPhysicalDeviceDisplayPlanePropertiesKHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayPlanePropertiesKHR, VkResult {
     count: u32;
     data: [] VkDisplayPlanePropertiesKHR;
     result: VkResult;
@@ -22180,7 +22180,7 @@ vkGetPhysicalDeviceDisplayPlanePropertiesKHR :: (physicalDevice: VkPhysicalDevic
     return data, result;
 }
 
-vkGetDisplayPlaneSupportedDisplaysKHR :: (physicalDevice: VkPhysicalDevice, planeIndex: u32) -> [] VkDisplayKHR, VkResult #must {
+vkGetDisplayPlaneSupportedDisplaysKHR :: (physicalDevice: VkPhysicalDevice, planeIndex: u32) -> [] VkDisplayKHR, VkResult {
     count: u32;
     data: [] VkDisplayKHR;
     result: VkResult;
@@ -22192,7 +22192,7 @@ vkGetDisplayPlaneSupportedDisplaysKHR :: (physicalDevice: VkPhysicalDevice, plan
     return data, result;
 }
 
-vkGetDisplayModePropertiesKHR :: (physicalDevice: VkPhysicalDevice, display: VkDisplayKHR) -> [] VkDisplayModePropertiesKHR, VkResult #must {
+vkGetDisplayModePropertiesKHR :: (physicalDevice: VkPhysicalDevice, display: VkDisplayKHR) -> [] VkDisplayModePropertiesKHR, VkResult {
     count: u32;
     data: [] VkDisplayModePropertiesKHR;
     result: VkResult;
@@ -22204,7 +22204,7 @@ vkGetDisplayModePropertiesKHR :: (physicalDevice: VkPhysicalDevice, display: VkD
     return data, result;
 }
 
-vkGetPhysicalDeviceDisplayProperties2KHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayProperties2KHR, VkResult #must {
+vkGetPhysicalDeviceDisplayProperties2KHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayProperties2KHR, VkResult {
     count: u32;
     data: [] VkDisplayProperties2KHR;
     result: VkResult;
@@ -22216,7 +22216,7 @@ vkGetPhysicalDeviceDisplayProperties2KHR :: (physicalDevice: VkPhysicalDevice) -
     return data, result;
 }
 
-vkGetPhysicalDeviceDisplayPlaneProperties2KHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayPlaneProperties2KHR, VkResult #must {
+vkGetPhysicalDeviceDisplayPlaneProperties2KHR :: (physicalDevice: VkPhysicalDevice) -> [] VkDisplayPlaneProperties2KHR, VkResult {
     count: u32;
     data: [] VkDisplayPlaneProperties2KHR;
     result: VkResult;
@@ -22228,7 +22228,7 @@ vkGetPhysicalDeviceDisplayPlaneProperties2KHR :: (physicalDevice: VkPhysicalDevi
     return data, result;
 }
 
-vkGetDisplayModeProperties2KHR :: (physicalDevice: VkPhysicalDevice, display: VkDisplayKHR) -> [] VkDisplayModeProperties2KHR, VkResult #must {
+vkGetDisplayModeProperties2KHR :: (physicalDevice: VkPhysicalDevice, display: VkDisplayKHR) -> [] VkDisplayModeProperties2KHR, VkResult {
     count: u32;
     data: [] VkDisplayModeProperties2KHR;
     result: VkResult;
